@@ -31,3 +31,9 @@ legacy/
 # OS
 .DS_Store
 Thumbs.db
+
+# Chrome Profiles & Local Test Artifacts
+.chrome-profile-*/
+screenshots/
+test.png
+capture_previews.ps1

@@ -455,6 +455,18 @@ export function Navbar({
                         </button>
                       )}
 
+                      {/* Notification Test Centre (Restricted to authorized staff) */}
+                      {isStaffOrSupervisor && (
+                        <a
+                          href="/notifications-test"
+                          onClick={() => setProfileOpen(false)}
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-violet-300 transition hover:bg-violet-950/60 hover:text-white min-h-[42px]"
+                        >
+                          <Bell className="h-4 w-4 text-violet-400" />
+                          Notification Test Centre
+                        </a>
+                      )}
+
                       <div className="my-1 border-t border-zinc-800" />
 
                       <button

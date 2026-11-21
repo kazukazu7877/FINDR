@@ -1,5 +1,6 @@
 import { getAdminClient } from "@/lib/supabase/admin";
 import { Notification, NotificationChannel, DeliveryStatus } from "@/types/database";
+import { logToOutbox } from "@/lib/notifications/outbox";
 
 export interface SendNotificationOptions {
   userId: number;
@@ -53,6 +54,19 @@ export async function dispatchNotification(opts: SendNotificationOptions): Promi
     }
 
     deliveries.push({ channel: "in_app", status: "delivered" });
+    logToOutbox({
+      userId: opts.userId,
+      recipientName: opts.email?.split("@")[0] || `User #${opts.userId}`,
+      recipientEmail: opts.email,
+      recipientPhone: opts.phone,
+      recipientRole: "student",
+      channel: "in_app",
+      title: opts.title,
+      message: opts.message,
+      status: "delivered",
+      reportId: opts.reportId,
+      matchId: opts.matchId,
+    });
 
     // 2. Transactional Email Channel (if recipient email is provided and configured)
     const resendApiKey = process.env.RESEND_API_KEY;
@@ -79,19 +93,70 @@ export async function dispatchNotification(opts: SendNotificationOptions): Promi
         if (res.ok) {
           deliveries.push({ channel: "email", status: "sent" });
           await logDelivery(supabase, notif.id, opts.email, null, "email", "sent");
+          logToOutbox({
+            userId: opts.userId,
+            recipientName: opts.email.split("@")[0],
+            recipientEmail: opts.email,
+            recipientRole: "student",
+            channel: "email",
+            title: opts.title,
+            message: opts.message,
+            status: "delivered",
+            reportId: opts.reportId,
+            matchId: opts.matchId,
+          });
         } else {
           const errText = await res.text();
           deliveries.push({ channel: "email", status: "failed" });
           await logDelivery(supabase, notif.id, opts.email, null, "email", "failed", errText);
+          logToOutbox({
+            userId: opts.userId,
+            recipientName: opts.email.split("@")[0],
+            recipientEmail: opts.email,
+            recipientRole: "student",
+            channel: "email",
+            title: opts.title,
+            message: opts.message,
+            status: "failed",
+            statusReason: errText,
+            reportId: opts.reportId,
+            matchId: opts.matchId,
+          });
         }
       } catch (err: unknown) {
         deliveries.push({ channel: "email", status: "failed" });
         await logDelivery(supabase, notif.id, opts.email, null, "email", "failed", String(err));
+        logToOutbox({
+          userId: opts.userId,
+          recipientName: opts.email.split("@")[0],
+          recipientEmail: opts.email,
+          recipientRole: "student",
+          channel: "email",
+          title: opts.title,
+          message: opts.message,
+          status: "failed",
+          statusReason: String(err),
+          reportId: opts.reportId,
+          matchId: opts.matchId,
+        });
       }
     } else if (opts.email) {
       // Email configured as pending / outbox log
       deliveries.push({ channel: "email", status: "queued" });
       await logDelivery(supabase, notif.id, opts.email, null, "email", "queued", "Provider unconfigured, logged to outbox");
+      logToOutbox({
+        userId: opts.userId,
+        recipientName: opts.email.split("@")[0],
+        recipientEmail: opts.email,
+        recipientRole: "student",
+        channel: "email",
+        title: opts.title,
+        message: opts.message,
+        status: "queued",
+        statusReason: "Provider unconfigured, logged to outbox",
+        reportId: opts.reportId,
+        matchId: opts.matchId,
+      });
     }
 
     // 3. SMS Channel (if recipient phone is provided and Twilio is configured)
@@ -124,18 +189,69 @@ export async function dispatchNotification(opts: SendNotificationOptions): Promi
         if (res.ok) {
           deliveries.push({ channel: "sms", status: "sent" });
           await logDelivery(supabase, notif.id, null, opts.phone, "sms", "sent");
+          logToOutbox({
+            userId: opts.userId,
+            recipientName: opts.phone,
+            recipientPhone: opts.phone,
+            recipientRole: "student",
+            channel: "sms",
+            title: opts.title,
+            message: opts.message,
+            status: "delivered",
+            reportId: opts.reportId,
+            matchId: opts.matchId,
+          });
         } else {
           const errText = await res.text();
           deliveries.push({ channel: "sms", status: "failed" });
           await logDelivery(supabase, notif.id, null, opts.phone, "sms", "failed", errText);
+          logToOutbox({
+            userId: opts.userId,
+            recipientName: opts.phone,
+            recipientPhone: opts.phone,
+            recipientRole: "student",
+            channel: "sms",
+            title: opts.title,
+            message: opts.message,
+            status: "failed",
+            statusReason: errText,
+            reportId: opts.reportId,
+            matchId: opts.matchId,
+          });
         }
       } catch (err: unknown) {
         deliveries.push({ channel: "sms", status: "failed" });
         await logDelivery(supabase, notif.id, null, opts.phone, "sms", "failed", String(err));
+        logToOutbox({
+          userId: opts.userId,
+          recipientName: opts.phone,
+          recipientPhone: opts.phone,
+          recipientRole: "student",
+          channel: "sms",
+          title: opts.title,
+          message: opts.message,
+          status: "failed",
+          statusReason: String(err),
+          reportId: opts.reportId,
+          matchId: opts.matchId,
+        });
       }
     } else if (opts.phone) {
       deliveries.push({ channel: "sms", status: "queued" });
       await logDelivery(supabase, notif.id, null, opts.phone, "sms", "queued", "SMS provider unconfigured, logged to outbox");
+      logToOutbox({
+        userId: opts.userId,
+        recipientName: opts.phone,
+        recipientPhone: opts.phone,
+        recipientRole: "student",
+        channel: "sms",
+        title: opts.title,
+        message: opts.message,
+        status: "queued",
+        statusReason: "SMS provider unconfigured, logged to outbox",
+        reportId: opts.reportId,
+        matchId: opts.matchId,
+      });
     }
 
     return { success: true, notificationId: notif.id, deliveries };
