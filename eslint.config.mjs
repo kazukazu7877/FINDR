@@ -12,9 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Stale root-level component duplicates
-    "components/**",
-    // Legacy Python files
+    // Legacy Python files & virtual environments
+    ".venv/**",
     "legacy/**",
     // Chrome test profiles
     ".chrome-profile-*/**",

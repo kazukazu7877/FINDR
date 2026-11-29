@@ -22,6 +22,7 @@ yarn-error.log*
 .venv/
 __pycache__/
 *.pyc
+*.py
 supabase_backup_*.json
 uploads/
 findr.db
@@ -34,6 +35,6 @@ Thumbs.db
 
 # Chrome Profiles & Local Test Artifacts
 .chrome-profile-*/
-screenshots/
+/screenshots/
 test.png
 capture_previews.ps1
