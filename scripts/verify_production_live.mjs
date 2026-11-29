@@ -86,6 +86,17 @@ async function runLiveVerification() {
     });
     console.log("Landing Title:", titleEval.result?.value);
 
+    // Verify background color is Warm Ivory (#F7F7F2 = rgb(247, 247, 242))
+    const themeEval = await send("Runtime.evaluate", {
+      expression: `(() => {
+        const bg = window.getComputedStyle(document.body).backgroundColor;
+        const color = window.getComputedStyle(document.body).color;
+        return { bg, color, isWarmIvory: bg.includes("247, 247, 242") };
+      })()`,
+      returnByValue: true,
+    });
+    console.log("Production Theme Verification:", themeEval.result?.value);
+
     // Verify critical sections exist
     const sectionsEval = await send("Runtime.evaluate", {
       expression: `JSON.stringify({
