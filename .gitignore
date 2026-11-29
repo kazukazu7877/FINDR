@@ -38,3 +38,6 @@ Thumbs.db
 /screenshots/
 test.png
 capture_previews.ps1
+
+.vercel
+.env*

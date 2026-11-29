@@ -2,11 +2,32 @@ import { GoogleGenAI } from "@google/genai";
 import { AiAttributes } from "@/types/database";
 import { EMBEDDING_DIMENSIONS } from "../matching/engine";
 
-const apiKey = process.env.GEMINI_API_KEY || "";
-const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
+function getSanitizedGeminiKey(): string {
+  const raw = process.env.GEMINI_API_KEY || "";
+  return raw.trim().replace(/^["']|["']$/g, "");
+}
 
-const GENERATION_MODEL = process.env.GENERATION_MODEL || "gemini-3.8-flash";
-const EMBEDDING_MODEL = process.env.EMBEDDING_MODEL || "gemini-embedding-2";
+let cachedClient: { key: string; client: GoogleGenAI } | null = null;
+
+function getGeminiClient(): GoogleGenAI | null {
+  const cleanKey = getSanitizedGeminiKey();
+  if (!cleanKey) return null;
+  if (cachedClient && cachedClient.key === cleanKey) {
+    return cachedClient.client;
+  }
+  // Explicitly target the Gemini Developer API (x-goog-api-key), never Vertex AI or Bearer auth
+  const client = new GoogleGenAI({ apiKey: cleanKey, vertexai: false });
+  cachedClient = { key: cleanKey, client };
+  return client;
+}
+
+function redactKey(message: string): string {
+  const cleanKey = getSanitizedGeminiKey();
+  return cleanKey ? message.split(cleanKey).join("[REDACTED]") : message;
+}
+
+const GENERATION_MODEL = (process.env.GENERATION_MODEL || "gemini-3.8-flash").trim();
+const EMBEDDING_MODEL = (process.env.EMBEDDING_MODEL || "gemini-embedding-2").trim();
 
 const ANALYSIS_PROMPT = `Analyse this image of a lost or found item. Extract the following attributes and return ONLY valid JSON with this exact structure:
 
@@ -30,6 +51,7 @@ RULES:
 `;
 
 export async function analyzeImage(imageBase64: string, mimeType = "image/jpeg"): Promise<AiAttributes | null> {
+  const ai = getGeminiClient();
   if (!ai) return null;
   try {
     const response = await ai.models.generateContent({
@@ -54,7 +76,8 @@ export async function analyzeImage(imageBase64: string, mimeType = "image/jpeg")
     }
     return JSON.parse(raw) as AiAttributes;
   } catch (err) {
-    console.error("AI analyzeImage error:", err);
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error("AI analyzeImage error:", redactKey(msg));
     return null;
   }
 }
@@ -65,6 +88,7 @@ export async function generateEmbedding(
   aiAttributes?: AiAttributes | null,
   mimeType = "image/jpeg"
 ): Promise<number[] | null> {
+  const ai = getGeminiClient();
   if (!ai) return null;
   try {
     const textParts: string[] = [];
@@ -111,7 +135,7 @@ export async function generateEmbedding(
     const values = response.embeddings?.[0]?.values;
     if (values && values.length === EMBEDDING_DIMENSIONS) {
       let sumSq = 0;
-      for (const v of values) sumSq += (v as number) * (v as number);
+      for (const v of values) sumSq += v * v;
       const norm = Math.sqrt(sumSq);
       if (norm > 0) {
         return values.map((v: number) => v / norm);
@@ -119,7 +143,8 @@ export async function generateEmbedding(
     }
     return null;
   } catch (err) {
-    console.error("AI generateEmbedding error:", err);
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error("AI generateEmbedding error:", redactKey(msg));
     return null;
   }
 }
