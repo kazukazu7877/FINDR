@@ -25,8 +25,8 @@ export async function GET(req: NextRequest) {
         status: process.env.GEMINI_API_KEY ? "Live / Ready" : "Unconfigured",
       },
       supabase: {
-        configured: !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY,
-        status: !!process.env.NEXT_PUBLIC_SUPABASE_URL ? "Live / Connected" : "Unconfigured",
+        configured: (!!process.env.NEXT_PUBLIC_SUPABASE_URL || !!process.env.SUPABASE_URL) && !!process.env.SUPABASE_SERVICE_ROLE_KEY,
+        status: (!!process.env.NEXT_PUBLIC_SUPABASE_URL || !!process.env.SUPABASE_URL) ? "Live / Connected" : "Unconfigured",
       },
       resendEmail: {
         configured: !!process.env.RESEND_API_KEY,
