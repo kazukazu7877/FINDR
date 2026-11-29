@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { NOTIFICATION_CATALOGUE, NotificationTemplate } from "@/lib/notifications/catalogue";
+import { NOTIFICATION_CATALOGUE } from "@/lib/notifications/catalogue";
 import { getOutbox, clearOutbox, logToOutbox } from "@/lib/notifications/outbox";
 import { compareAttributes, compareLocation, computeCompositeScore, buildMatchExplanation } from "@/lib/matching/engine";
 
@@ -122,7 +122,6 @@ export async function POST(req: NextRequest) {
       const testReport = [];
 
       for (const t of NOTIFICATION_CATALOGUE) {
-        const emailSegments = Math.ceil(t.emailText.length / 100);
         const smsSegments = Math.ceil(t.smsText.length / 160);
 
         // Security check: Verify no raw passwords or private phone numbers leaked in public SMS/email preview templates

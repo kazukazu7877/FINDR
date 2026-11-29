@@ -1,5 +1,5 @@
 import { getAdminClient } from "@/lib/supabase/admin";
-import { Notification, NotificationChannel, DeliveryStatus } from "@/types/database";
+import { NotificationChannel, DeliveryStatus } from "@/types/database";
 import { logToOutbox } from "@/lib/notifications/outbox";
 
 export interface SendNotificationOptions {
@@ -70,7 +70,10 @@ export async function dispatchNotification(opts: SendNotificationOptions): Promi
 
     // 2. Transactional Email Channel (if recipient email is provided and configured)
     const resendApiKey = process.env.RESEND_API_KEY;
-    const emailSender = process.env.NOTIFICATION_EMAIL_FROM || "notifications@findr.campus.edu";
+    const emailSender =
+      process.env.NOTIFICATION_EMAIL_FROM ||
+      process.env.NOTIFICATION_FROM_EMAIL ||
+      "notifications@findr.campus.edu";
 
     if (opts.email && resendApiKey) {
       try {
@@ -262,7 +265,7 @@ export async function dispatchNotification(opts: SendNotificationOptions): Promi
 }
 
 async function logDelivery(
-  supabase: any,
+  supabase: ReturnType<typeof getAdminClient>,
   notifId: number,
   email: string | null,
   phone: string | null,

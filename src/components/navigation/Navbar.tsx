@@ -11,8 +11,6 @@ import {
   Sparkles,
   Search,
   CheckCircle2,
-  Clock,
-  AlertCircle,
   Menu,
   X,
   ArrowRight,
@@ -87,15 +85,19 @@ export function Navbar({
 
     elements.forEach((el) => observer.observe(el));
 
-    // Handle existing URL hash on load/refresh
+    // Handle existing URL hash on load/refresh via animation frame to avoid synchronous setState in effect
+    let rafId: number | null = null;
     if (typeof window !== "undefined" && window.location.hash) {
       const hash = window.location.hash.replace("#", "");
       if (sectionIds.includes(hash)) {
-        setActiveSection(hash);
+        rafId = requestAnimationFrame(() => setActiveSection(hash));
       }
     }
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, [activeTab]);
 
   const handleSmoothNav = (sectionId: string, e?: React.MouseEvent) => {

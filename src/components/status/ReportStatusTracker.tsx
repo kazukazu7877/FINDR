@@ -3,19 +3,11 @@
 import React, { useState } from "react";
 import {
   CheckCircle2,
-  Clock,
-  Search,
-  ShieldCheck,
-  UserCheck,
   AlertCircle,
   Sparkles,
-  ChevronRight,
   Info,
-  Calendar,
   MapPin,
-  Tag,
   Check,
-  Radio,
 } from "lucide-react";
 import { Report, Match, Claim } from "@/types/database";
 
@@ -34,7 +26,6 @@ export function ReportStatusTracker({
   claim,
   className = "",
   onViewMatch,
-  onViewClaim,
 }: ReportStatusTrackerProps) {
   const [activeTab, setActiveTab] = useState<"progress" | "details" | "activity">("progress");
 

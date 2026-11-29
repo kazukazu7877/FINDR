@@ -418,11 +418,13 @@ findr/
 │   ├── screenshots/              # Application screenshots for documentation
 │   └── social-preview.png        # GitHub social preview image (1280×640)
 ├── public/
-│   ├── favicon.ico               # Multi-resolution favicon
+│   ├── favicon.ico               # Multi-resolution favicon (16×16, 32×32, 48×48)
+│   ├── favicon-16x16.png         # Browser tab icon (16×16)
+│   ├── favicon-32x32.png         # Browser tab icon (32×32)
+│   ├── favicon-48x48.png         # Desktop shortcut icon (48×48)
 │   ├── icon-192.png              # PWA icon (192×192)
 │   ├── icon-512.png              # PWA icon (512×512)
-│   ├── icon.svg                  # Scalable vector favicon
-│   └── apple-touch-icon.png      # iOS home screen icon
+│   └── apple-touch-icon.png      # iOS home screen icon (180×180)
 ├── scripts/
 │   └── bootstrap-supervisor.mjs  # CLI to create the first supervisor account
 ├── src/
@@ -527,8 +529,11 @@ See [Environment Variables](#environment-variables) for details on each variable
 # Start the development server
 npm run dev
 
-# Run the linter
+# Run ESLint
 npm run lint
+
+# Run TypeScript type check
+npx tsc --noEmit
 
 # Production build
 npm run build

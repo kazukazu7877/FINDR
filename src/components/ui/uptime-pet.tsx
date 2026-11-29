@@ -183,6 +183,52 @@ export interface UptimePetProps {
   className?: string;
 }
 
+interface DeviceButtonProps {
+  label: string;
+  hint: string;
+  isPressed: boolean;
+  btnColor: string;
+  btnEdgeColor: string;
+  labelColor: string;
+  onClick: () => void;
+}
+
+function DeviceButton({
+  label,
+  hint,
+  isPressed,
+  btnColor,
+  btnEdgeColor,
+  labelColor,
+  onClick,
+}: DeviceButtonProps) {
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={hint}
+        title={hint}
+        className={cn(
+          "size-9 rounded-full outline-none transition-transform duration-75 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2",
+          isPressed ? "translate-y-[2px]" : "",
+        )}
+        style={{
+          background: `radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 45%), ${btnColor}`,
+          boxShadow: isPressed
+            ? `inset 0 2px 3px rgba(0,0,0,.35), 0 1px 0 ${btnEdgeColor}`
+            : `inset 0 -2px 2px rgba(0,0,0,.25), 0 3px 0 ${btnEdgeColor}, 0 5px 8px rgba(0,0,0,.35)`,
+        }}
+      />
+      <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em]" style={{ color: labelColor }}>
+        {label}
+      </span>
+    </div>
+  );
+}
+
+const textW = (s: string) => s.length * 4 - 1;
+
 export function UptimePet({
   name = "Pip",
   uptime,
@@ -198,7 +244,6 @@ export function UptimePet({
   showPanel = true,
   className,
 }: UptimePetProps) {
-  const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const mood = moodFor({ uptime, latency, errorRate }, { latencyBudget, asleep });
   const SH = SHELLS[shell] ?? SHELLS.graphite;
 
@@ -209,11 +254,13 @@ export function UptimePet({
   const [announce, setAnnounce] = React.useState("");
 
   const live = React.useRef({ mood, uptime, latency, errorRate, incidents, latencyBudget, name, page });
-  live.current = { mood, uptime, latency, errorRate, incidents, latencyBudget, name, page };
   const ackRef = React.useRef(onAcknowledge);
-  ackRef.current = onAcknowledge;
   const soundRef = React.useRef(sound);
-  soundRef.current = sound;
+  React.useEffect(() => {
+    live.current = { mood, uptime, latency, errorRate, incidents, latencyBudget, name, page };
+    ackRef.current = onAcknowledge;
+    soundRef.current = sound;
+  });
 
   const sim = React.useRef({
     x: 26, y: GROUND - PET_H, dir: 1, hop: 0, frame: 0, mode: "wander" as PetMode, modeT: 0,
@@ -245,32 +292,31 @@ export function UptimePet({
     alarm: () => { const c = ac(); if (c) { const t = c.currentTime; for (let i = 0; i < 3; i++) { blip(c, t + i * 0.24, 880, 880, 0.1, 0.06); blip(c, t + i * 0.24 + 0.11, 660, 660, 0.1, 0.06); } } },
     sneeze: () => { const c = ac(); if (c) blip(c, c.currentTime, 900, 200, 0.12, 0.04, "sawtooth"); },
   });
-  const buzz = (p: number | number[]) => {
+  const buzz = React.useCallback((p: number | number[]) => {
     if (!haptics || typeof navigator === "undefined" || !("vibrate" in navigator)) return;
     try { navigator.vibrate(p); } catch { /* unsupported */ }
-  };
+  }, [haptics]);
 
-  const put = (x: number, y: number) => {
+  const put = React.useCallback((x: number, y: number) => {
     x = Math.round(x); y = Math.round(y);
     if (x >= 0 && x < W && y >= 0 && y < H) target.current[y * W + x] = 1;
-  };
-  const blit = (bm: Bitmap, x: number, y: number, flip = false) => {
+  }, []);
+  const blit = React.useCallback((bm: Bitmap, x: number, y: number, flip = false) => {
     for (let r = 0; r < bm.length; r++) {
       const row = bm[r];
       for (let c = 0; c < row.length; c++) {
         if (row[flip ? row.length - 1 - c : c] === "#") put(x + c, y + r);
       }
     }
-  };
-  const text = (s: string, x: number, y: number) => {
+  }, [put]);
+  const text = React.useCallback((s: string, x: number, y: number) => {
     let cx = x;
     for (const ch of s.toUpperCase()) {
       const g = FONT[ch] ?? FONT[" "];
       blit(g, cx, y);
       cx += 4;
     }
-  };
-  const textW = (s: string) => s.length * 4 - 1;
+  }, [blit]);
 
   const step = React.useCallback(() => {
     const s = sim.current;
@@ -361,7 +407,7 @@ export function UptimePet({
 
     s.blinkT = s.blinkT > 0 ? s.blinkT - 1 : Math.random() < 0.04 ? 1 : 0;
     s.pageT++;
-  }, []);
+  }, [buzz]);
 
   const compose = React.useCallback(() => {
     const t = target.current;
@@ -423,7 +469,7 @@ export function UptimePet({
     const pi = (L.page + Math.floor(s.pageT / 24)) % pages.length;
     const line = pages[pi];
     text(line, Math.round((W - textW(line)) / 2), H - 6);
-  }, []);
+  }, [blit, put, text]);
 
   React.useEffect(() => {
     const cv = canvasRef.current;
@@ -511,7 +557,7 @@ export function UptimePet({
     if (mood === "critical") { sfx.current.alarm(); buzz([60, 60, 60, 60, 60]); }
     else if (rank[mood] > rank[p]) { sfx.current.worse(); buzz(30); }
     else if (mood !== "asleep") { sfx.current.better(); const s = sim.current; s.mode = "love"; s.modeT = 8; }
-  }, [mood, name]);
+  }, [mood, name, buzz]);
 
   const press = (b: string) => {
     setPressed(b);
@@ -558,30 +604,6 @@ export function UptimePet({
     { k: "Latency p95", v: `${Math.round(latency)} ms`, ok: latency <= latencyBudget, warn: latency < latencyBudget * 2, fill: Math.min(1, latency / (latencyBudget * 3)) },
     { k: "Error rate", v: `${errorRate.toFixed(errorRate < 10 ? 2 : 1)}%`, ok: errorRate < 1, warn: errorRate < 5, fill: Math.min(1, errorRate / 25) },
   ];
-
-  const renderButton = (id: string, label: string, hint: string, onClick: () => void) => (
-    <div key={id} className="flex flex-col items-center gap-1.5">
-      <button
-        type="button"
-        onClick={onClick}
-        aria-label={hint}
-        title={hint}
-        className={cn(
-          "size-9 rounded-full outline-none transition-transform duration-75 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2",
-          pressed === id ? "translate-y-[2px]" : "",
-        )}
-        style={{
-          background: `radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 45%), ${SH.btn}`,
-          boxShadow: pressed === id
-            ? `inset 0 2px 3px rgba(0,0,0,.35), 0 1px 0 ${SH.btnEdge}`
-            : `inset 0 -2px 2px rgba(0,0,0,.25), 0 3px 0 ${SH.btnEdge}, 0 5px 8px rgba(0,0,0,.35)`,
-        }}
-      />
-      <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em]" style={{ color: SH.label }}>
-        {label}
-      </span>
-    </div>
-  );
 
   return (
     <div className={cn("flex w-full flex-col items-center gap-6 sm:flex-row sm:items-stretch sm:justify-center", className)}>
@@ -633,9 +655,33 @@ export function UptimePet({
         </div>
 
         <div className="mt-5 flex items-end justify-center gap-7">
-          {renderButton("A", "Feed", "Feed: eat a bug and acknowledge an incident (A)", () => feed())}
-          {renderButton("B", "Pet", "Pet (B)", pet)}
-          {renderButton("C", "Stats", "Cycle stats (C)", cycle)}
+          <DeviceButton
+            label="Feed"
+            hint="Feed: eat a bug and acknowledge an incident (A)"
+            isPressed={pressed === "A"}
+            btnColor={SH.btn}
+            btnEdgeColor={SH.btnEdge}
+            labelColor={SH.label}
+            onClick={() => feed()}
+          />
+          <DeviceButton
+            label="Pet"
+            hint="Pet (B)"
+            isPressed={pressed === "B"}
+            btnColor={SH.btn}
+            btnEdgeColor={SH.btnEdge}
+            labelColor={SH.label}
+            onClick={pet}
+          />
+          <DeviceButton
+            label="Stats"
+            hint="Cycle stats (C)"
+            isPressed={pressed === "C"}
+            btnColor={SH.btn}
+            btnEdgeColor={SH.btnEdge}
+            labelColor={SH.label}
+            onClick={cycle}
+          />
         </div>
 
         <div aria-hidden className="absolute bottom-4 right-6 grid grid-cols-4 gap-[3px] opacity-60">

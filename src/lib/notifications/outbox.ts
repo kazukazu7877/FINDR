@@ -20,7 +20,6 @@ export interface OutboxEntry {
 
 // Global in-memory outbox array across hot-reloads
 declare global {
-  // eslint-disable-next-line no-var
   var __findr_notification_outbox: OutboxEntry[] | undefined;
 }
 

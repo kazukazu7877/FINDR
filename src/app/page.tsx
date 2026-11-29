@@ -1,33 +1,22 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Image from "next/image";
 import {
   Sparkles,
   Search,
   PlusCircle,
   FileText,
-  Clock,
   CheckCircle2,
   AlertCircle,
   Shield,
-  Layers,
   ArrowRight,
-  Filter,
-  Eye,
   Lock,
-  Unlock,
   MapPin,
   Calendar,
   Tag,
   Briefcase,
-  HelpCircle,
-  Check,
   UserCheck,
-  RotateCcw,
-  Bell,
-  ExternalLink,
-  ChevronRight,
 } from "lucide-react";
 
 import { Navbar } from "@/components/navigation/Navbar";
@@ -84,7 +73,6 @@ export default function FindrApp() {
   const [matches, setMatches] = useState<Match[]>([]);
   const [claims, setClaims] = useState<Claim[]>([]);
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [loading, setLoading] = useState(true);
 
   // Form State (Reporting Lost / Found)
   const [formType, setFormType] = useState<"lost" | "found">("lost");
@@ -116,78 +104,84 @@ export default function FindrApp() {
   const [manualSubmitting, setManualSubmitting] = useState(false);
   const [manualSuccess, setManualSuccess] = useState<string | null>(null);
 
-  // Load user session on mount
+  // Load user session on mount (deferred out of synchronous effect execution)
   useEffect(() => {
-    try {
-      if (typeof window !== "undefined") {
-        const params = new URLSearchParams(window.location.search);
-        const tabParam = params.get("tab");
-        const modeParam = params.get("mode") as "user" | "staff" | null;
-        const previewUser = params.get("previewUser");
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (cancelled) return;
+      try {
+        if (typeof window !== "undefined") {
+          const params = new URLSearchParams(window.location.search);
+          const tabParam = params.get("tab");
+          const modeParam = params.get("mode") as "user" | "staff" | null;
+          const previewUser = params.get("previewUser");
 
-        if (previewUser === "staff") {
-          const mockStaff: UserProfile = {
-            id: 1,
-            email: "krishivchhabra27@gmail.com",
-            full_name: "Krishiv Chhabra",
-            role: "staff",
-            phone: "9876543210",
-            academic_year: "Faculty / Campus Staff",
-            branch: "Computer Science & Engineering",
-            section: "N/A",
-            created_at: new Date().toISOString(),
-          };
-          setCurrentUser(mockStaff);
-          setMode("staff");
-          setActiveTab(tabParam || "staff-dashboard");
-          return;
-        } else if (previewUser === "student") {
-          const mockStudent: UserProfile = {
-            id: 2,
-            email: "student@university.edu",
-            full_name: "Aarav Sharma",
-            role: "student",
-            phone: "9876543211",
-            academic_year: "3rd Year (Junior)",
-            branch: "Computer Science & Engineering",
-            section: "Section A",
-            created_at: new Date().toISOString(),
-          };
-          setCurrentUser(mockStudent);
-          setMode("user");
-          setActiveTab(tabParam || "dashboard");
-          return;
+          if (previewUser === "staff") {
+            const mockStaff: UserProfile = {
+              id: 1,
+              email: "krishivchhabra27@gmail.com",
+              full_name: "Krishiv Chhabra",
+              role: "staff",
+              phone: "9876543210",
+              academic_year: "Faculty / Campus Staff",
+              branch: "Computer Science & Engineering",
+              section: "N/A",
+              created_at: new Date().toISOString(),
+            };
+            setCurrentUser(mockStaff);
+            setMode("staff");
+            setActiveTab(tabParam || "staff-dashboard");
+            return;
+          } else if (previewUser === "student") {
+            const mockStudent: UserProfile = {
+              id: 2,
+              email: "student@university.edu",
+              full_name: "Aarav Sharma",
+              role: "student",
+              phone: "9876543211",
+              academic_year: "3rd Year (Junior)",
+              branch: "Computer Science & Engineering",
+              section: "Section A",
+              created_at: new Date().toISOString(),
+            };
+            setCurrentUser(mockStudent);
+            setMode("user");
+            setActiveTab(tabParam || "dashboard");
+            return;
+          }
+
+          if (modeParam) setMode(modeParam);
+          if (tabParam) setActiveTab(tabParam);
         }
 
-        if (modeParam) setMode(modeParam);
-        if (tabParam) setActiveTab(tabParam);
-      }
-
-      const savedUser = localStorage.getItem("findr_user");
-      if (savedUser) {
-        const parsed = JSON.parse(savedUser) as UserProfile;
-        if (parsed && typeof parsed === "object") {
-          if (!parsed.full_name && parsed.name) parsed.full_name = parsed.name;
-          if (!parsed.name && parsed.full_name) parsed.name = parsed.full_name;
-          setCurrentUser(parsed);
-          localStorage.setItem("findr_user", JSON.stringify(parsed));
-          if (parsed.role === "staff" || parsed.role === "supervisor") {
-            setMode("staff");
-            setActiveTab("staff-dashboard");
-          } else {
-            setActiveTab("dashboard");
+        const savedUser = localStorage.getItem("findr_user");
+        if (savedUser) {
+          const parsed = JSON.parse(savedUser) as UserProfile;
+          if (parsed && typeof parsed === "object") {
+            if (!parsed.full_name && parsed.name) parsed.full_name = parsed.name;
+            if (!parsed.name && parsed.full_name) parsed.name = parsed.full_name;
+            setCurrentUser(parsed);
+            localStorage.setItem("findr_user", JSON.stringify(parsed));
+            if (parsed.role === "staff" || parsed.role === "supervisor") {
+              setMode("staff");
+              setActiveTab("staff-dashboard");
+            } else {
+              setActiveTab("dashboard");
+            }
           }
         }
+      } catch {
+        localStorage.removeItem("findr_user");
       }
-    } catch {
-      localStorage.removeItem("findr_user");
-    }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Fetch Reports, Matches, Claims, and Notifications
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
-      setLoading(true);
       const [repRes, matchRes] = await Promise.all([
         fetch("/api/reports?public=true"),
         fetch("/api/matches"),
@@ -216,13 +210,48 @@ export default function FindrApp() {
       }
     } catch (err) {
       console.error("Fetch data error:", err);
-    } finally {
-      setLoading(false);
     }
-  };
+  }, [currentUser]);
 
   useEffect(() => {
-    fetchData();
+    let active = true;
+    const syncInitialData = async () => {
+      try {
+        const [repRes, matchRes] = await Promise.all([
+          fetch("/api/reports?public=true"),
+          fetch("/api/matches"),
+        ]);
+
+        const repData = await repRes.json();
+        const matchData = await matchRes.json();
+        if (!active) return;
+
+        if (repData.reports) setReports(repData.reports);
+        if (matchData.matches) setMatches(matchData.matches);
+
+        if (currentUser) {
+          const notifRes = await fetch(`/api/notifications?userId=${currentUser.id}`);
+          const notifData = await notifRes.json();
+          if (!active) return;
+          if (notifData.notifications) setNotifications(notifData.notifications);
+
+          const claimsUrl =
+            currentUser.role === "staff" || currentUser.role === "supervisor"
+              ? "/api/claims"
+              : `/api/claims?claimantId=${currentUser.id}`;
+          const claimRes = await fetch(claimsUrl);
+          const claimData = await claimRes.json();
+          if (!active) return;
+          if (claimData.claims) setClaims(claimData.claims);
+        }
+      } catch (err) {
+        console.error("Fetch data error:", err);
+      }
+    };
+    void syncInitialData();
+    return () => {
+      active = false;
+    };
   }, [currentUser]);
 
   // Auth Handlers

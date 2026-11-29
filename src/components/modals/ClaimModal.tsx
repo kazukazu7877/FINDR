@@ -3,12 +3,10 @@
 import React, { useState } from "react";
 import {
   X,
-  ShieldCheck,
   AlertCircle,
   CheckCircle2,
   Lock,
   ArrowRight,
-  Info,
 } from "lucide-react";
 import { Report, UserProfile } from "@/types/database";
 

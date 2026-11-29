@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { AlertCircle, RefreshCw, LogOut } from "lucide-react";
 
 export default function ErrorBoundary({
@@ -10,6 +11,8 @@ export default function ErrorBoundary({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const router = useRouter();
+
   useEffect(() => {
     console.error("FINDR uncaught client error:", error);
   }, [error]);
@@ -20,7 +23,8 @@ export default function ErrorBoundary({
     } catch {
       // Ignore
     }
-    window.location.href = "/";
+    router.replace("/");
+    reset();
   };
 
   return (

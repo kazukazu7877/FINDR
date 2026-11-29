@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     const supabase = getAdminClient();
 
     // 1. Authenticate with Supabase Auth
-    const { data: authData, error: authErr } = await supabase.auth.signInWithPassword({
+    const { error: authErr } = await supabase.auth.signInWithPassword({
       email,
       password,
     });

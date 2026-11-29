@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
     const supabase = getAdminClient();
 
     // 2. Create user in Supabase Auth
-    const { data: authData, error: authErr } = await supabase.auth.admin.createUser({
+    const { error: authErr } = await supabase.auth.admin.createUser({
       email: trimmedEmail,
       password,
       email_confirm: true,

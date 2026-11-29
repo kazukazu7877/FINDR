@@ -3,8 +3,6 @@ import {
   Report,
   Match,
   Notification,
-  AuditLog,
-  CaseNote,
   UserProfile,
   Claim,
 } from "@/types/database";

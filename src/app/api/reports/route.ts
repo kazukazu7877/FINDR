@@ -27,7 +27,11 @@ export async function GET(req: NextRequest) {
     // Always strip distinctive_secret from non-staff API responses unless explicitly private
     // This prevents accidental exposure of ownership verification secrets
     if (!publicView) {
-      const sanitised = (reports || []).map(({ distinctive_secret: _ds, ...rest }) => rest);
+      const sanitised = (reports || []).map((report) => {
+        const copy = { ...report };
+        delete copy.distinctive_secret;
+        return copy;
+      });
       return NextResponse.json({ reports: sanitised });
     }
     return NextResponse.json({ reports });

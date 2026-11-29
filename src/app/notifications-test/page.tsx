@@ -1,32 +1,49 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
   Bell,
   Mail,
-  MessageSquare,
   Shield,
   CheckCircle2,
-  AlertTriangle,
   Play,
-  RotateCcw,
   Smartphone,
   ExternalLink,
   ChevronRight,
-  Filter,
-  Eye,
-  Info,
-  Lock,
-  Search,
   Sparkles,
-  ArrowRight,
   Layers,
-  Check,
   Send,
   Trash2,
 } from "lucide-react";
-import { NOTIFICATION_CATALOGUE, NotificationTemplate } from "@/lib/notifications/catalogue";
+import { NOTIFICATION_CATALOGUE } from "@/lib/notifications/catalogue";
+import { OutboxEntry } from "@/lib/notifications/outbox";
+
+interface ProviderStatusEntry {
+  configured: boolean;
+  status: string;
+}
+
+interface ProviderStatusMap {
+  gemini?: ProviderStatusEntry;
+  supabase?: ProviderStatusEntry;
+  resendEmail?: ProviderStatusEntry;
+  twilioSms?: ProviderStatusEntry;
+}
+
+interface AuditResultItem {
+  id: string;
+  name: string;
+  smsLength: number;
+  privacyCheck: string;
+  status: string;
+}
+
+interface AuditReport {
+  totalPassed: number;
+  totalTested: number;
+  results?: AuditResultItem[];
+}
 
 export default function NotificationTestCentre() {
   const [activeTab, setActiveTab] = useState<"catalogue" | "lifecycle" | "outbox" | "providers">("catalogue");
@@ -34,16 +51,16 @@ export default function NotificationTestCentre() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [previewChannel, setPreviewChannel] = useState<"email" | "sms" | "in_app">("email");
   const [emailViewport, setEmailViewport] = useState<"desktop" | "mobile">("desktop");
-  const [outboxItems, setOutboxItems] = useState<any[]>([]);
-  const [providerStatus, setProviderStatus] = useState<any>({});
+  const [outboxItems, setOutboxItems] = useState<OutboxEntry[]>([]);
+  const [providerStatus, setProviderStatus] = useState<ProviderStatusMap>({});
   const [loading, setLoading] = useState(false);
   const [dispatchStatus, setDispatchStatus] = useState<string | null>(null);
   const [lifecycleStep, setLifecycleStep] = useState<number>(1);
-  const [auditReport, setAuditReport] = useState<any | null>(null);
+  const [auditReport, setAuditReport] = useState<AuditReport | null>(null);
   const [runningAudit, setRunningAudit] = useState(false);
 
   // Load initial data
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
       const res = await fetch("/api/test-notifications");
       const data = await res.json();
@@ -52,13 +69,30 @@ export default function NotificationTestCentre() {
     } catch (err) {
       console.error("Failed to load test data:", err);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    loadData();
-    const timer = setInterval(loadData, 5000);
-    return () => clearInterval(timer);
-  }, []);
+    let active = true;
+    const init = async () => {
+      try {
+        const res = await fetch("/api/test-notifications");
+        const data = await res.json();
+        if (!active) return;
+        if (data.outbox) setOutboxItems(data.outbox);
+        if (data.providerStatus) setProviderStatus(data.providerStatus);
+      } catch (err) {
+        console.error("Failed to load test data:", err);
+      }
+    };
+    void init();
+    const timer = setInterval(() => {
+      void loadData();
+    }, 5000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [loadData]);
 
   const selectedTemplate =
     NOTIFICATION_CATALOGUE.find((t) => t.id === selectedTemplateId) || NOTIFICATION_CATALOGUE[0];
@@ -85,8 +119,9 @@ export default function NotificationTestCentre() {
       } else {
         setDispatchStatus(`Error: ${data.error}`);
       }
-    } catch (e: any) {
-      setDispatchStatus(`Network error: ${e.message}`);
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : String(e);
+      setDispatchStatus(`Network error: ${msg}`);
     } finally {
       setLoading(false);
     }
@@ -1040,7 +1075,7 @@ export default function NotificationTestCentre() {
                   </span>
                 </div>
                 <div className="max-h-80 overflow-y-auto space-y-2 pr-1">
-                  {auditReport.results?.map((r: any) => (
+                  {auditReport.results?.map((r) => (
                     <div
                       key={r.id}
                       className="p-2.5 rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] flex items-center justify-between text-xs"
