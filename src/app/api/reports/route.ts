@@ -23,6 +23,13 @@ export async function GET(req: NextRequest) {
     const publicView = searchParams.get("public") === "true";
 
     const reports = await getReports({ type, category, status, userId, publicView });
+
+    // Always strip distinctive_secret from non-staff API responses unless explicitly private
+    // This prevents accidental exposure of ownership verification secrets
+    if (!publicView) {
+      const sanitised = (reports || []).map(({ distinctive_secret: _ds, ...rest }) => rest);
+      return NextResponse.json({ reports: sanitised });
+    }
     return NextResponse.json({ reports });
   } catch (err: unknown) {
     console.error("GET /api/reports error:", err);

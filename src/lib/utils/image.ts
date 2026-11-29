@@ -25,9 +25,6 @@ export function formatImageUrl(path?: string | null): string | null {
   }
 
   // Supabase storage object path (e.g. reports/1794471374853_...jpg)
-  const supabaseUrl =
-    process.env.NEXT_PUBLIC_SUPABASE_URL || "https://azjyyijcrqqqjbpifgcb.supabase.co";
-  const bucket = process.env.NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET || "findr-images";
-
-  return `${supabaseUrl}/storage/v1/object/public/${bucket}/${trimmed}`;
+  // Route through the server-side proxy since the bucket is private
+  return `/api/storage/${trimmed}`;
 }

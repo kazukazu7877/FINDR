@@ -189,7 +189,7 @@ export default function FindrApp() {
     try {
       setLoading(true);
       const [repRes, matchRes] = await Promise.all([
-        fetch("/api/reports"),
+        fetch("/api/reports?public=true"),
         fetch("/api/matches"),
       ]);
 
