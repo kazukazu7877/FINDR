@@ -125,7 +125,7 @@ export function Navbar({
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-[#2d244a] bg-[#0d0a1a]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full border-b border-[#E4E8E2] bg-[#F7F7F2]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand / Logo */}
         <div className="flex items-center gap-2 sm:gap-6 min-w-0">
@@ -133,25 +133,25 @@ export function Navbar({
             onClick={(e) => handleSmoothNav("home", e)}
             className="flex items-center gap-2 sm:gap-2.5 text-left transition hover:opacity-90 focus:outline-none min-w-0"
           >
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 shadow-lg shadow-purple-900/30">
-              <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#286B65] shadow-md shadow-[#286B65]/20">
+              <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-[#FDF7EC]" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="text-lg sm:text-xl font-bold tracking-tight text-white">FINDR</span>
-                <span className="rounded bg-violet-500/20 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-violet-300 border border-violet-500/30">
+                <span className="text-lg sm:text-xl font-bold tracking-tight text-[#263331]">FINDR</span>
+                <span className="rounded bg-[#EEF4F0] px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-[#286B65] border border-[#91ADA0]/30">
                   CAMPUS
                 </span>
               </div>
-              <p className="hidden sm:block text-[10px] text-zinc-400">AI Lost & Found Intelligence</p>
+              <p className="hidden sm:block text-[10px] text-[#697773]">AI Lost & Found Intelligence</p>
             </div>
           </button>
 
           {/* Mode Indicator Pill (When logged in) */}
           {currentUser && (
-            <div className="hidden md:flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-950/40 px-3 py-1 text-xs">
-              <span className={`h-2 w-2 rounded-full ${mode === "staff" ? "bg-amber-400 animate-pulse" : "bg-emerald-400"}`} />
-              <span className="font-medium text-violet-200">
+            <div className="hidden md:flex items-center gap-2 rounded-full border border-[#E4E8E2] bg-[#EEF4F0] px-3 py-1 text-xs">
+              <span className={`h-2 w-2 rounded-full ${mode === "staff" ? "bg-[#B57E24] animate-pulse" : "bg-[#2B7855]"}`} />
+              <span className="font-medium text-[#263331]">
                 {mode === "staff" ? "Staff Supervisory Mode" : "Student User Mode"}
               </span>
             </div>
@@ -167,8 +167,8 @@ export function Navbar({
                   onClick={() => onNavigateTab("dashboard")}
                   className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                     activeTab === "dashboard"
-                      ? "bg-violet-600/30 text-violet-200 border border-violet-500/30"
-                      : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                      : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331]"
                   }`}
                 >
                   Dashboard
@@ -177,8 +177,8 @@ export function Navbar({
                   onClick={() => onNavigateTab("browse")}
                   className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                     activeTab === "browse"
-                      ? "bg-violet-600/30 text-violet-200 border border-violet-500/30"
-                      : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                      : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331]"
                   }`}
                 >
                   Browse Reports
@@ -187,8 +187,8 @@ export function Navbar({
                   onClick={() => onNavigateTab("my-reports")}
                   className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                     activeTab === "my-reports"
-                      ? "bg-violet-600/30 text-violet-200 border border-violet-500/30"
-                      : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                      : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331]"
                   }`}
                 >
                   My Reports & Tracker
@@ -200,8 +200,8 @@ export function Navbar({
                   onClick={() => onNavigateTab("staff-dashboard")}
                   className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                     activeTab === "staff-dashboard"
-                      ? "bg-amber-500/20 text-amber-200 border border-amber-500/40 font-semibold shadow-sm"
-                      : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#FEF7EB] text-[#B57E24] border border-[#E8BC70]/40 font-semibold shadow-sm"
+                      : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331]"
                   }`}
                 >
                   Staff Overview
@@ -210,13 +210,13 @@ export function Navbar({
                   onClick={() => onNavigateTab("staff-matches")}
                   className={`rounded-lg px-3 py-1.5 text-sm font-medium transition flex items-center gap-1.5 ${
                     activeTab === "staff-matches"
-                      ? "bg-amber-500/20 text-amber-200 border border-amber-500/40 font-semibold shadow-sm"
-                      : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#FEF7EB] text-[#B57E24] border border-[#E8BC70]/40 font-semibold shadow-sm"
+                      : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331]"
                   }`}
                 >
                   <span>AI Match Review</span>
                   {pendingMatchesCount > 0 && (
-                    <span className="rounded-full bg-amber-500/30 px-1.5 py-0.2 text-[10px] font-bold text-amber-200 border border-amber-500/40">
+                    <span className="rounded-full bg-[#E8BC70]/30 px-1.5 py-0.2 text-[10px] font-bold text-[#B57E24] border border-[#E8BC70]/40">
                       {pendingMatchesCount}
                     </span>
                   )}
@@ -225,13 +225,13 @@ export function Navbar({
                   onClick={() => onNavigateTab("staff-claims")}
                   className={`rounded-lg px-3 py-1.5 text-sm font-medium transition flex items-center gap-1.5 ${
                     activeTab === "staff-claims"
-                      ? "bg-amber-500/20 text-amber-200 border border-amber-500/40 font-semibold shadow-sm"
-                      : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#FEF7EB] text-[#B57E24] border border-[#E8BC70]/40 font-semibold shadow-sm"
+                      : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331]"
                   }`}
                 >
                   <span>Ownership Claims</span>
                   {pendingClaimsCount > 0 && (
-                    <span className="rounded-full bg-amber-500/30 px-1.5 py-0.2 text-[10px] font-bold text-amber-200 border border-amber-500/40">
+                    <span className="rounded-full bg-[#E8BC70]/30 px-1.5 py-0.2 text-[10px] font-bold text-[#B57E24] border border-[#E8BC70]/40">
                       {pendingClaimsCount}
                     </span>
                   )}
@@ -240,8 +240,8 @@ export function Navbar({
                   onClick={() => onNavigateTab("staff-manual")}
                   className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                     activeTab === "staff-manual"
-                      ? "bg-amber-500/20 text-amber-200 border border-amber-500/40 font-semibold shadow-sm"
-                      : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#FEF7EB] text-[#B57E24] border border-[#E8BC70]/40 font-semibold shadow-sm"
+                      : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331]"
                   }`}
                 >
                   Manual Matching
@@ -255,8 +255,8 @@ export function Navbar({
                 onClick={(e) => handleSmoothNav("home", e)}
                 className={`rounded-lg px-3 py-1.5 text-sm transition ${
                   activeSection === "home"
-                    ? "bg-violet-600/30 text-violet-200 border border-violet-500/30 font-semibold shadow-sm"
-                    : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white font-medium"
+                    ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold shadow-sm"
+                    : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331] font-medium"
                 }`}
               >
                 Home
@@ -266,8 +266,8 @@ export function Navbar({
                 onClick={(e) => handleSmoothNav("how-it-works", e)}
                 className={`rounded-lg px-3 py-1.5 text-sm transition ${
                   activeSection === "how-it-works"
-                    ? "bg-violet-600/30 text-violet-200 border border-violet-500/30 font-semibold shadow-sm"
-                    : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white font-medium"
+                    ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold shadow-sm"
+                    : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331] font-medium"
                 }`}
               >
                 How It Works
@@ -277,8 +277,8 @@ export function Navbar({
                 onClick={(e) => handleSmoothNav("why-findr", e)}
                 className={`rounded-lg px-3 py-1.5 text-sm transition ${
                   activeSection === "why-findr"
-                    ? "bg-violet-600/30 text-violet-200 border border-violet-500/30 font-semibold shadow-sm"
-                    : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white font-medium"
+                    ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold shadow-sm"
+                    : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331] font-medium"
                 }`}
               >
                 Why FINDR
@@ -288,8 +288,8 @@ export function Navbar({
                 onClick={(e) => handleSmoothNav("faqs", e)}
                 className={`rounded-lg px-3 py-1.5 text-sm transition ${
                   activeSection === "faqs"
-                    ? "bg-violet-600/30 text-violet-200 border border-violet-500/30 font-semibold shadow-sm"
-                    : "text-zinc-300 hover:bg-zinc-800/40 hover:text-white font-medium"
+                    ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold shadow-sm"
+                    : "text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331] font-medium"
                 }`}
               >
                 FAQs
@@ -297,7 +297,7 @@ export function Navbar({
               {currentUser && (
                 <button
                   onClick={() => onNavigateTab(mode === "staff" ? "staff-dashboard" : "dashboard")}
-                  className="rounded-lg px-3 py-1.5 text-sm font-medium text-violet-300 hover:bg-violet-950/40 hover:text-white transition flex items-center gap-1 ml-1"
+                  className="rounded-lg px-3 py-1.5 text-sm font-medium text-[#286B65] hover:bg-[#EEF4F0] transition flex items-center gap-1 ml-1"
                 >
                   <ArrowRight className="h-3.5 w-3.5" />
                   <span>Workspace</span>
@@ -318,12 +318,12 @@ export function Navbar({
                     setNotifOpen(!notifOpen);
                     setProfileOpen(false);
                   }}
-                  className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-[#161224] text-zinc-300 transition hover:border-violet-500/40 hover:text-white focus:outline-none"
+                  className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] text-[#697773] transition hover:border-[#286B65]/50 hover:text-[#263331] focus:outline-none shadow-sm"
                   aria-label="Notifications"
                 >
                   <Bell className="h-5 w-5" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-violet-600 text-[10px] font-bold text-white shadow-md">
+                    <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#286B65] text-[10px] font-bold text-white shadow-sm">
                       {unreadCount}
                     </span>
                   )}
@@ -333,22 +333,22 @@ export function Navbar({
                 {notifOpen && (
                   <>
                     <div
-                      className="fixed inset-0 z-40 bg-black/60 md:hidden"
+                      className="fixed inset-0 z-40 bg-black/20 md:hidden"
                       onClick={() => setNotifOpen(false)}
                       aria-hidden="true"
                     />
-                    <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-sm rounded-2xl border border-violet-500/30 bg-[#17122b] p-4 shadow-2xl shadow-purple-950/80 z-50 animate-fade-in-up">
-                      <div className="flex items-center justify-between border-b border-zinc-800 pb-2 mb-3">
+                    <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-sm rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 shadow-xl z-50 animate-fade-in-up">
+                      <div className="flex items-center justify-between border-b border-[#E4E8E2] pb-2 mb-3">
                         <div className="flex items-center gap-2">
-                          <Bell className="h-4 w-4 text-violet-400" />
-                          <h4 className="text-sm font-semibold text-white">Notifications</h4>
+                          <Bell className="h-4 w-4 text-[#286B65]" />
+                          <h4 className="text-sm font-semibold text-[#263331]">Notifications</h4>
                         </div>
-                        <span className="text-xs text-zinc-400">{notifications.length} total</span>
+                        <span className="text-xs text-[#697773]">{notifications.length} total</span>
                       </div>
 
                       {notifications.length === 0 ? (
-                        <div className="py-8 text-center text-zinc-400 text-xs">
-                          <CheckCircle2 className="mx-auto h-8 w-8 text-zinc-600 mb-2" />
+                        <div className="py-8 text-center text-[#697773] text-xs">
+                          <CheckCircle2 className="mx-auto h-8 w-8 text-[#91ADA0] mb-2" />
                           No notifications right now.
                         </div>
                       ) : (
@@ -358,17 +358,17 @@ export function Navbar({
                               key={n.id}
                               className={`rounded-xl border p-3 text-left transition ${
                                 n.is_read
-                                  ? "border-zinc-800/60 bg-[#110e20] text-zinc-400"
-                                  : "border-violet-500/40 bg-violet-950/30 text-zinc-200"
+                                  ? "border-[#E4E8E2] bg-[#F7F7F2] text-[#697773]"
+                                  : "border-[#C8E2DE] bg-[#EAF3F2] text-[#263331]"
                               }`}
                             >
                               <div className="flex items-start justify-between gap-2">
-                                <span className="text-xs font-semibold text-violet-300">{n.title}</span>
-                                <span className="text-[10px] text-zinc-500 whitespace-nowrap">
+                                <span className="text-xs font-semibold text-[#286B65]">{n.title}</span>
+                                <span className="text-[10px] text-[#8C9995] whitespace-nowrap">
                                   {new Date(n.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                                 </span>
                               </div>
-                              <p className="mt-1 text-xs text-zinc-300 leading-relaxed">{n.message}</p>
+                              <p className="mt-1 text-xs text-[#263331] leading-relaxed">{n.message}</p>
                             </div>
                           ))}
                         </div>
@@ -385,37 +385,37 @@ export function Navbar({
                     setProfileOpen(!profileOpen);
                     setNotifOpen(false);
                   }}
-                  className="flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-[#161224] p-1.5 pl-3 transition hover:border-violet-500/40 focus:outline-none"
+                  className="flex items-center gap-2.5 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-1.5 pl-3 transition hover:border-[#286B65]/50 focus:outline-none shadow-sm"
                 >
                   <div className="text-right hidden sm:block">
-                    <p className="text-xs font-semibold text-white leading-none">{displayName}</p>
-                    <p className="text-[10px] text-violet-400 mt-1 capitalize leading-none">
+                    <p className="text-xs font-semibold text-[#263331] leading-none">{displayName}</p>
+                    <p className="text-[10px] text-[#286B65] mt-1 capitalize leading-none font-medium">
                       {currentUser.role} · {currentUser.academic_year || "Student"}
                     </p>
                   </div>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-violet-600 to-purple-500 font-bold text-white text-xs shadow">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#286B65] font-bold text-white text-xs shadow-sm">
                     {displayInitial}
                   </div>
-                  <ChevronDown className="h-4 w-4 text-zinc-400" />
+                  <ChevronDown className="h-4 w-4 text-[#697773]" />
                 </button>
 
                 {/* Dropdown Menu */}
                 {profileOpen && (
                   <>
                     <div
-                      className="fixed inset-0 z-40 bg-black/60 md:hidden"
+                      className="fixed inset-0 z-40 bg-black/20 md:hidden"
                       onClick={() => setProfileOpen(false)}
                       aria-hidden="true"
                     />
-                    <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-64 max-w-xs rounded-2xl border border-violet-500/30 bg-[#17122b] p-2 shadow-2xl shadow-purple-950/80 z-50 animate-fade-in-up">
-                      <div className="px-3 py-2 border-b border-zinc-800 mb-1">
-                        <p className="text-sm font-semibold text-white">{displayName}</p>
-                        <p className="text-xs text-zinc-400 truncate">{currentUser.email}</p>
-                        <div className="mt-1 flex items-center gap-1.5 text-[11px] text-violet-300">
-                          <span className="rounded bg-violet-900/60 px-1.5 py-0.2 border border-violet-700/40 font-mono capitalize">
+                    <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-64 max-w-xs rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-2 shadow-xl z-50 animate-fade-in-up">
+                      <div className="px-3 py-2 border-b border-[#E4E8E2] mb-1">
+                        <p className="text-sm font-semibold text-[#263331]">{displayName}</p>
+                        <p className="text-xs text-[#697773] truncate">{currentUser.email}</p>
+                        <div className="mt-1 flex items-center gap-1.5 text-[11px] text-[#286B65]">
+                          <span className="rounded bg-[#EEF4F0] px-1.5 py-0.2 border border-[#91ADA0]/30 font-medium capitalize">
                             {currentUser.role}
                           </span>
-                          <span>{currentUser.branch || "Campus"}</span>
+                          <span className="text-[#697773]">{currentUser.branch || "Campus"}</span>
                         </div>
                       </div>
 
@@ -424,9 +424,9 @@ export function Navbar({
                           setProfileOpen(false);
                           onOpenProfile();
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-zinc-200 transition hover:bg-violet-950/60 hover:text-white min-h-[42px]"
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-[#263331] transition hover:bg-[#EEF4F0] hover:text-[#286B65] min-h-[42px]"
                       >
-                        <User className="h-4 w-4 text-violet-400" />
+                        <User className="h-4 w-4 text-[#286B65]" />
                         My Academic Profile
                       </button>
 
@@ -435,9 +435,9 @@ export function Navbar({
                           setProfileOpen(false);
                           onNavigateTab(mode === "user" ? "my-reports" : "staff-dashboard");
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-zinc-200 transition hover:bg-violet-950/60 hover:text-white min-h-[42px]"
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-[#263331] transition hover:bg-[#EEF4F0] hover:text-[#286B65] min-h-[42px]"
                       >
-                        <Layers className="h-4 w-4 text-violet-400" />
+                        <Layers className="h-4 w-4 text-[#286B65]" />
                         {mode === "user" ? "My Reports & Claims" : "Staff Supervision"}
                       </button>
 
@@ -448,9 +448,9 @@ export function Navbar({
                             setProfileOpen(false);
                             onSwitchMode(mode === "user" ? "staff" : "user");
                           }}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-amber-300 transition hover:bg-amber-950/40 min-h-[42px]"
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-[#B57E24] transition hover:bg-[#FEF7EB] min-h-[42px]"
                         >
-                          <Shield className="h-4 w-4 text-amber-400" />
+                          <Shield className="h-4 w-4 text-[#B57E24]" />
                           Switch to {mode === "user" ? "Staff Mode" : "User Mode"}
                         </button>
                       )}
@@ -460,23 +460,23 @@ export function Navbar({
                         <a
                           href="/notifications-test"
                           onClick={() => setProfileOpen(false)}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-violet-300 transition hover:bg-violet-950/60 hover:text-white min-h-[42px]"
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-[#286B65] transition hover:bg-[#EEF4F0] min-h-[42px]"
                         >
-                          <Bell className="h-4 w-4 text-violet-400" />
+                          <Bell className="h-4 w-4 text-[#286B65]" />
                           Notification Test Centre
                         </a>
                       )}
 
-                      <div className="my-1 border-t border-zinc-800" />
+                      <div className="my-1 border-t border-[#E4E8E2]" />
 
                       <button
                         onClick={() => {
                           setProfileOpen(false);
                           onSignOut();
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-red-400 transition hover:bg-red-950/30 hover:text-red-300 min-h-[42px]"
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium text-[#B83E3E] transition hover:bg-[#FDEEEE] min-h-[42px]"
                       >
-                        <LogOut className="h-4 w-4 text-red-400" />
+                        <LogOut className="h-4 w-4 text-[#B83E3E]" />
                         Sign Out
                       </button>
                     </div>
@@ -488,13 +488,13 @@ export function Navbar({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onOpenAuth("login")}
-                className="hidden sm:inline-flex rounded-xl border border-violet-500/30 bg-[#161224] px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:border-violet-500/60 hover:text-white min-h-[40px] items-center"
+                className="hidden sm:inline-flex rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#263331] transition hover:border-[#91ADA0] hover:bg-[#EEF4F0] min-h-[40px] items-center shadow-sm"
               >
                 Sign In
               </button>
               <button
                 onClick={() => onOpenAuth("register")}
-                className="rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 px-3.5 sm:px-4 py-2 text-xs font-semibold text-white shadow-md shadow-violet-900/30 transition hover:from-violet-500 hover:to-purple-500 min-h-[40px] flex items-center"
+                className="rounded-xl bg-[#286B65] px-3.5 sm:px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#286B65]/20 transition hover:bg-[#1F544F] min-h-[40px] flex items-center"
               >
                 Get Started
               </button>
@@ -508,7 +508,7 @@ export function Navbar({
               setProfileOpen(false);
               setNotifOpen(false);
             }}
-            className="flex lg:hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-[#161224] text-zinc-300 transition hover:border-violet-500/40 hover:text-white focus:outline-none"
+            className="flex lg:hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] text-[#263331] transition hover:border-[#286B65]/50 focus:outline-none shadow-sm"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -518,7 +518,7 @@ export function Navbar({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-zinc-800 bg-[#120d24]/98 backdrop-blur-xl px-4 py-3.5 space-y-1.5 animate-fade-in-up shadow-2xl">
+        <div className="lg:hidden border-t border-[#E4E8E2] bg-[#F7F7F2]/98 backdrop-blur-xl px-4 py-3.5 space-y-1.5 animate-fade-in-up shadow-xl">
           {currentUser && activeTab !== "home" ? (
             mode === "user" ? (
               <>
@@ -529,8 +529,8 @@ export function Navbar({
                   }}
                   className={`w-full text-left rounded-xl px-4 py-3 text-sm font-medium min-h-[44px] flex items-center transition ${
                     activeTab === "dashboard"
-                      ? "bg-violet-600/30 text-violet-200 border border-violet-500/30"
-                      : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                      : "text-[#263331] hover:bg-[#EEF4F0]"
                   }`}
                 >
                   Dashboard
@@ -542,8 +542,8 @@ export function Navbar({
                   }}
                   className={`w-full text-left rounded-xl px-4 py-3 text-sm font-medium min-h-[44px] flex items-center transition ${
                     activeTab === "browse"
-                      ? "bg-violet-600/30 text-violet-200 border border-violet-500/30"
-                      : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                      : "text-[#263331] hover:bg-[#EEF4F0]"
                   }`}
                 >
                   Browse Reports
@@ -555,8 +555,8 @@ export function Navbar({
                   }}
                   className={`w-full text-left rounded-xl px-4 py-3 text-sm font-medium min-h-[44px] flex items-center transition ${
                     activeTab === "my-reports"
-                      ? "bg-violet-600/30 text-violet-200 border border-violet-500/30"
-                      : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                      : "text-[#263331] hover:bg-[#EEF4F0]"
                   }`}
                 >
                   My Reports & Tracker
@@ -571,8 +571,8 @@ export function Navbar({
                   }}
                   className={`w-full text-left rounded-xl px-4 py-3 text-sm font-medium min-h-[44px] flex items-center justify-between transition ${
                     activeTab === "staff-dashboard"
-                      ? "bg-amber-500/20 text-amber-200 border border-amber-500/40 font-semibold"
-                      : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#FEF7EB] text-[#B57E24] border border-[#E8BC70]/40 font-semibold"
+                      : "text-[#263331] hover:bg-[#EEF4F0]"
                   }`}
                 >
                   <span>Staff Overview</span>
@@ -584,13 +584,13 @@ export function Navbar({
                   }}
                   className={`w-full text-left rounded-xl px-4 py-3 text-sm font-medium min-h-[44px] flex items-center justify-between transition ${
                     activeTab === "staff-matches"
-                      ? "bg-amber-500/20 text-amber-200 border border-amber-500/40 font-semibold"
-                      : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#FEF7EB] text-[#B57E24] border border-[#E8BC70]/40 font-semibold"
+                      : "text-[#263331] hover:bg-[#EEF4F0]"
                   }`}
                 >
                   <span>AI Match Review</span>
                   {pendingMatchesCount > 0 && (
-                    <span className="rounded-full bg-amber-500/30 px-2 py-0.5 text-[11px] font-bold text-amber-200 border border-amber-500/40">
+                    <span className="rounded-full bg-[#E8BC70]/30 px-2 py-0.5 text-[11px] font-bold text-[#B57E24] border border-[#E8BC70]/40">
                       {pendingMatchesCount}
                     </span>
                   )}
@@ -602,13 +602,13 @@ export function Navbar({
                   }}
                   className={`w-full text-left rounded-xl px-4 py-3 text-sm font-medium min-h-[44px] flex items-center justify-between transition ${
                     activeTab === "staff-claims"
-                      ? "bg-amber-500/20 text-amber-200 border border-amber-500/40 font-semibold"
-                      : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#FEF7EB] text-[#B57E24] border border-[#E8BC70]/40 font-semibold"
+                      : "text-[#263331] hover:bg-[#EEF4F0]"
                   }`}
                 >
                   <span>Ownership Claims</span>
                   {pendingClaimsCount > 0 && (
-                    <span className="rounded-full bg-amber-500/30 px-2 py-0.5 text-[11px] font-bold text-amber-200 border border-amber-500/40">
+                    <span className="rounded-full bg-[#E8BC70]/30 px-2 py-0.5 text-[11px] font-bold text-[#B57E24] border border-[#E8BC70]/40">
                       {pendingClaimsCount}
                     </span>
                   )}
@@ -620,8 +620,8 @@ export function Navbar({
                   }}
                   className={`w-full text-left rounded-xl px-4 py-3 text-sm font-medium min-h-[44px] flex items-center justify-between transition ${
                     activeTab === "staff-manual"
-                      ? "bg-amber-500/20 text-amber-200 border border-amber-500/40 font-semibold"
-                      : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white"
+                      ? "bg-[#FEF7EB] text-[#B57E24] border border-[#E8BC70]/40 font-semibold"
+                      : "text-[#263331] hover:bg-[#EEF4F0]"
                   }`}
                 >
                   <span>Manual Matching</span>
@@ -635,8 +635,8 @@ export function Navbar({
                 onClick={(e) => handleSmoothNav("home", e)}
                 className={`block w-full text-left rounded-xl px-4 py-3 text-sm min-h-[44px] flex items-center transition ${
                   activeSection === "home"
-                    ? "bg-violet-600/30 text-violet-200 border border-violet-500/30 font-semibold"
-                    : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white font-medium"
+                    ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                    : "text-[#263331] hover:bg-[#EEF4F0] font-medium"
                 }`}
               >
                 Home
@@ -646,8 +646,8 @@ export function Navbar({
                 onClick={(e) => handleSmoothNav("how-it-works", e)}
                 className={`block w-full text-left rounded-xl px-4 py-3 text-sm min-h-[44px] flex items-center transition ${
                   activeSection === "how-it-works"
-                    ? "bg-violet-600/30 text-violet-200 border border-violet-500/30 font-semibold"
-                    : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white font-medium"
+                    ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                    : "text-[#263331] hover:bg-[#EEF4F0] font-medium"
                 }`}
               >
                 How It Works
@@ -657,8 +657,8 @@ export function Navbar({
                 onClick={(e) => handleSmoothNav("why-findr", e)}
                 className={`block w-full text-left rounded-xl px-4 py-3 text-sm min-h-[44px] flex items-center transition ${
                   activeSection === "why-findr"
-                    ? "bg-violet-600/30 text-violet-200 border border-violet-500/30 font-semibold"
-                    : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white font-medium"
+                    ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                    : "text-[#263331] hover:bg-[#EEF4F0] font-medium"
                 }`}
               >
                 Why FINDR
@@ -668,8 +668,8 @@ export function Navbar({
                 onClick={(e) => handleSmoothNav("faqs", e)}
                 className={`block w-full text-left rounded-xl px-4 py-3 text-sm min-h-[44px] flex items-center transition ${
                   activeSection === "faqs"
-                    ? "bg-violet-600/30 text-violet-200 border border-violet-500/30 font-semibold"
-                    : "text-zinc-200 hover:bg-zinc-800/40 hover:text-white font-medium"
+                    ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                    : "text-[#263331] hover:bg-[#EEF4F0] font-medium"
                 }`}
               >
                 FAQs
@@ -677,13 +677,13 @@ export function Navbar({
 
               {/* Mobile Auth Actions when logged out */}
               {!currentUser && (
-                <div className="pt-2 border-t border-zinc-800/80 space-y-2">
+                <div className="pt-2 border-t border-[#E4E8E2] space-y-2">
                   <button
                     onClick={() => {
                       setMobileMenuOpen(false);
                       onOpenAuth("login");
                     }}
-                    className="w-full text-center rounded-xl border border-violet-500/30 bg-[#161224] px-4 py-3 text-sm font-semibold text-zinc-200 transition hover:border-violet-500/60 hover:text-white min-h-[44px] flex items-center justify-center"
+                    className="w-full text-center rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-4 py-3 text-sm font-semibold text-[#263331] transition hover:bg-[#EEF4F0] hover:border-[#91ADA0] min-h-[44px] flex items-center justify-center shadow-sm"
                   >
                     Sign In
                   </button>
@@ -692,7 +692,7 @@ export function Navbar({
                       setMobileMenuOpen(false);
                       onOpenAuth("register");
                     }}
-                    className="w-full text-center rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-violet-900/30 transition hover:from-violet-500 hover:to-purple-500 min-h-[44px] flex items-center justify-center"
+                    className="w-full text-center rounded-xl bg-[#286B65] px-4 py-3 text-sm font-semibold text-white shadow-md shadow-[#286B65]/20 transition hover:bg-[#1F544F] min-h-[44px] flex items-center justify-center"
                   >
                     Get Started
                   </button>
@@ -705,7 +705,7 @@ export function Navbar({
                     onNavigateTab(mode === "staff" ? "staff-dashboard" : "dashboard");
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full text-left rounded-xl px-4 py-3 text-sm font-medium min-h-[44px] text-violet-300 hover:bg-violet-950/40 hover:text-white transition flex items-center justify-between"
+                  className="w-full text-left rounded-xl px-4 py-3 text-sm font-medium min-h-[44px] text-[#286B65] hover:bg-[#EEF4F0] transition flex items-center justify-between"
                 >
                   <span>Go to Workspace</span>
                   <ArrowRight className="h-4 w-4" />
@@ -721,7 +721,7 @@ export function Navbar({
     {currentUser && (
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-violet-500/20 bg-[#0d0a1a]/95 backdrop-blur-xl px-2 py-1 shadow-[0_-4px_25px_rgba(0,0,0,0.6)]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[#E4E8E2] bg-[#FFFFFF]/98 backdrop-blur-xl px-2 py-1 shadow-[0_-4px_20px_rgba(38,51,49,0.06)]"
       >
         <div className="grid grid-cols-4 w-full max-w-md mx-auto">
           {mode === "user" ? (
@@ -733,8 +733,8 @@ export function Navbar({
                 }}
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[48px] ${
                   activeTab === "dashboard" && !notifOpen
-                    ? "text-violet-300 font-bold"
-                    : "text-zinc-400 hover:text-white"
+                    ? "text-[#286B65] font-bold"
+                    : "text-[#697773] hover:text-[#263331]"
                 }`}
               >
                 <LayoutDashboard className="h-5 w-5" />
@@ -748,8 +748,8 @@ export function Navbar({
                 }}
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[48px] ${
                   activeTab === "browse" && !notifOpen
-                    ? "text-violet-300 font-bold"
-                    : "text-zinc-400 hover:text-white"
+                    ? "text-[#286B65] font-bold"
+                    : "text-[#697773] hover:text-[#263331]"
                 }`}
               >
                 <Search className="h-5 w-5" />
@@ -763,8 +763,8 @@ export function Navbar({
                 }}
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[48px] ${
                   activeTab === "my-reports" && !notifOpen
-                    ? "text-violet-300 font-bold"
-                    : "text-zinc-400 hover:text-white"
+                    ? "text-[#286B65] font-bold"
+                    : "text-[#697773] hover:text-[#263331]"
                 }`}
               >
                 <FileText className="h-5 w-5" />
@@ -778,14 +778,14 @@ export function Navbar({
                 }}
                 className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[48px] ${
                   notifOpen
-                    ? "text-violet-300 font-bold"
-                    : "text-zinc-400 hover:text-white"
+                    ? "text-[#286B65] font-bold"
+                    : "text-[#697773] hover:text-[#263331]"
                 }`}
               >
                 <div className="relative">
                   <Bell className="h-5 w-5" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-violet-600 text-[9px] font-bold text-white shadow-md">
+                    <span className="absolute -top-1 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#286B65] text-[9px] font-bold text-white shadow-sm">
                       {unreadCount}
                     </span>
                   )}
@@ -802,8 +802,8 @@ export function Navbar({
                 }}
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[48px] ${
                   activeTab === "staff-dashboard"
-                    ? "text-amber-300 font-bold"
-                    : "text-zinc-400 hover:text-white"
+                    ? "text-[#B57E24] font-bold"
+                    : "text-[#697773] hover:text-[#263331]"
                 }`}
               >
                 <Shield className="h-5 w-5" />
@@ -817,14 +817,14 @@ export function Navbar({
                 }}
                 className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[48px] ${
                   activeTab === "staff-matches"
-                    ? "text-amber-300 font-bold"
-                    : "text-zinc-400 hover:text-white"
+                    ? "text-[#B57E24] font-bold"
+                    : "text-[#697773] hover:text-[#263331]"
                 }`}
               >
                 <div className="relative">
                   <Sparkles className="h-5 w-5" />
                   {pendingMatchesCount > 0 && (
-                    <span className="absolute -top-1 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-[9px] font-bold text-black shadow-md">
+                    <span className="absolute -top-1 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#E8BC70] text-[9px] font-bold text-[#263331] shadow-sm">
                       {pendingMatchesCount}
                     </span>
                   )}
@@ -839,14 +839,14 @@ export function Navbar({
                 }}
                 className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[48px] ${
                   activeTab === "staff-claims"
-                    ? "text-amber-300 font-bold"
-                    : "text-zinc-400 hover:text-white"
+                    ? "text-[#B57E24] font-bold"
+                    : "text-[#697773] hover:text-[#263331]"
                 }`}
               >
                 <div className="relative">
                   <UserCheck className="h-5 w-5" />
                   {pendingClaimsCount > 0 && (
-                    <span className="absolute -top-1 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-[9px] font-bold text-black shadow-md">
+                    <span className="absolute -top-1 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#E8BC70] text-[9px] font-bold text-[#263331] shadow-sm">
                       {pendingClaimsCount}
                     </span>
                   )}
@@ -861,8 +861,8 @@ export function Navbar({
                 }}
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition min-h-[48px] ${
                   activeTab === "staff-manual"
-                    ? "text-amber-300 font-bold"
-                    : "text-zinc-400 hover:text-white"
+                    ? "text-[#B57E24] font-bold"
+                    : "text-[#697773] hover:text-[#263331]"
                 }`}
               >
                 <Layers className="h-5 w-5" />

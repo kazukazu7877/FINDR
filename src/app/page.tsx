@@ -453,12 +453,12 @@ export default function FindrApp() {
   }, [reports, currentUser]);
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#0a0715] text-[#f0eef5] selection:bg-violet-500 selection:text-white overflow-x-hidden">
-      {/* ── Ambient Background Lighting Orbs (Layered Depth) ── */}
+    <div className="relative min-h-screen flex flex-col bg-[#F7F7F2] text-[#263331] selection:bg-[#286B65] selection:text-white overflow-x-hidden">
+      {/* ── Ambient Background Lighting (Layered Soft Depth) ── */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden max-w-full">
-        <div className="absolute -top-40 left-1/4 h-[320px] w-[320px] sm:h-[550px] sm:w-[550px] rounded-full bg-violet-600/10 blur-[100px] sm:blur-[150px] animate-pulse-slow" />
-        <div className="absolute top-1/3 right-0 sm:-right-40 h-[320px] w-[320px] sm:h-[600px] sm:w-[600px] rounded-full bg-purple-700/10 blur-[110px] sm:blur-[170px] animate-drift" />
-        <div className="absolute -bottom-40 left-10 h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] rounded-full bg-indigo-600/10 blur-[100px] sm:blur-[150px] animate-pulse-slow" />
+        <div className="absolute -top-40 left-1/4 h-[320px] w-[320px] sm:h-[550px] sm:w-[550px] rounded-full bg-[#286B65]/5 blur-[100px] sm:blur-[150px] animate-pulse-slow" />
+        <div className="absolute top-1/3 right-0 sm:-right-40 h-[320px] w-[320px] sm:h-[600px] sm:w-[600px] rounded-full bg-[#91ADA0]/10 blur-[110px] sm:blur-[170px]" />
+        <div className="absolute -bottom-40 left-10 h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] rounded-full bg-[#E8BC70]/8 blur-[100px] sm:blur-[150px]" />
       </div>
 
       {/* Top Application Header & Profile Taskbar */}
@@ -520,15 +520,15 @@ export default function FindrApp() {
             {activeTab === "dashboard" && (
               <div className="space-y-8 animate-fadeIn">
                 {/* Welcome Hero Banner */}
-                <div className="relative overflow-hidden rounded-3xl border border-violet-500/30 bg-gradient-to-r from-[#17122e] via-[#1a1435] to-[#130f26] p-4 sm:p-6 md:p-8 shadow-xl">
+                <div className="relative overflow-hidden rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 md:p-8 shadow-sm">
                   <div className="max-w-2xl">
-                    <span className="rounded-full bg-violet-500/20 px-3 py-1 text-xs font-semibold text-violet-300 border border-violet-500/30">
+                    <span className="rounded-full bg-[#EEF4F0] px-3 py-1 text-xs font-semibold text-[#286B65] border border-[#C8E2DE]">
                       Campus Student Portal
                     </span>
-                    <h2 className="mt-3 text-xl sm:text-2xl md:text-3xl font-bold text-white">
+                    <h2 className="mt-3 text-xl sm:text-2xl md:text-3xl font-bold text-[#263331]">
                       Welcome back, {currentUser.full_name || currentUser.name || "User"}!
                     </h2>
-                    <p className="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    <p className="mt-2 text-xs sm:text-sm text-[#697773] leading-relaxed">
                       Lost an item or found someone&apos;s belonging? Use the quick actions below.
                       FINDR&apos;s 65–25–10 AI engine monitors reports 24/7 with human staff supervision.
                     </p>
@@ -542,7 +542,7 @@ export default function FindrApp() {
                         setFormType("lost");
                         setActiveTab("report-lost");
                       }}
-                      className="flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-pink-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-950/40 hover:from-red-500 hover:to-pink-500 transition min-h-[46px] w-full sm:w-auto"
+                      className="flex items-center justify-center gap-2.5 rounded-2xl bg-[#B83E3E] px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#A33535] transition min-h-[46px] w-full sm:w-auto"
                     >
                       <PlusCircle className="h-5 w-5" />
                       <span>Report a Lost Item</span>
@@ -554,7 +554,7 @@ export default function FindrApp() {
                         setFormType("found");
                         setActiveTab("report-found");
                       }}
-                      className="flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-teal-950/40 hover:from-emerald-500 hover:to-teal-500 transition min-h-[46px] w-full sm:w-auto"
+                      className="flex items-center justify-center gap-2.5 rounded-2xl bg-[#286B65] px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#1F544F] transition min-h-[46px] w-full sm:w-auto"
                     >
                       <PlusCircle className="h-5 w-5" />
                       <span>Report a Found Item</span>
@@ -562,7 +562,7 @@ export default function FindrApp() {
 
                     <button
                       onClick={() => setActiveTab("browse")}
-                      className="flex items-center justify-center gap-2 rounded-2xl border border-violet-500/40 bg-violet-950/30 px-5 py-3.5 text-sm font-semibold text-violet-200 hover:bg-violet-900/40 transition min-h-[46px] w-full sm:w-auto"
+                      className="flex items-center justify-center gap-2 rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] px-5 py-3.5 text-sm font-semibold text-[#263331] hover:bg-[#EEF4F0] hover:border-[#91ADA0] transition min-h-[46px] w-full sm:w-auto shadow-sm"
                     >
                       <Search className="h-4 w-4" />
                       <span>Browse Campus Reports</span>
@@ -572,28 +572,28 @@ export default function FindrApp() {
 
                 {/* Dashboard Metrics */}
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
-                  <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-3.5 sm:p-4 card-interactive cursor-default">
-                    <span className="text-xs text-zinc-300 font-medium">My Active Reports</span>
-                    <p className="mt-1 text-xl sm:text-2xl font-bold text-white">{myReports.length}</p>
-                    <span className="text-[11px] text-violet-400 mt-1 block">Live in system</span>
+                  <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-3.5 sm:p-4 card-interactive cursor-default shadow-sm">
+                    <span className="text-xs text-[#697773] font-medium">My Active Reports</span>
+                    <p className="mt-1 text-xl sm:text-2xl font-bold text-[#263331]">{myReports.length}</p>
+                    <span className="text-[11px] text-[#286B65] mt-1 block font-medium">Live in system</span>
                   </div>
 
-                  <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-3.5 sm:p-4 card-interactive cursor-default">
-                    <span className="text-xs text-zinc-300 font-medium">My Active Claims</span>
-                    <p className="mt-1 text-xl sm:text-2xl font-bold text-white">{claims.length}</p>
-                    <span className="text-[11px] text-amber-400 mt-1 block">Under staff review</span>
+                  <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-3.5 sm:p-4 card-interactive cursor-default shadow-sm">
+                    <span className="text-xs text-[#697773] font-medium">My Active Claims</span>
+                    <p className="mt-1 text-xl sm:text-2xl font-bold text-[#263331]">{claims.length}</p>
+                    <span className="text-[11px] text-[#B57E24] mt-1 block font-medium">Under staff review</span>
                   </div>
 
-                  <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-3.5 sm:p-4 card-interactive cursor-default">
-                    <span className="text-xs text-zinc-300 font-medium">Campus Reports</span>
-                    <p className="mt-1 text-xl sm:text-2xl font-bold text-white">{reports.length}</p>
-                    <span className="text-[11px] text-emerald-400 mt-1 block">Total indexed</span>
+                  <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-3.5 sm:p-4 card-interactive cursor-default shadow-sm">
+                    <span className="text-xs text-[#697773] font-medium">Campus Reports</span>
+                    <p className="mt-1 text-xl sm:text-2xl font-bold text-[#263331]">{reports.length}</p>
+                    <span className="text-[11px] text-[#2B7855] mt-1 block font-medium">Total indexed</span>
                   </div>
 
-                  <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-3.5 sm:p-4 card-interactive cursor-default">
-                    <span className="text-xs text-zinc-300 font-medium">AI Matches Flagged</span>
-                    <p className="mt-1 text-xl sm:text-2xl font-bold text-white">{matches.length}</p>
-                    <span className="text-[11px] text-purple-400 mt-1 block">Supervised pairings</span>
+                  <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-3.5 sm:p-4 card-interactive cursor-default shadow-sm">
+                    <span className="text-xs text-[#697773] font-medium">AI Matches Flagged</span>
+                    <p className="mt-1 text-xl sm:text-2xl font-bold text-[#263331]">{matches.length}</p>
+                    <span className="text-[11px] text-[#645598] mt-1 block font-medium">Supervised pairings</span>
                   </div>
                 </div>
 
@@ -601,24 +601,24 @@ export default function FindrApp() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <h3 className="text-lg font-bold text-white">My Active Reports & Live Status</h3>
-                      <p className="text-xs text-zinc-400">
+                      <h3 className="text-lg font-bold text-[#263331]">My Active Reports & Live Status</h3>
+                      <p className="text-xs text-[#697773]">
                         Real-time status tracking powered by database state and AI analysis.
                       </p>
                     </div>
                     <button
                       onClick={() => setActiveTab("my-reports")}
-                      className="text-xs font-semibold text-violet-400 hover:text-violet-300 flex items-center gap-1"
+                      className="text-xs font-semibold text-[#286B65] hover:underline flex items-center gap-1"
                     >
                       View All Reports <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
 
                   {myReports.length === 0 ? (
-                    <div className="rounded-2xl border border-dashed border-zinc-800 bg-[#120e22] p-8 text-center">
-                      <Briefcase className="mx-auto h-10 w-10 text-zinc-600 mb-2" />
-                      <h4 className="text-sm font-semibold text-zinc-300">No active reports yet</h4>
-                      <p className="mt-1 text-xs text-zinc-500 max-w-sm mx-auto">
+                    <div className="rounded-2xl border border-dashed border-[#E4E8E2] bg-[#FFFFFF] p-8 text-center shadow-sm">
+                      <Briefcase className="mx-auto h-10 w-10 text-[#8C9995] mb-2" />
+                      <h4 className="text-sm font-semibold text-[#263331]">No active reports yet</h4>
+                      <p className="mt-1 text-xs text-[#697773] max-w-sm mx-auto">
                         If you have lost an item or discovered a lost belonging on campus, report it now to trigger AI matching.
                       </p>
                       <button
@@ -626,7 +626,7 @@ export default function FindrApp() {
                           setFormType("lost");
                           setActiveTab("report-lost");
                         }}
-                        className="mt-4 rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-500 transition"
+                        className="mt-4 rounded-xl bg-[#286B65] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1F544F] transition shadow-sm"
                       >
                         Report a Belonging
                       </button>
@@ -657,29 +657,29 @@ export default function FindrApp() {
               <div className="max-w-2xl mx-auto animate-fadeIn">
                 <button
                   onClick={() => setActiveTab("dashboard")}
-                  className="mb-4 text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1 transition"
+                  className="mb-4 text-xs font-semibold text-[#697773] hover:text-[#263331] flex items-center gap-1 transition"
                 >
                   ← Back to Dashboard
                 </button>
 
-                <div className="rounded-3xl border border-violet-500/30 bg-[#151128] p-4 sm:p-6 md:p-8 shadow-2xl">
+                <div className="rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 md:p-8 shadow-sm">
                   {/* Form Title & Context */}
-                  <div className="border-b border-zinc-800 pb-4 mb-6">
+                  <div className="border-b border-[#E4E8E2] pb-4 mb-6">
                     <span
                       className={`inline-block rounded px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
                         formType === "lost"
-                          ? "bg-rose-500/20 text-rose-300 border border-rose-500/30"
-                          : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                          ? "bg-[#FDEEEE] text-[#B83E3E] border border-[#F5BDBD]"
+                          : "bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]"
                       }`}
                     >
                       {formType === "lost" ? "Report Lost Item" : "Report Found Item"}
                     </span>
-                    <h2 className="mt-2 text-xl sm:text-2xl font-bold text-white">
+                    <h2 className="mt-2 text-xl sm:text-2xl font-bold text-[#263331]">
                       {formType === "lost"
                         ? "What did you lose on campus?"
                         : "What item did you find?"}
                     </h2>
-                    <p className="mt-1 text-xs text-zinc-300">
+                    <p className="mt-1 text-xs text-[#697773]">
                       {formType === "lost"
                         ? "Provide details to help FINDR AI and campus staff identify your item."
                         : "Thank you for helping reunite a belonging! Details will be displayed safely."}
@@ -688,45 +688,45 @@ export default function FindrApp() {
 
                   {formSuccessReceipt ? (
                     <div className="py-8 text-center animate-fade-in-up">
-                      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 mb-4 shadow-xl shadow-emerald-950/50">
-                        <CheckCircle2 className="h-8 w-8 text-emerald-400" />
+                      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF5EE] border border-[#BFE3D0] text-[#2B7855] mb-4 shadow-sm">
+                        <CheckCircle2 className="h-8 w-8 text-[#2B7855]" />
                       </div>
-                      <h3 className="text-2xl font-bold text-white">Report Successfully Recorded!</h3>
-                      <p className="mt-2 text-xs text-zinc-300 max-w-md mx-auto leading-relaxed">
+                      <h3 className="text-2xl font-bold text-[#263331]">Report Successfully Recorded!</h3>
+                      <p className="mt-2 text-xs text-[#697773] max-w-md mx-auto leading-relaxed">
                         Reference Number:{" "}
-                        <span className="font-mono font-bold text-violet-300 bg-violet-950/60 px-2 py-0.5 rounded border border-violet-700/50">
+                        <span className="font-mono font-bold text-[#286B65] bg-[#EEF4F0] px-2 py-0.5 rounded border border-[#C8E2DE]">
                           #FNDR-{formType[0].toUpperCase()}-{formSuccessReceipt.id.toString().padStart(4, "0")}
                         </span>
                       </p>
 
                       {/* 3-Step Next Steps Roadmap */}
-                      <div className="mt-6 max-w-lg mx-auto rounded-2xl border border-zinc-800 bg-[#0e0a1c] p-4 text-left">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-violet-400 block mb-3">
+                      <div className="mt-6 max-w-lg mx-auto rounded-2xl border border-[#E4E8E2] bg-[#F7F7F2] p-4 text-left">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#286B65] block mb-3">
                           What happens next:
                         </span>
                         <div className="space-y-3 text-xs">
                           <div className="flex items-start gap-2.5">
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-600/30 text-violet-300 text-[10px] font-bold border border-violet-500/40">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#286B65] text-white text-[10px] font-bold">
                               1
                             </span>
-                            <p className="text-zinc-300">
-                              <strong className="text-white">Multimodal AI Indexing:</strong> Features extracted into vector space for 65-25-10 scanning.
+                            <p className="text-[#697773]">
+                              <strong className="text-[#263331]">Multimodal AI Indexing:</strong> Features extracted into vector space for 65-25-10 scanning.
                             </p>
                           </div>
                           <div className="flex items-start gap-2.5">
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-600/30 text-violet-300 text-[10px] font-bold border border-violet-500/40">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#286B65] text-white text-[10px] font-bold">
                               2
                             </span>
-                            <p className="text-zinc-300">
-                              <strong className="text-white">24/7 Candidate Scanner:</strong> Continuous automated cross-referencing against new campus reports.
+                            <p className="text-[#697773]">
+                              <strong className="text-[#263331]">24/7 Candidate Scanner:</strong> Continuous automated cross-referencing against new campus reports.
                             </p>
                           </div>
                           <div className="flex items-start gap-2.5">
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-600/30 text-violet-300 text-[10px] font-bold border border-violet-500/40">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#286B65] text-white text-[10px] font-bold">
                               3
                             </span>
-                            <p className="text-zinc-300">
-                              <strong className="text-white">Staff Supervisory Review:</strong> Human supervisors verify candidate matches before contact disclosure.
+                            <p className="text-[#697773]">
+                              <strong className="text-[#263331]">Staff Supervisory Review:</strong> Human supervisors verify candidate matches before contact disclosure.
                             </p>
                           </div>
                         </div>
@@ -738,13 +738,13 @@ export default function FindrApp() {
                             resetReportForm();
                             setActiveTab("my-reports");
                           }}
-                          className="rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 px-6 py-3 text-xs font-semibold text-white shadow-lg shadow-purple-950/50 hover:from-violet-500 hover:to-purple-500 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                          className="rounded-xl bg-[#286B65] px-6 py-3 text-xs font-semibold text-white shadow-sm hover:bg-[#1F544F] transition"
                         >
                           View in My Reports Tracker →
                         </button>
                         <button
                           onClick={resetReportForm}
-                          className="rounded-xl border border-zinc-700 bg-zinc-800/40 px-5 py-3 text-xs font-semibold text-zinc-300 hover:text-white hover:bg-zinc-800 transition"
+                          className="rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-5 py-3 text-xs font-semibold text-[#263331] hover:bg-[#EEF4F0] transition shadow-sm"
                         >
                           Submit Another Report
                         </button>
@@ -753,16 +753,16 @@ export default function FindrApp() {
                   ) : (
                     <form onSubmit={handleReportSubmit} className="space-y-5">
                       {formError && (
-                        <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-950/30 p-3.5 text-xs text-red-300">
-                          <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+                        <div className="flex items-center gap-2 rounded-xl border border-[#F5BDBD] bg-[#FDEEEE] p-3.5 text-xs text-[#B83E3E]">
+                          <AlertCircle className="h-4 w-4 shrink-0 text-[#B83E3E]" />
                           <span>{formError}</span>
                         </div>
                       )}
 
                       {/* Title */}
                       <div>
-                        <label className="block text-xs font-semibold text-zinc-300 mb-1">
-                          Item Name / Title <span className="text-violet-400">*</span>
+                        <label className="block text-xs font-semibold text-[#263331] mb-1">
+                          Item Name / Title <span className="text-[#286B65]">*</span>
                         </label>
                         <input
                           type="text"
@@ -770,23 +770,23 @@ export default function FindrApp() {
                           value={title}
                           onChange={(e) => setTitle(e.target.value)}
                           placeholder="e.g. Blue Hydro Flask Water Bottle, HP Spectre Laptop..."
-                          className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1e] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                          className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                         />
                       </div>
 
                       {/* Category & Campus Location */}
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
-                          <label className="block text-xs font-semibold text-zinc-300 mb-1">
-                            Category <span className="text-violet-400">*</span>
+                          <label className="block text-xs font-semibold text-[#263331] mb-1">
+                            Category <span className="text-[#286B65]">*</span>
                           </label>
                           <select
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
-                            className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1e] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                            className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                           >
                             {CATEGORIES.filter((c) => c !== "All").map((cat) => (
-                              <option key={cat} value={cat} className="bg-[#141026]">
+                              <option key={cat} value={cat} className="bg-[#FFFFFF]">
                                 {cat}
                               </option>
                             ))}
@@ -794,8 +794,8 @@ export default function FindrApp() {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-zinc-300 mb-1">
-                            Campus Location <span className="text-violet-400">*</span>
+                          <label className="block text-xs font-semibold text-[#263331] mb-1">
+                            Campus Location <span className="text-[#286B65]">*</span>
                           </label>
                           <input
                             type="text"
@@ -803,15 +803,15 @@ export default function FindrApp() {
                             value={location}
                             onChange={(e) => setLocation(e.target.value)}
                             placeholder="Enter the location where you lost/found the item"
-                            className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1e] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                            className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                           />
                         </div>
                       </div>
 
                       {/* Description */}
                       <div>
-                        <label className="block text-xs font-semibold text-zinc-300 mb-1">
-                          General Description <span className="text-violet-400">*</span>
+                        <label className="block text-xs font-semibold text-[#263331] mb-1">
+                          General Description <span className="text-[#286B65]">*</span>
                         </label>
                         <textarea
                           rows={3}
@@ -819,46 +819,46 @@ export default function FindrApp() {
                           value={description}
                           onChange={(e) => setDescription(e.target.value)}
                           placeholder="Describe color, size, condition, and any contextual info..."
-                          className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1e] p-3 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none leading-relaxed"
+                          className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none leading-relaxed shadow-sm"
                         />
                       </div>
 
                       {/* Brand & Color */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                         <div>
-                          <label className="block text-xs font-medium text-zinc-300 mb-1">Brand (Optional)</label>
+                          <label className="block text-xs font-semibold text-[#263331] mb-1">Brand (Optional)</label>
                           <input
                             type="text"
                             value={brand}
                             onChange={(e) => setBrand(e.target.value)}
                             placeholder="e.g. Apple, Nike, Casio"
-                            className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1e] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                            className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-medium text-zinc-300 mb-1">Color (Optional)</label>
+                          <label className="block text-xs font-semibold text-[#263331] mb-1">Color (Optional)</label>
                           <input
                             type="text"
                             value={color}
                             onChange={(e) => setColor(e.target.value)}
                             placeholder="e.g. Matte Black, Navy Blue"
-                            className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1e] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                            className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                           />
                         </div>
                       </div>
 
                       {/* Distinctive Secret (ONLY FOR LOST ITEMS - Protected Ownership Proof) */}
                       {formType === "lost" && (
-                        <div className="rounded-2xl border border-violet-500/30 bg-violet-950/20 p-4">
+                        <div className="rounded-2xl border border-[#C8E2DE] bg-[#EAF3F2] p-4">
                           <div className="flex items-center gap-2 mb-1">
-                            <Lock className="h-4 w-4 text-violet-400" />
-                            <label className="text-xs font-bold text-violet-200">
+                            <Lock className="h-4 w-4 text-[#286B65]" />
+                            <label className="text-xs font-bold text-[#286B65]">
                               Private Distinguishing Secret (Staff Verification Proof)
                             </label>
                           </div>
-                          <p className="text-[11px] text-zinc-400 mb-2 leading-relaxed">
+                          <p className="text-[11px] text-[#697773] mb-2 leading-relaxed">
                             A hidden mark, serial code, sticker, or engraving.{" "}
-                            <span className="text-violet-300 font-semibold">
+                            <span className="text-[#286B65] font-semibold">
                               This is withheld from public view
                             </span>{" "}
                             and used by campus staff to verify that the item is genuinely yours.
@@ -867,23 +867,23 @@ export default function FindrApp() {
                             type="text"
                             value={distinctiveSecret}
                             onChange={(e) => setDistinctiveSecret(e.target.value)}
-                            placeholder="e.g. Scratch near charging port, small Totoro sticker on bottom right"
-                            className="w-full rounded-xl border border-violet-500/40 bg-[#0d091b] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-400 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                            placeholder="e.g. Scratch near charging port, small sticker on bottom right"
+                            className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                           />
                         </div>
                       )}
 
-                      {/* Image Upload (Optional for lost, helpful for found) */}
+                      {/* Image Upload */}
                       <div>
-                        <label className="block text-xs font-medium text-zinc-300 mb-1">
+                        <label className="block text-xs font-semibold text-[#263331] mb-1">
                           Photograph (Optional for lost, highly recommended for found)
                         </label>
                         <div className="mt-1 flex items-center gap-4">
-                          <label className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-700 bg-[#0e0a1e] px-4 py-6 text-center cursor-pointer hover:border-violet-500 transition w-full min-h-[56px]">
-                            <span className="text-xs font-semibold text-violet-300">
+                          <label className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E4E8E2] bg-[#F7F7F2] px-4 py-6 text-center cursor-pointer hover:border-[#286B65] transition w-full min-h-[56px]">
+                            <span className="text-xs font-semibold text-[#286B65]">
                               {selectedFile ? selectedFile.name : "Tap to take photo or choose from library"}
                             </span>
-                            <span className="text-[10px] text-zinc-400 mt-1">
+                            <span className="text-[10px] text-[#697773] mt-1">
                               JPEG, PNG, WEBP (Multimodal Vision feature extraction for 65% match score)
                             </span>
                             <input
@@ -894,7 +894,7 @@ export default function FindrApp() {
                             />
                           </label>
                           {filePreview && (
-                            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-violet-500/40">
+                            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E4E8E2] shadow-sm">
                               <Image
                                 src={filePreview}
                                 alt="Preview"
@@ -908,11 +908,11 @@ export default function FindrApp() {
                       </div>
 
                       {/* Associated Profile Info Confirmation */}
-                      <div className="rounded-xl border border-zinc-800 bg-[#0d091b] p-3 text-xs text-zinc-400">
-                        <span className="text-[10px] uppercase font-bold text-zinc-500 block">
+                      <div className="rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] p-3 text-xs text-[#697773]">
+                        <span className="text-[10px] uppercase font-bold text-[#8C9995] block">
                           Report Attribution
                         </span>
-                        <p className="text-zinc-200 mt-0.5 font-medium">
+                        <p className="text-[#263331] mt-0.5 font-medium">
                           Associated with {currentUser.full_name || currentUser.name || "User"} ({currentUser.email} | {currentUser.phone || "No phone"})
                         </p>
                       </div>
@@ -922,14 +922,14 @@ export default function FindrApp() {
                         <button
                           type="button"
                           onClick={() => setActiveTab("dashboard")}
-                          className="flex items-center justify-center rounded-xl px-4 py-2.5 text-xs font-semibold text-zinc-400 hover:text-white transition min-h-[44px] sm:min-h-[38px]"
+                          className="flex items-center justify-center rounded-xl px-4 py-2.5 text-xs font-semibold text-[#697773] hover:text-[#263331] transition min-h-[44px] sm:min-h-[38px]"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
                           disabled={submitting}
-                          className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 px-6 py-3 text-xs font-bold text-white shadow-lg hover:from-violet-500 hover:to-indigo-500 transition disabled:opacity-50 min-h-[46px] sm:min-h-[40px]"
+                          className="flex items-center justify-center gap-2 rounded-xl bg-[#286B65] px-6 py-3 text-xs font-bold text-white shadow-md shadow-[#286B65]/20 hover:bg-[#1F544F] transition disabled:opacity-50 min-h-[46px] sm:min-h-[40px]"
                         >
                           {submitting ? "Analyzing & Recording..." : "Submit Report"}
                           <ArrowRight className="h-4 w-4" />
@@ -945,38 +945,38 @@ export default function FindrApp() {
             {activeTab === "browse" && (
               <div className="space-y-6 animate-fadeIn">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-white">Browse Campus Reports</h2>
-                  <p className="text-xs text-zinc-400 mt-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#263331]">Browse Campus Reports</h2>
+                  <p className="text-xs text-[#697773] mt-1">
                     Inspect active lost and found reports. Personal contact information remains strictly protected.
                   </p>
                 </div>
 
                 {/* Filter Controls Bar */}
-                <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-3 sm:p-4 space-y-3">
+                <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-4 space-y-3 shadow-sm">
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
                     {/* Search Bar */}
                     <div className="relative flex-1 min-w-[200px]">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9995]" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search item name, brand, or keywords..."
-                        className="w-full rounded-xl border border-zinc-800 bg-[#0d091b] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                        className="w-full rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px]"
                       />
                     </div>
 
                     <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
                       {/* Type Toggle Pills */}
-                      <div className="flex rounded-xl border border-zinc-800 bg-[#0d091b] p-1 flex-1 sm:flex-initial">
+                      <div className="flex rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] p-1 flex-1 sm:flex-initial">
                         {(["all", "lost", "found"] as const).map((t) => (
                           <button
                             key={t}
                             onClick={() => setBrowseTypeFilter(t)}
                             className={`flex-1 sm:flex-initial rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition min-h-[36px] flex items-center justify-center ${
                               browseTypeFilter === t
-                                ? "bg-violet-600 text-white shadow-sm"
-                                : "text-zinc-400 hover:text-white"
+                                ? "bg-[#286B65] text-white shadow-sm"
+                                : "text-[#697773] hover:text-[#263331]"
                             }`}
                           >
                             {t === "all" ? "All Items" : t}
@@ -988,10 +988,10 @@ export default function FindrApp() {
                       <select
                         value={browseLocationFilter}
                         onChange={(e) => setBrowseLocationFilter(e.target.value)}
-                        className="rounded-xl border border-zinc-800 bg-[#0d091b] px-3 py-2 sm:py-1.5 text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px] w-full sm:w-auto"
+                        className="rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] px-3 py-2 sm:py-1.5 text-xs text-[#263331] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] w-full sm:w-auto font-medium"
                       >
                         {CAMPUS_LOCATIONS.map((loc) => (
-                          <option key={loc} value={loc} className="bg-[#141026]">
+                          <option key={loc} value={loc} className="bg-[#FFFFFF]">
                             {loc}
                           </option>
                         ))}
@@ -999,16 +999,16 @@ export default function FindrApp() {
                     </div>
                   </div>
 
-                  {/* Category Pills - Touch swipeable horizontal rail on mobile */}
-                  <div className="flex gap-2 overflow-x-auto no-scrollbar flex-nowrap py-1 border-t border-zinc-800/80 -mx-1 px-1">
+                  {/* Category Pills - Touch swipeable rail */}
+                  <div className="flex gap-2 overflow-x-auto no-scrollbar flex-nowrap py-1 border-t border-[#E4E8E2] -mx-1 px-1">
                     {CATEGORIES.map((cat) => (
                       <button
                         key={cat}
                         onClick={() => setBrowseCategoryFilter(cat)}
                         className={`shrink-0 rounded-lg px-3 py-1.5 text-xs sm:text-[11px] font-medium transition min-h-[36px] flex items-center whitespace-nowrap ${
                           browseCategoryFilter === cat
-                            ? "bg-violet-600/30 text-violet-200 border border-violet-500/40"
-                            : "bg-[#0e0a1e] text-zinc-400 hover:text-white border border-transparent"
+                            ? "bg-[#EAF3F2] text-[#286B65] border border-[#286B65]/30 font-semibold"
+                            : "bg-[#F7F7F2] text-[#697773] hover:text-[#263331] border border-[#E4E8E2]"
                         }`}
                       >
                         {cat}
@@ -1019,10 +1019,10 @@ export default function FindrApp() {
 
                 {/* Reports Grid */}
                 {filteredReports.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-zinc-800 bg-[#120e22] p-12 text-center">
-                    <Search className="mx-auto h-10 w-10 text-zinc-600 mb-2" />
-                    <h3 className="text-sm font-semibold text-zinc-300">No matching campus reports found</h3>
-                    <p className="mt-1 text-xs text-zinc-500">
+                  <div className="rounded-2xl border border-dashed border-[#E4E8E2] bg-[#FFFFFF] p-12 text-center shadow-sm">
+                    <Search className="mx-auto h-10 w-10 text-[#8C9995] mb-2" />
+                    <h3 className="text-sm font-semibold text-[#263331]">No matching campus reports found</h3>
+                    <p className="mt-1 text-xs text-[#697773]">
                       Try broadening your search query or changing category and location filters.
                     </p>
                   </div>
@@ -1034,7 +1034,7 @@ export default function FindrApp() {
                       return (
                         <div
                           key={report.id}
-                          className="group flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-[#140f28]/90 p-5 shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-violet-500/50 hover:bg-[#181232] hover:shadow-2xl hover:shadow-purple-950/60"
+                          className="group flex flex-col justify-between rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#286B65]/40 hover:shadow-md"
                         >
                           <div>
                             {/* Card Top Pill */}
@@ -1042,13 +1042,13 @@ export default function FindrApp() {
                               <span
                                 className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
                                   isLost
-                                    ? "bg-rose-500/20 text-rose-300 border border-rose-500/30"
-                                    : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                    ? "bg-[#FDEEEE] text-[#B83E3E] border border-[#F5BDBD]"
+                                    : "bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]"
                                 }`}
                               >
                                 {isLost ? "Lost Item" : "Found Item"}
                               </span>
-                              <span className="font-mono text-[10px] text-zinc-500">
+                              <span className="font-mono text-[10px] text-[#8C9995]">
                                 #FNDR-{report.type[0].toUpperCase()}-{report.id.toString().padStart(4, "0")}
                               </span>
                             </div>
@@ -1058,7 +1058,7 @@ export default function FindrApp() {
                               const resolvedUrl = formatImageUrl(report.image_path);
                               if (!resolvedUrl) return null;
                               return (
-                                <div className="relative mb-3 h-40 w-full overflow-hidden rounded-xl border border-zinc-800 bg-[#0d0a1b]">
+                                <div className="relative mb-3 h-40 w-full overflow-hidden rounded-xl border border-[#E4E8E2] bg-[#F7F7F2]">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img
                                     src={resolvedUrl}
@@ -1073,44 +1073,44 @@ export default function FindrApp() {
                               );
                             })()}
 
-                            <h3 className="text-base font-bold text-white">{report.title}</h3>
-                            <p className="mt-1 text-xs text-zinc-400 line-clamp-2 leading-relaxed">
+                            <h3 className="text-base font-bold text-[#263331]">{report.title}</h3>
+                            <p className="mt-1 text-xs text-[#697773] line-clamp-2 leading-relaxed">
                               {report.description}
                             </p>
 
-                            <div className="mt-4 space-y-1.5 text-[11px] text-zinc-400 border-t border-zinc-800/60 pt-3">
+                            <div className="mt-4 space-y-1.5 text-[11px] text-[#697773] border-t border-[#E4E8E2] pt-3">
                               <div className="flex items-center gap-1.5">
-                                <MapPin className="h-3.5 w-3.5 text-violet-400" />
+                                <MapPin className="h-3.5 w-3.5 text-[#286B65]" />
                                 <span>{report.location}</span>
                               </div>
                               <div className="flex items-center gap-1.5">
-                                <Tag className="h-3.5 w-3.5 text-violet-400" />
+                                <Tag className="h-3.5 w-3.5 text-[#286B65]" />
                                 <span>{report.category}</span>
                                 {report.color && <span>• {report.color}</span>}
                               </div>
                               <div className="flex items-center gap-1.5">
-                                <Calendar className="h-3.5 w-3.5 text-violet-400" />
+                                <Calendar className="h-3.5 w-3.5 text-[#286B65]" />
                                 <span>{report.date_lost_found || report.created_at.slice(0, 10)}</span>
                               </div>
                             </div>
                           </div>
 
                           {/* Action Button: "This Might Be Mine" on Found items */}
-                          <div className="mt-5 pt-3 border-t border-zinc-800/80">
+                          <div className="mt-5 pt-3 border-t border-[#E4E8E2]">
                             {isFound ? (
                               <button
                                 onClick={() => {
                                   setSelectedReportForClaim(report);
                                   setClaimModalOpen(true);
                                 }}
-                                className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600/30 to-purple-600/30 border border-violet-500/40 py-3 sm:py-2.5 text-xs font-semibold text-violet-200 hover:from-violet-600 hover:to-purple-600 hover:text-white transition-all duration-200 shadow-md hover:shadow-violet-900/40 active:scale-[0.98] min-h-[44px] sm:min-h-[38px]"
+                                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#EAF3F2] border border-[#286B65]/30 py-3 sm:py-2.5 text-xs font-semibold text-[#286B65] hover:bg-[#286B65] hover:text-white transition shadow-sm min-h-[44px] sm:min-h-[38px]"
                               >
                                 <Sparkles className="h-4 w-4" />
                                 <span>This Might Be Mine</span>
                               </button>
                             ) : (
-                              <div className="flex items-center justify-between text-[11px] text-zinc-400 py-1">
-                                <span>Status: <strong className="text-zinc-300 font-semibold">{report.status}</strong></span>
+                              <div className="flex items-center justify-between text-[11px] text-[#697773] py-1">
+                                <span>Status: <strong className="text-[#263331] font-semibold">{report.status}</strong></span>
                                 <span>🔒 Contact Protected</span>
                               </div>
                             )}
@@ -1128,8 +1128,8 @@ export default function FindrApp() {
               <div className="space-y-6 animate-fadeIn">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-white">My Reports & Progress Tracking</h2>
-                    <p className="text-xs text-zinc-300 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#263331]">My Reports & Progress Tracking</h2>
+                    <p className="text-xs text-[#697773] mt-1">
                       Monitor your submissions, view AI candidates, and track supervisor verification milestones.
                     </p>
                   </div>
@@ -1140,7 +1140,7 @@ export default function FindrApp() {
                         setFormType("lost");
                         setActiveTab("report-lost");
                       }}
-                      className="w-full sm:w-auto flex items-center justify-center rounded-xl bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-violet-500 transition min-h-[44px] sm:min-h-[38px]"
+                      className="w-full sm:w-auto flex items-center justify-center rounded-xl bg-[#286B65] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1F544F] transition min-h-[44px] sm:min-h-[38px] shadow-sm"
                     >
                       + New Lost Report
                     </button>
@@ -1149,8 +1149,8 @@ export default function FindrApp() {
 
                 {/* Claims section if user has claims */}
                 {claims.length > 0 && (
-                  <div className="rounded-2xl border border-amber-500/30 bg-amber-950/10 p-5">
-                    <h3 className="text-sm font-bold text-amber-300 flex items-center gap-2">
+                  <div className="rounded-2xl border border-[#FAD9B5] bg-[#FEF7EB] p-5 shadow-sm">
+                    <h3 className="text-sm font-bold text-[#B57E24] flex items-center gap-2">
                       <Sparkles className="h-4 w-4" />
                       My Submitted Ownership Claims ({claims.length})
                     </h3>
@@ -1158,17 +1158,17 @@ export default function FindrApp() {
                       {claims.map((c) => (
                         <div
                           key={c.id}
-                          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-[#130f24] p-3.5"
+                          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3.5 shadow-sm"
                         >
                           <div>
-                            <span className="text-xs font-bold text-white">
+                            <span className="text-xs font-bold text-[#263331]">
                               Claim on: &ldquo;{c.report?.title || `Report #${c.report_id}`}&rdquo;
                             </span>
-                            <p className="text-[11px] text-zinc-400 mt-0.5">
+                            <p className="text-[11px] text-[#697773] mt-0.5">
                               Submitted: {new Date(c.created_at).toLocaleDateString()}
                             </p>
                             {c.staff_notes && (
-                              <p className="text-[11px] text-violet-300 mt-1 bg-violet-950/40 p-1.5 rounded border border-violet-800/40">
+                              <p className="text-[11px] text-[#B57E24] mt-1 bg-[#FEF7EB] p-1.5 rounded border border-[#E8BC70]/40">
                                 Staff note: {c.staff_notes}
                               </p>
                             )}
@@ -1176,10 +1176,10 @@ export default function FindrApp() {
                           <span
                             className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${
                               c.status === "approved"
-                                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                ? "bg-[#EAF5EE] text-[#2B7855] border border-[#BFE3D0]"
                                 : c.status === "rejected"
-                                ? "bg-red-500/20 text-red-300 border border-red-500/30"
-                                : "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                                ? "bg-[#FDEEEE] text-[#B83E3E] border border-[#F5BDBD]"
+                                : "bg-[#FEF7EB] text-[#B57E24] border border-[#FAD9B5]"
                             }`}
                           >
                             {c.status.replace("_", " ")}
@@ -1192,10 +1192,10 @@ export default function FindrApp() {
 
                 {/* Reports with Status Trackers */}
                 {myReports.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-zinc-800 bg-[#120e22] p-12 text-center">
-                    <FileText className="mx-auto h-12 w-12 text-zinc-600 mb-2" />
-                    <h3 className="text-base font-semibold text-zinc-300">No reports recorded</h3>
-                    <p className="mt-1 text-xs text-zinc-500">
+                  <div className="rounded-2xl border border-dashed border-[#E4E8E2] bg-[#FFFFFF] p-12 text-center shadow-sm">
+                    <FileText className="mx-auto h-12 w-12 text-[#8C9995] mb-2" />
+                    <h3 className="text-base font-semibold text-[#263331]">No reports recorded</h3>
+                    <p className="mt-1 text-xs text-[#697773]">
                       Submit a lost or found item report to track its progress in real-time.
                     </p>
                   </div>
@@ -1228,18 +1228,18 @@ export default function FindrApp() {
         {currentUser && mode === "staff" && (
           <div className="mx-auto max-w-7xl w-full min-w-0 px-4 py-6 sm:py-8 pb-24 md:pb-8 sm:px-6 lg:px-8 space-y-8 animate-fadeIn">
             {/* Staff Mode Top Bar / Supervisory Banner */}
-            <div className="rounded-3xl border border-amber-500/30 bg-gradient-to-r from-[#211633] via-[#1a122e] to-[#160e29] p-4 sm:p-6 md:p-8 shadow-xl">
+            <div className="rounded-3xl border border-[#FAD9B5] bg-[#FEF7EB] p-4 sm:p-6 md:p-8 shadow-sm">
               <div className="max-w-3xl">
                 <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 sm:h-5 sm:w-5 text-amber-400 shrink-0" />
-                  <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-300">
+                  <Shield className="h-4 w-4 sm:h-5 sm:w-5 text-[#B57E24] shrink-0" />
+                  <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B57E24]">
                     Campus Staff Supervisory Workspace
                   </span>
                 </div>
-                <h2 className="mt-2 text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight break-words">
+                <h2 className="mt-2 text-xl sm:text-2xl md:text-3xl font-bold text-[#263331] tracking-tight break-words">
                   Supervision & Verification Center
                 </h2>
-                <p className="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed break-words">
+                <p className="text-xs sm:text-sm text-[#697773] mt-2 leading-relaxed break-words">
                   Logged in as {currentUser.full_name || currentUser.name || "Staff"} ({currentUser.role}). Review AI candidate pairings, verify claims, and coordinate releases across campus departments.
                 </p>
               </div>
@@ -1249,27 +1249,27 @@ export default function FindrApp() {
             {activeTab === "staff-dashboard" && (
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                  <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-5 card-interactive cursor-default">
-                    <span className="text-xs text-zinc-400">Total Lost Reports</span>
-                    <p className="mt-1 text-2xl font-bold text-white">
+                  <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-5 card-interactive cursor-default shadow-sm">
+                    <span className="text-xs text-[#697773]">Total Lost Reports</span>
+                    <p className="mt-1 text-2xl font-bold text-[#263331]">
                       {reports.filter((r) => r.type === "lost").length}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-5 card-interactive cursor-default">
-                    <span className="text-xs text-zinc-400">Total Found Reports</span>
-                    <p className="mt-1 text-2xl font-bold text-white">
+                  <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-5 card-interactive cursor-default shadow-sm">
+                    <span className="text-xs text-[#697773]">Total Found Reports</span>
+                    <p className="mt-1 text-2xl font-bold text-[#263331]">
                       {reports.filter((r) => r.type === "found").length}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-5 card-interactive cursor-default">
-                    <span className="text-xs text-amber-400">Pending AI Matches</span>
-                    <p className="mt-1 text-2xl font-bold text-amber-300">
+                  <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-5 card-interactive cursor-default shadow-sm">
+                    <span className="text-xs text-[#B57E24] font-medium">Pending AI Matches</span>
+                    <p className="mt-1 text-2xl font-bold text-[#B57E24]">
                       {matches.filter((m) => m.status === "pending").length}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-5 card-interactive cursor-default">
-                    <span className="text-xs text-emerald-400">Confirmed Reunions</span>
-                    <p className="mt-1 text-2xl font-bold text-emerald-300">
+                  <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-5 card-interactive cursor-default shadow-sm">
+                    <span className="text-xs text-[#2B7855] font-medium">Confirmed Reunions</span>
+                    <p className="mt-1 text-2xl font-bold text-[#2B7855]">
                       {matches.filter((m) => m.status === "confirmed").length}
                     </p>
                   </div>
@@ -1277,36 +1277,36 @@ export default function FindrApp() {
 
                 {/* Quick Queues overview */}
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                  <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-5">
+                  <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-5 shadow-sm">
                     <div className="flex items-center justify-between mb-3">
-                      <h3 className="text-sm font-bold text-white">Latest AI Match Candidates</h3>
+                      <h3 className="text-sm font-bold text-[#263331]">Latest AI Match Candidates</h3>
                       <button
                         onClick={() => setActiveTab("staff-matches")}
-                        className="text-xs text-violet-400 hover:underline"
+                        className="text-xs text-[#286B65] hover:underline font-semibold"
                       >
                         Open Queue
                       </button>
                     </div>
                     {matches.length === 0 ? (
-                      <p className="text-xs text-zinc-500 py-4 text-center">No AI candidates pending review.</p>
+                      <p className="text-xs text-[#697773] py-4 text-center">No AI candidates pending review.</p>
                     ) : (
                       <div className="space-y-2">
                         {matches.slice(0, 3).map((m) => (
                           <div
                             key={m.id}
-                            className="flex items-center justify-between rounded-xl border border-zinc-800/80 bg-[#0e0a1c] p-3 text-xs"
+                            className="flex items-center justify-between rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] p-3 text-xs"
                           >
                             <div>
-                              <span className="font-semibold text-white">
+                              <span className="font-semibold text-[#263331]">
                                 #{m.lost_report_id} ↔ #{m.found_report_id}
                               </span>
-                              <p className="text-[11px] text-zinc-400">
+                              <p className="text-[11px] text-[#697773]">
                                 Score: {Math.round((m.similarity_score || 0) * 100)}% ({m.status})
                               </p>
                             </div>
                             <button
                               onClick={() => setActiveTab("staff-matches")}
-                              className="rounded-lg bg-violet-600/30 px-2.5 py-1 text-[11px] text-violet-300 hover:bg-violet-600 hover:text-white"
+                              className="rounded-lg bg-[#EAF3F2] px-2.5 py-1 text-[11px] text-[#286B65] hover:bg-[#286B65] hover:text-white font-medium transition"
                             >
                               Review
                             </button>
@@ -1316,36 +1316,36 @@ export default function FindrApp() {
                     )}
                   </div>
 
-                  <div className="rounded-2xl border border-zinc-800 bg-[#141026] p-5">
+                  <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-5 shadow-sm">
                     <div className="flex items-center justify-between mb-3">
-                      <h3 className="text-sm font-bold text-white">Latest Ownership Claims</h3>
+                      <h3 className="text-sm font-bold text-[#263331]">Latest Ownership Claims</h3>
                       <button
                         onClick={() => setActiveTab("staff-claims")}
-                        className="text-xs text-violet-400 hover:underline"
+                        className="text-xs text-[#286B65] hover:underline font-semibold"
                       >
                         Open Queue
                       </button>
                     </div>
                     {claims.length === 0 ? (
-                      <p className="text-xs text-zinc-500 py-4 text-center">No student claims submitted yet.</p>
+                      <p className="text-xs text-[#697773] py-4 text-center">No student claims submitted yet.</p>
                     ) : (
                       <div className="space-y-2">
                         {claims.slice(0, 3).map((c) => (
                           <div
                             key={c.id}
-                            className="flex items-center justify-between rounded-xl border border-zinc-800/80 bg-[#0e0a1c] p-3 text-xs"
+                            className="flex items-center justify-between rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] p-3 text-xs"
                           >
                             <div>
-                              <span className="font-semibold text-white">
+                              <span className="font-semibold text-[#263331]">
                                 {c.claimant?.full_name || `User #${c.claimant_id}`}
                               </span>
-                              <p className="text-[11px] text-zinc-400">
+                              <p className="text-[11px] text-[#697773]">
                                 Report #{c.report_id} · Status: {c.status}
                               </p>
                             </div>
                             <button
                               onClick={() => setActiveTab("staff-claims")}
-                              className="rounded-lg bg-amber-600/30 px-2.5 py-1 text-[11px] text-amber-300 hover:bg-amber-600 hover:text-white"
+                              className="rounded-lg bg-[#FEF7EB] px-2.5 py-1 text-[11px] text-[#B57E24] hover:bg-[#E8BC70] hover:text-[#263331] font-medium transition"
                             >
                               Review
                             </button>
@@ -1362,16 +1362,16 @@ export default function FindrApp() {
             {activeTab === "staff-matches" && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-white">AI Candidate Pairings Queue</h3>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  <h3 className="text-lg font-bold text-[#263331]">AI Candidate Pairings Queue</h3>
+                  <p className="text-xs text-[#697773] mt-0.5">
                     Side-by-side comparison with 65–25–10 weighted breakdown. Approving forwards the match to student confirmation.
                   </p>
                 </div>
 
                 {matches.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-zinc-800 bg-[#141026] p-12 text-center">
-                    <CheckCircle2 className="mx-auto h-10 w-10 text-zinc-600 mb-2" />
-                    <p className="text-xs text-zinc-400">No match candidates in queue.</p>
+                  <div className="rounded-2xl border border-dashed border-[#E4E8E2] bg-[#FFFFFF] p-12 text-center shadow-sm">
+                    <CheckCircle2 className="mx-auto h-10 w-10 text-[#8C9995] mb-2" />
+                    <p className="text-xs text-[#697773]">No match candidates in queue.</p>
                   </div>
                 ) : (
                   <div className="space-y-6">
@@ -1384,15 +1384,15 @@ export default function FindrApp() {
                       return (
                         <div
                           key={m.id}
-                          className="rounded-3xl border border-zinc-800 bg-[#151128] p-6 shadow-xl space-y-5"
+                          className="rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-6 shadow-sm space-y-5"
                         >
                           {/* Match Header */}
-                          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
+                          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E8E2] pb-4">
                             <div>
-                              <span className="font-mono text-xs font-bold text-violet-400">
+                              <span className="font-mono text-xs font-bold text-[#286B65]">
                                 Match Candidate #{m.id} ({m.matching_method.toUpperCase()})
                               </span>
-                              <h4 className="text-base font-bold text-white mt-0.5">
+                              <h4 className="text-base font-bold text-[#263331] mt-0.5">
                                 Overall Confidence Score: {scorePct}%
                               </h4>
                             </div>
@@ -1400,56 +1400,56 @@ export default function FindrApp() {
                             <span
                               className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${
                                 m.status === "confirmed"
-                                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                  ? "bg-[#EAF5EE] text-[#2B7855] border border-[#BFE3D0]"
                                   : m.status === "dismissed"
-                                  ? "bg-red-500/20 text-red-300 border border-red-500/30"
-                                  : "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                                  ? "bg-[#FDEEEE] text-[#B83E3E] border border-[#F5BDBD]"
+                                  : "bg-[#FEF7EB] text-[#B57E24] border border-[#FAD9B5]"
                               }`}
                             >
                               Status: {m.status}
                             </span>
                           </div>
 
-                          {/* 65-25-10 Breakdown Pills with Animated Meters */}
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 rounded-2xl border border-zinc-800 bg-[#0e0a1c] p-3.5 text-center">
+                          {/* 65-25-10 Breakdown Pills with Meters */}
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 rounded-2xl border border-[#E4E8E2] bg-[#F7F7F2] p-3.5 text-center">
                             <div>
-                              <span className="text-[10px] text-zinc-400 block font-semibold">
+                              <span className="text-[10px] text-[#697773] block font-semibold">
                                 65% Multimodal Vector
                               </span>
-                              <span className="text-sm font-bold text-violet-300 font-mono">
+                              <span className="text-sm font-bold text-[#286B65] font-mono">
                                 {embPct}%
                               </span>
-                              <div className="mt-1.5 h-1 w-full rounded-full bg-zinc-800 overflow-hidden">
+                              <div className="mt-1.5 h-1.5 w-full rounded-full bg-[#E4E8E2] overflow-hidden">
                                 <div
-                                  className="h-full bg-gradient-to-r from-violet-600 to-purple-400 rounded-full"
+                                  className="h-full bg-[#286B65] rounded-full"
                                   style={{ width: `${typeof embPct === "number" ? embPct : 0}%` }}
                                 />
                               </div>
                             </div>
                             <div>
-                              <span className="text-[10px] text-zinc-400 block font-semibold">
+                              <span className="text-[10px] text-[#697773] block font-semibold">
                                 25% Visual Attributes
                               </span>
-                              <span className="text-sm font-bold text-purple-300 font-mono">
+                              <span className="text-sm font-bold text-[#645598] font-mono">
                                 {attrPct}%
                               </span>
-                              <div className="mt-1.5 h-1 w-full rounded-full bg-zinc-800 overflow-hidden">
+                              <div className="mt-1.5 h-1.5 w-full rounded-full bg-[#E4E8E2] overflow-hidden">
                                 <div
-                                  className="h-full bg-gradient-to-r from-purple-600 to-pink-400 rounded-full"
+                                  className="h-full bg-[#645598] rounded-full"
                                   style={{ width: `${typeof attrPct === "number" ? attrPct : 0}%` }}
                                 />
                               </div>
                             </div>
                             <div>
-                              <span className="text-[10px] text-zinc-400 block font-semibold">
+                              <span className="text-[10px] text-[#697773] block font-semibold">
                                 10% Campus Location
                               </span>
-                              <span className="text-sm font-bold text-indigo-300 font-mono">
+                              <span className="text-sm font-bold text-[#B57E24] font-mono">
                                 {locPct}%
                               </span>
-                              <div className="mt-1.5 h-1 w-full rounded-full bg-zinc-800 overflow-hidden">
+                              <div className="mt-1.5 h-1.5 w-full rounded-full bg-[#E4E8E2] overflow-hidden">
                                 <div
-                                  className="h-full bg-gradient-to-r from-indigo-600 to-teal-400 rounded-full"
+                                  className="h-full bg-[#E8BC70] rounded-full"
                                   style={{ width: `${typeof locPct === "number" ? locPct : 0}%` }}
                                 />
                               </div>
@@ -1459,19 +1459,19 @@ export default function FindrApp() {
                           {/* Side-by-side comparison */}
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {/* Lost Report Card */}
-                            <div className="rounded-2xl border border-rose-500/30 bg-[#1a1224] p-4">
-                              <span className="text-[10px] uppercase font-bold text-rose-400 block">
+                            <div className="rounded-2xl border border-[#F5BDBD] bg-[#FDEEEE]/40 p-4">
+                              <span className="text-[10px] uppercase font-bold text-[#B83E3E] block">
                                 Lost Item Report #{m.lost_report_id}
                               </span>
-                              <h5 className="text-sm font-bold text-white mt-1">
+                              <h5 className="text-sm font-bold text-[#263331] mt-1">
                                 {m.lost_report?.title || "Lost Item"}
                               </h5>
-                              <p className="text-xs text-zinc-300 mt-1">{m.lost_report?.description}</p>
-                              <div className="mt-3 text-[11px] text-zinc-400 space-y-1">
+                              <p className="text-xs text-[#697773] mt-1">{m.lost_report?.description}</p>
+                              <div className="mt-3 text-[11px] text-[#697773] space-y-1">
                                 <div>Location: {m.lost_report?.location}</div>
                                 <div>Category: {m.lost_report?.category}</div>
                                 {m.lost_report?.distinctive_secret && (
-                                  <div className="text-violet-300 font-semibold bg-violet-950/40 p-1.5 rounded">
+                                  <div className="text-[#286B65] font-semibold bg-[#EAF3F2] p-1.5 rounded border border-[#C8E2DE]">
                                     Private Secret: {m.lost_report.distinctive_secret}
                                   </div>
                                 )}
@@ -1479,15 +1479,15 @@ export default function FindrApp() {
                             </div>
 
                             {/* Found Report Card */}
-                            <div className="rounded-2xl border border-emerald-500/30 bg-[#111c1d] p-4">
-                              <span className="text-[10px] uppercase font-bold text-emerald-400 block">
+                            <div className="rounded-2xl border border-[#C8E2DE] bg-[#EAF3F2]/40 p-4">
+                              <span className="text-[10px] uppercase font-bold text-[#286B65] block">
                                 Found Item Report #{m.found_report_id}
                               </span>
-                              <h5 className="text-sm font-bold text-white mt-1">
+                              <h5 className="text-sm font-bold text-[#263331] mt-1">
                                 {m.found_report?.title || "Found Item"}
                               </h5>
-                              <p className="text-xs text-zinc-300 mt-1">{m.found_report?.description}</p>
-                              <div className="mt-3 text-[11px] text-zinc-400 space-y-1">
+                              <p className="text-xs text-[#697773] mt-1">{m.found_report?.description}</p>
+                              <div className="mt-3 text-[11px] text-[#697773] space-y-1">
                                 <div>Location: {m.found_report?.location}</div>
                                 <div>Category: {m.found_report?.category}</div>
                               </div>
@@ -1496,8 +1496,8 @@ export default function FindrApp() {
 
                           {/* Explanation */}
                           {m.explanation && (
-                            <div className="rounded-xl border border-zinc-800 bg-[#0d091b] p-3 text-xs text-zinc-300">
-                              <span className="font-semibold text-zinc-400 block mb-0.5">AI Explanation:</span>
+                            <div className="rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] p-3 text-xs text-[#697773]">
+                              <span className="font-semibold text-[#263331] block mb-0.5">AI Explanation:</span>
                               {m.explanation}
                             </div>
                           )}
@@ -1507,7 +1507,7 @@ export default function FindrApp() {
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 pt-2">
                               <button
                                 onClick={() => handleMatchAction(m.id, "dismiss", "Candidate rejected by staff")}
-                                className="flex items-center justify-center rounded-xl border border-red-500/40 bg-red-950/20 px-4 py-2.5 text-xs font-semibold text-red-300 hover:bg-red-900/40 transition min-h-[42px] sm:min-h-[38px]"
+                                className="flex items-center justify-center rounded-xl border border-[#F5BDBD] bg-[#FDEEEE] px-4 py-2.5 text-xs font-semibold text-[#B83E3E] hover:bg-[#F9DADA] transition min-h-[42px] sm:min-h-[38px]"
                               >
                                 Reject Candidate
                               </button>
@@ -1519,7 +1519,7 @@ export default function FindrApp() {
                                     "Approved for student confirmation"
                                   )
                                 }
-                                className="flex items-center justify-center rounded-xl bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-violet-500 shadow-md transition min-h-[42px] sm:min-h-[38px]"
+                                className="flex items-center justify-center rounded-xl bg-[#286B65] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1F544F] shadow-sm transition min-h-[42px] sm:min-h-[38px]"
                               >
                                 Approve for Student Confirmation
                               </button>
@@ -1531,7 +1531,7 @@ export default function FindrApp() {
                                     "Direct staff verification and disclosure authorization"
                                   )
                                 }
-                                className="flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 shadow-md transition min-h-[42px] sm:min-h-[38px]"
+                                className="flex items-center justify-center rounded-xl bg-[#2B7855] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#236647] shadow-sm transition min-h-[42px] sm:min-h-[38px]"
                               >
                                 Finalize & Unlock Contact
                               </button>
@@ -1549,40 +1549,40 @@ export default function FindrApp() {
             {activeTab === "staff-claims" && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-white">Ownership Claims Queue (&ldquo;This Might Be Mine&rdquo;)</h3>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  <h3 className="text-lg font-bold text-[#263331]">Ownership Claims Queue (&ldquo;This Might Be Mine&rdquo;)</h3>
+                  <p className="text-xs text-[#697773] mt-0.5">
                     Claims submitted by students against found campus items. Inspect identifying details before authorizing contact.
                   </p>
                 </div>
 
                 {claims.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-zinc-800 bg-[#141026] p-12 text-center">
-                    <UserCheck className="mx-auto h-10 w-10 text-zinc-600 mb-2" />
-                    <p className="text-xs text-zinc-400">No ownership claims in queue.</p>
+                  <div className="rounded-2xl border border-dashed border-[#E4E8E2] bg-[#FFFFFF] p-12 text-center shadow-sm">
+                    <UserCheck className="mx-auto h-10 w-10 text-[#8C9995] mb-2" />
+                    <p className="text-xs text-[#697773]">No ownership claims in queue.</p>
                   </div>
                 ) : (
                   <div className="space-y-5">
                     {claims.map((c) => (
                       <div
                         key={c.id}
-                        className="rounded-3xl border border-zinc-800 bg-[#151128] p-6 shadow-xl space-y-4"
+                        className="rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-6 shadow-sm space-y-4"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 pb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E8E2] pb-3">
                           <div>
-                            <span className="font-mono text-xs font-bold text-amber-400">
+                            <span className="font-mono text-xs font-bold text-[#B57E24]">
                               Claim #{c.id} on Report #{c.report_id}
                             </span>
-                            <h4 className="text-base font-bold text-white mt-0.5">
+                            <h4 className="text-base font-bold text-[#263331] mt-0.5">
                               Found Item: &ldquo;{c.report?.title}&rdquo;
                             </h4>
                           </div>
                           <span
                             className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${
                               c.status === "approved"
-                                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                ? "bg-[#EAF5EE] text-[#2B7855] border border-[#BFE3D0]"
                                 : c.status === "rejected"
-                                ? "bg-red-500/20 text-red-300 border border-red-500/30"
-                                : "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                                ? "bg-[#FDEEEE] text-[#B83E3E] border border-[#F5BDBD]"
+                                : "bg-[#FEF7EB] text-[#B57E24] border border-[#FAD9B5]"
                             }`}
                           >
                             {c.status.replace("_", " ")}
@@ -1590,31 +1590,31 @@ export default function FindrApp() {
                         </div>
 
                         {/* Claimant Profile Info */}
-                        <div className="rounded-2xl border border-violet-500/20 bg-violet-950/20 p-4 text-xs">
-                          <span className="text-[10px] uppercase font-bold text-violet-300 block mb-1">
+                        <div className="rounded-2xl border border-[#C8E2DE] bg-[#EEF4F0] p-4 text-xs">
+                          <span className="text-[10px] uppercase font-bold text-[#286B65] block mb-1">
                             Claimant Academic Identity
                           </span>
-                          <p className="text-white font-semibold">
+                          <p className="text-[#263331] font-semibold">
                             {c.claimant?.full_name} ({c.claimant?.email})
                           </p>
-                          <p className="text-zinc-300 mt-0.5">
+                          <p className="text-[#697773] mt-0.5">
                             Phone: {c.claimant?.phone || "Not provided"} · Year: {c.claimant?.academic_year} · Branch: {c.claimant?.branch} · Section: {c.claimant?.section}
                           </p>
                         </div>
 
                         {/* Evidence & Identifying Details */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                          <div className="rounded-xl border border-zinc-800 bg-[#0e0a1c] p-3.5">
-                            <span className="font-semibold text-zinc-400 block mb-1">Claim Reason:</span>
-                            <p className="text-zinc-200">{c.claim_reason}</p>
+                          <div className="rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] p-3.5">
+                            <span className="font-semibold text-[#697773] block mb-1">Claim Reason:</span>
+                            <p className="text-[#263331]">{c.claim_reason}</p>
                           </div>
-                          <div className="rounded-xl border border-zinc-800 bg-[#0e0a1c] p-3.5">
-                            <span className="font-semibold text-zinc-400 block mb-1">
+                          <div className="rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] p-3.5">
+                            <span className="font-semibold text-[#697773] block mb-1">
                               Distinctive Proof Provided:
                             </span>
-                            <p className="text-zinc-200 font-medium">{c.identifying_details}</p>
+                            <p className="text-[#263331] font-medium">{c.identifying_details}</p>
                             {c.additional_evidence && (
-                              <p className="mt-1.5 text-zinc-400 border-t border-zinc-800/60 pt-1">
+                              <p className="mt-1.5 text-[#697773] border-t border-[#E4E8E2] pt-1">
                                 Additional: {c.additional_evidence}
                               </p>
                             )}
@@ -1626,19 +1626,19 @@ export default function FindrApp() {
                           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 pt-2">
                             <button
                               onClick={() => handleClaimAction(c.id, "rejected", "Evidence provided does not match item")}
-                              className="flex items-center justify-center rounded-xl border border-red-500/40 bg-red-950/20 px-4 py-2.5 text-xs font-semibold text-red-300 hover:bg-red-900/40 transition min-h-[42px] sm:min-h-[38px]"
+                              className="flex items-center justify-center rounded-xl border border-[#F5BDBD] bg-[#FDEEEE] px-4 py-2.5 text-xs font-semibold text-[#B83E3E] hover:bg-[#F9DADA] transition min-h-[42px] sm:min-h-[38px]"
                             >
                               Reject Claim
                             </button>
                             <button
                               onClick={() => handleClaimAction(c.id, "more_info_needed", "Please specify distinctive marks")}
-                              className="flex items-center justify-center rounded-xl border border-amber-500/40 bg-amber-950/20 px-4 py-2.5 text-xs font-semibold text-amber-300 hover:bg-amber-900/40 transition min-h-[42px] sm:min-h-[38px]"
+                              className="flex items-center justify-center rounded-xl border border-[#FAD9B5] bg-[#FEF7EB] px-4 py-2.5 text-xs font-semibold text-[#B57E24] hover:bg-[#FDECCD] transition min-h-[42px] sm:min-h-[38px]"
                             >
                               Request More Info
                             </button>
                             <button
                               onClick={() => handleClaimAction(c.id, "approved", "Ownership verified by staff supervisor")}
-                              className="flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 shadow-md transition min-h-[42px] sm:min-h-[38px]"
+                              className="flex items-center justify-center rounded-xl bg-[#2B7855] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#236647] shadow-sm transition min-h-[42px] sm:min-h-[38px]"
                             >
                               Approve Ownership & Unlock Contact
                             </button>
@@ -1655,36 +1655,36 @@ export default function FindrApp() {
             {activeTab === "staff-manual" && (
               <div className="max-w-2xl mx-auto space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-white">Manual Match Pairing Tool</h3>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  <h3 className="text-lg font-bold text-[#263331]">Manual Match Pairing Tool</h3>
+                  <p className="text-xs text-[#697773] mt-0.5">
                     If AI misses a match, staff can manually link any lost report with a found report.
                   </p>
                 </div>
 
-                <div className="rounded-3xl border border-violet-500/30 bg-[#151128] p-4 sm:p-6 md:p-8 shadow-xl">
+                <div className="rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 md:p-8 shadow-sm">
                   {manualSuccess && (
-                    <div className="mb-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-950/30 p-3.5 text-xs text-emerald-300">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <div className="mb-4 flex items-center gap-2 rounded-xl border border-[#BFE3D0] bg-[#EAF5EE] p-3.5 text-xs text-[#2B7855]">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2B7855]" />
                       <span>{manualSuccess}</span>
                     </div>
                   )}
 
                   <form onSubmit={handleCreateManualMatch} className="space-y-5">
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                      <label className="block text-xs font-semibold text-[#263331] mb-1">
                         Select Lost Report
                       </label>
                       <select
                         value={manualLostId || ""}
                         onChange={(e) => setManualLostId(Number(e.target.value) || null)}
                         required
-                        className="w-full max-w-full min-w-0 rounded-xl border border-zinc-800 bg-[#0e0a1e] px-3.5 py-2.5 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px] truncate"
+                        className="w-full max-w-full min-w-0 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3.5 py-2.5 text-sm sm:text-xs text-[#263331] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] truncate shadow-sm font-medium"
                       >
                         <option value="">-- Choose Lost Report --</option>
                         {reports
                           .filter((r) => r.type === "lost")
                           .map((r) => (
-                            <option key={r.id} value={r.id} className="bg-[#141026]">
+                            <option key={r.id} value={r.id} className="bg-[#FFFFFF]">
                               #{r.id} - {r.title} ({r.category} at {r.location})
                             </option>
                           ))}
@@ -1692,20 +1692,20 @@ export default function FindrApp() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                      <label className="block text-xs font-semibold text-[#263331] mb-1">
                         Select Found Report
                       </label>
                       <select
                         value={manualFoundId || ""}
                         onChange={(e) => setManualFoundId(Number(e.target.value) || null)}
                         required
-                        className="w-full max-w-full min-w-0 rounded-xl border border-zinc-800 bg-[#0e0a1e] px-3.5 py-2.5 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px] truncate"
+                        className="w-full max-w-full min-w-0 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3.5 py-2.5 text-sm sm:text-xs text-[#263331] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] truncate shadow-sm font-medium"
                       >
                         <option value="">-- Choose Found Report --</option>
                         {reports
                           .filter((r) => r.type === "found")
                           .map((r) => (
-                            <option key={r.id} value={r.id} className="bg-[#141026]">
+                            <option key={r.id} value={r.id} className="bg-[#FFFFFF]">
                               #{r.id} - {r.title} ({r.category} at {r.location})
                             </option>
                           ))}
@@ -1713,7 +1713,7 @@ export default function FindrApp() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                      <label className="block text-xs font-semibold text-[#263331] mb-1">
                         Staff Verification Reason / Notes
                       </label>
                       <textarea
@@ -1722,7 +1722,7 @@ export default function FindrApp() {
                         value={manualReason}
                         onChange={(e) => setManualReason(e.target.value)}
                         placeholder="Explain why these two reports are related..."
-                        className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1e] p-3 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none leading-relaxed"
+                        className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none leading-relaxed shadow-sm"
                       />
                     </div>
 
@@ -1730,7 +1730,7 @@ export default function FindrApp() {
                       <button
                         type="submit"
                         disabled={manualSubmitting || !manualLostId || !manualFoundId}
-                        className="w-full sm:w-auto rounded-xl bg-amber-500 px-6 py-3 sm:py-2.5 text-xs font-bold text-black hover:bg-amber-400 transition disabled:opacity-50 min-h-[44px] sm:min-h-[38px] flex items-center justify-center"
+                        className="w-full sm:w-auto rounded-xl bg-[#286B65] px-6 py-3 sm:py-2.5 text-xs font-bold text-white hover:bg-[#1F544F] transition disabled:opacity-50 min-h-[44px] sm:min-h-[38px] flex items-center justify-center shadow-sm"
                       >
                         {manualSubmitting ? "Linking..." : "Create Manual Match"}
                       </button>
@@ -1774,16 +1774,16 @@ export default function FindrApp() {
       )}
 
       {/* Footer */}
-      <footer className="mt-auto border-t border-zinc-900 bg-[#090714] py-8 text-center text-xs text-zinc-500 w-full max-w-full overflow-hidden">
+      <footer className="mt-auto border-t border-[#E4E8E2] bg-[#FFFFFF] py-8 text-center text-xs text-[#697773] w-full max-w-full overflow-hidden shadow-sm">
         <div className="mx-auto max-w-7xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            <span className="font-bold text-zinc-300">FINDR Campus Platform</span>
-            <span>·</span>
+            <span className="font-bold text-[#263331]">FINDR Campus Platform</span>
+            <span className="text-[#D2D9D0]">·</span>
             <span>Helping lost belongings find their way back</span>
           </div>
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-4 text-zinc-400">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-4 text-[#697773]">
             <span>65-25-10 AI Multimodal Engine</span>
-            <span>·</span>
+            <span className="text-[#D2D9D0]">·</span>
             <span>Campus Staff Supervised</span>
           </div>
         </div>

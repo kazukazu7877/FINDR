@@ -8,12 +8,9 @@ import {
   User,
   Phone,
   GraduationCap,
-  BookOpen,
-  Layers,
   Shield,
   ArrowRight,
   AlertCircle,
-  CheckCircle2,
 } from "lucide-react";
 import { UserProfile } from "@/types/database";
 
@@ -125,12 +122,12 @@ export function AuthModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-md rounded-3xl border border-violet-500/30 bg-[#141026] p-4 sm:p-6 md:p-8 shadow-2xl shadow-purple-950/80 max-h-[92vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/40 backdrop-blur-sm animate-fadeIn">
+      <div className="relative w-full max-w-md rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 md:p-8 shadow-2xl shadow-black/10 max-h-[92vh] overflow-y-auto">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 sm:right-5 sm:top-5 rounded-full p-2 text-zinc-400 hover:bg-zinc-800 hover:text-white transition min-h-[36px] min-w-[36px] flex items-center justify-center"
+          className="absolute right-4 top-4 sm:right-5 sm:top-5 rounded-full p-2 text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331] transition min-h-[36px] min-w-[36px] flex items-center justify-center"
           aria-label="Close"
         >
           <X className="h-5 w-5" />
@@ -138,17 +135,17 @@ export function AuthModal({
 
         {/* Header */}
         <div className="text-center pt-1">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-violet-600 to-indigo-600 text-white shadow-lg shadow-purple-900/40">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE] shadow-sm">
             {isStaffLogin ? <Shield className="h-6 w-6" /> : <GraduationCap className="h-6 w-6" />}
           </div>
-          <h2 className="mt-3 text-lg sm:text-xl font-bold text-white">
+          <h2 className="mt-3 text-lg sm:text-xl font-bold text-[#263331]">
             {isStaffLogin
               ? "Staff Supervisory Access"
               : tab === "register"
               ? "Join Campus FINDR"
               : "Welcome Back"}
           </h2>
-          <p className="mt-1 text-xs text-zinc-300">
+          <p className="mt-1 text-xs text-[#697773]">
             {isStaffLogin
               ? "Log in with authorized staff or supervisor credentials."
               : tab === "register"
@@ -159,7 +156,7 @@ export function AuthModal({
 
         {/* Tab Toggle (if not in Staff Mode) */}
         {!isStaffLogin && (
-          <div className="mt-5 sm:mt-6 flex rounded-xl border border-zinc-800 bg-[#0e0a1a] p-1">
+          <div className="mt-5 sm:mt-6 flex rounded-xl border border-[#E4E8E2] bg-[#F7F7F2] p-1">
             <button
               type="button"
               onClick={() => {
@@ -168,8 +165,8 @@ export function AuthModal({
               }}
               className={`flex-1 rounded-lg py-2.5 sm:py-2 text-xs font-semibold transition min-h-[40px] sm:min-h-[36px] flex items-center justify-center ${
                 tab === "login"
-                  ? "bg-violet-600 text-white shadow-sm"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-[#286B65] text-white shadow-sm"
+                  : "text-[#697773] hover:text-[#263331]"
               }`}
             >
               Sign In
@@ -182,8 +179,8 @@ export function AuthModal({
               }}
               className={`flex-1 rounded-lg py-2.5 sm:py-2 text-xs font-semibold transition min-h-[40px] sm:min-h-[36px] flex items-center justify-center ${
                 tab === "register"
-                  ? "bg-violet-600 text-white shadow-sm"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-[#286B65] text-white shadow-sm"
+                  : "text-[#697773] hover:text-[#263331]"
               }`}
             >
               Register (Required)
@@ -193,8 +190,8 @@ export function AuthModal({
 
         {/* Error Alert */}
         {error && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-950/30 p-3 text-xs text-red-300">
-            <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#F5BDBD] bg-[#FDEEEE] p-3 text-xs text-[#B83E3E]">
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#B83E3E]" />
             <span>{error}</span>
           </div>
         )}
@@ -205,57 +202,57 @@ export function AuthModal({
             <>
               {/* Full Name */}
               <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1">
-                  Full Name <span className="text-violet-400">*</span>
+                <label className="block text-xs font-semibold text-[#263331] mb-1">
+                  Full Name <span className="text-[#286B65]">*</span>
                 </label>
                 <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9995]" />
                   <input
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Krishiv Chhabra"
-                    className="w-full rounded-xl border border-zinc-800 bg-[#0d091d] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                    className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                   />
                 </div>
               </div>
 
               {/* Mobile Number */}
               <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1">
-                  Mobile Number <span className="text-violet-400">*</span>
+                <label className="block text-xs font-semibold text-[#263331] mb-1">
+                  Mobile Number <span className="text-[#286B65]">*</span>
                 </label>
                 <div className="relative">
-                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
+                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9995]" />
                   <input
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="10-digit mobile number for SMS alerts"
-                    className="w-full rounded-xl border border-zinc-800 bg-[#0d091d] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                    className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                   />
                 </div>
-                <p className="mt-1 text-[10px] text-zinc-400">
+                <p className="mt-1 text-[10px] text-[#697773]">
                   Used for verified SMS notifications upon confirmed matches.
                 </p>
               </div>
 
               {/* Academic Year */}
               <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1">
-                  Academic Year <span className="text-violet-400">*</span>
+                <label className="block text-xs font-semibold text-[#263331] mb-1">
+                  Academic Year <span className="text-[#286B65]">*</span>
                 </label>
                 <div className="relative">
-                  <GraduationCap className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
+                  <GraduationCap className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9995]" />
                   <select
                     value={academicYear}
                     onChange={(e) => setAcademicYear(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-800 bg-[#0d091d] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                    className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                   >
                     {ACADEMIC_YEARS.map((y) => (
-                      <option key={y} value={y} className="bg-[#120d24]">
+                      <option key={y} value={y} className="bg-[#FFFFFF]">
                         {y}
                       </option>
                     ))}
@@ -266,16 +263,16 @@ export function AuthModal({
               {/* Branch & Section */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1">
-                    Branch <span className="text-violet-400">*</span>
+                  <label className="block text-xs font-semibold text-[#263331] mb-1">
+                    Branch <span className="text-[#286B65]">*</span>
                   </label>
                   <select
                     value={branch}
                     onChange={(e) => setBranch(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-800 bg-[#0d091d] px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                    className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                   >
                     {BRANCHES.map((b) => (
-                      <option key={b} value={b} className="bg-[#120d24]">
+                      <option key={b} value={b} className="bg-[#FFFFFF]">
                         {b}
                       </option>
                     ))}
@@ -283,16 +280,16 @@ export function AuthModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1">
-                    Section <span className="text-violet-400">*</span>
+                  <label className="block text-xs font-semibold text-[#263331] mb-1">
+                    Section <span className="text-[#286B65]">*</span>
                   </label>
                   <select
                     value={section}
                     onChange={(e) => setSection(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-800 bg-[#0d091d] px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                    className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
                   >
                     {SECTIONS.map((s) => (
-                      <option key={s} value={s} className="bg-[#120d24]">
+                      <option key={s} value={s} className="bg-[#FFFFFF]">
                         {s}
                       </option>
                     ))}
@@ -304,36 +301,36 @@ export function AuthModal({
 
           {/* Email */}
           <div>
-            <label className="block text-xs font-medium text-zinc-300 mb-1">
-              Email Address <span className="text-violet-400">*</span>
+            <label className="block text-xs font-semibold text-[#263331] mb-1">
+              Email Address <span className="text-[#286B65]">*</span>
             </label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9995]" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={isStaffLogin ? "staff@university.edu" : "student@university.edu"}
-                className="w-full rounded-xl border border-zinc-800 bg-[#0d091d] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
               />
             </div>
           </div>
 
           {/* Password */}
           <div>
-            <label className="block text-xs font-medium text-zinc-300 mb-1">
-              Password <span className="text-violet-400">*</span>
+            <label className="block text-xs font-semibold text-[#263331] mb-1">
+              Password <span className="text-[#286B65]">*</span>
             </label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9995]" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-zinc-800 bg-[#0d091d] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] pl-9 pr-3 py-2.5 sm:py-2 text-sm sm:text-xs text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[44px] sm:min-h-[38px] shadow-sm"
               />
             </div>
           </div>
@@ -342,7 +339,7 @@ export function AuthModal({
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 py-3 sm:py-2.5 text-sm sm:text-xs font-semibold text-white shadow-lg shadow-purple-950/40 hover:from-violet-500 hover:to-indigo-500 transition disabled:opacity-50 min-h-[46px] sm:min-h-[40px]"
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#286B65] py-3 sm:py-2.5 text-sm sm:text-xs font-semibold text-white shadow-md shadow-[#286B65]/20 hover:bg-[#1F544F] transition disabled:opacity-50 min-h-[46px] sm:min-h-[40px]"
           >
             {loading ? (
               <span>Verifying credentials...</span>
@@ -362,14 +359,14 @@ export function AuthModal({
         </form>
 
         {/* Footer Toggle for Staff Access */}
-        <div className="mt-6 border-t border-zinc-800/80 pt-4 text-center">
+        <div className="mt-6 border-t border-[#E4E8E2] pt-4 text-center">
           <button
             type="button"
             onClick={() => {
               setIsStaffLogin(!isStaffLogin);
               setError(null);
             }}
-            className="text-xs sm:text-[11px] text-zinc-400 hover:text-violet-300 transition py-1 inline-block min-h-[36px]"
+            className="text-xs sm:text-[11px] text-[#697773] hover:text-[#286B65] transition py-1 inline-block min-h-[36px]"
           >
             {isStaffLogin ? "← Switch back to Student Login" : "Campus Staff or Supervisor? Log in here →"}
           </button>

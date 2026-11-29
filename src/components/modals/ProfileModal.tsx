@@ -90,137 +90,134 @@ export function ProfileModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-md rounded-3xl border border-violet-500/30 bg-[#151128] p-4 sm:p-6 md:p-8 shadow-2xl shadow-purple-950/80 max-h-[92vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/40 backdrop-blur-sm animate-fadeIn">
+      <div className="relative w-full max-w-md rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 md:p-8 shadow-2xl shadow-black/10 max-h-[92vh] overflow-y-auto">
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 sm:right-5 sm:top-5 rounded-full p-2 text-zinc-400 hover:bg-zinc-800 hover:text-white transition min-h-[36px] min-w-[36px] flex items-center justify-center"
+          className="absolute right-4 top-4 sm:right-5 sm:top-5 rounded-full p-2 text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331] transition min-h-[36px] min-w-[36px] flex items-center justify-center"
           aria-label="Close"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="text-center pt-1">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-violet-600 to-indigo-600 text-white shadow-lg">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE] shadow-sm">
             <User className="h-6 w-6" />
           </div>
-          <h2 className="mt-3 text-lg sm:text-xl font-bold text-white">My Academic Profile</h2>
-          <p className="mt-1 text-xs text-zinc-300">
-            Keep your campus details verified for accurate lost-and-found returns.
+          <h2 className="mt-3 text-lg sm:text-xl font-bold text-[#263331]">
+            Academic Student Profile
+          </h2>
+          <p className="mt-1 text-xs text-[#697773]">
+            Keep your campus details current for accurate location matching and notifications.
           </p>
         </div>
 
-        {success ? (
-          <div className="my-8 text-center py-4">
-            <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400 mb-2" />
-            <p className="text-sm font-semibold text-white">Profile Successfully Updated!</p>
+        {error && (
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#F5BDBD] bg-[#FDEEEE] p-3 text-xs text-[#B83E3E]">
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#B83E3E]" />
+            <span>{error}</span>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="mt-5 sm:mt-6 space-y-4">
-            {error && (
-              <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-950/30 p-3 text-xs text-red-300">
-                <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
-                <span>{error}</span>
-              </div>
-            )}
+        )}
 
-            <div>
-              <label className="block text-xs font-medium text-zinc-300 mb-1">Full Name</label>
+        {success && (
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#BFE3D0] bg-[#EAF5EE] p-3 text-xs text-[#2B7855]">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2B7855]" />
+            <span>Academic profile updated successfully!</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <div>
+            <label className="block text-xs font-semibold text-[#263331] mb-1">
+              Full Legal / Student Name
+            </label>
+            <div className="relative">
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9995]" />
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1d] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] pl-9 pr-3 py-2 text-sm text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[40px] shadow-sm"
               />
             </div>
+          </div>
 
-            <div>
-              <label className="block text-xs font-medium text-zinc-300 mb-1">Email (Registered)</label>
-              <input
-                type="email"
-                disabled
-                value={currentUser.email}
-                className="w-full rounded-xl border border-zinc-800/50 bg-[#0b0817] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-zinc-400 cursor-not-allowed min-h-[44px] sm:min-h-[38px]"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-zinc-300 mb-1">Mobile Number</label>
+          <div>
+            <label className="block text-xs font-semibold text-[#263331] mb-1">
+              Mobile Contact Number
+            </label>
+            <div className="relative">
+              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9995]" />
               <input
                 type="tel"
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1d] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                placeholder="10-digit phone number"
+                className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] pl-9 pr-3 py-2 text-sm text-[#263331] placeholder-[#8C9995] focus:border-[#286B65] focus:outline-none min-h-[40px] shadow-sm"
               />
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1">Academic Year</label>
-                <select
-                  value={academicYear}
-                  onChange={(e) => setAcademicYear(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1d] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
-                >
-                  {ACADEMIC_YEARS.map((y) => (
-                    <option key={y} value={y} className="bg-[#120d24]">
-                      {y}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1">Section</label>
-                <select
-                  value={section}
-                  onChange={(e) => setSection(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1d] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
-                >
-                  {SECTIONS.map((s) => (
-                    <option key={s} value={s} className="bg-[#120d24]">
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </div>
+          <div>
+            <label className="block text-xs font-semibold text-[#263331] mb-1">Academic Year</label>
+            <div className="relative">
+              <GraduationCap className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9995]" />
+              <select
+                value={academicYear}
+                onChange={(e) => setAcademicYear(e.target.value)}
+                className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] pl-9 pr-3 py-2 text-sm text-[#263331] focus:border-[#286B65] focus:outline-none min-h-[40px] shadow-sm"
+              >
+                {ACADEMIC_YEARS.map((y) => (
+                  <option key={y} value={y} className="bg-[#FFFFFF]">
+                    {y}
+                  </option>
+                ))}
+              </select>
             </div>
+          </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-zinc-300 mb-1">Branch</label>
+              <label className="block text-xs font-semibold text-[#263331] mb-1">Department / Branch</label>
               <select
                 value={branch}
                 onChange={(e) => setBranch(e.target.value)}
-                className="w-full rounded-xl border border-zinc-800 bg-[#0e0a1d] px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:border-violet-500 focus:outline-none min-h-[44px] sm:min-h-[38px]"
+                className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3 py-2 text-sm text-[#263331] focus:border-[#286B65] focus:outline-none min-h-[40px] shadow-sm"
               >
                 {BRANCHES.map((b) => (
-                  <option key={b} value={b} className="bg-[#120d24]">
+                  <option key={b} value={b} className="bg-[#FFFFFF]">
                     {b}
                   </option>
                 ))}
               </select>
             </div>
 
-            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-3">
-              <button
-                type="button"
-                onClick={onClose}
-                className="flex items-center justify-center rounded-xl px-4 py-2.5 sm:py-2 text-xs font-semibold text-zinc-400 hover:text-white transition min-h-[44px] sm:min-h-[38px]"
+            <div>
+              <label className="block text-xs font-semibold text-[#263331] mb-1">Section</label>
+              <select
+                value={section}
+                onChange={(e) => setSection(e.target.value)}
+                className="w-full rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] px-3 py-2 text-sm text-[#263331] focus:border-[#286B65] focus:outline-none min-h-[40px] shadow-sm"
               >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={loading}
-                className="flex items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-2.5 sm:py-2 text-xs font-semibold text-white shadow-lg hover:from-violet-500 hover:to-indigo-500 transition disabled:opacity-50 min-h-[44px] sm:min-h-[38px]"
-              >
-                {loading ? "Saving..." : "Save Changes"}
-              </button>
+                {SECTIONS.map((s) => (
+                  <option key={s} value={s} className="bg-[#FFFFFF]">
+                    {s}
+                  </option>
+                ))}
+              </select>
             </div>
-          </form>
-        )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl bg-[#286B65] py-2.5 text-sm font-semibold text-white shadow-md shadow-[#286B65]/20 hover:bg-[#1F544F] transition disabled:opacity-50 min-h-[44px]"
+          >
+            {loading ? "Saving Changes..." : "Save Academic Profile"}
+          </button>
+        </form>
       </div>
     </div>
   );

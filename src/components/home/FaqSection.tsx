@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -34,16 +34,16 @@ export function FaqSection() {
   ];
 
   return (
-    <section id="faqs" className="w-full border-t border-[#231a40] bg-[#0f0b1f] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-20">
+    <section id="faqs" className="w-full border-t border-[#E4E8E2] bg-[#FFFFFF] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-20">
       <div className="mx-auto max-w-4xl">
         <div className="text-center">
-          <span className="rounded-full border border-violet-500/30 bg-violet-950/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-violet-300">
+          <span className="rounded-full border border-[#E4E8E2] bg-[#EEF4F0] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#286B65]">
             Common Questions
           </span>
-          <h2 className="mt-3 sm:mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+          <h2 className="mt-3 sm:mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#263331]">
             Frequently Asked Questions
           </h2>
-          <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-zinc-300">
+          <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#697773]">
             Everything you need to know about campus privacy, AI matching, and safe recovery.
           </p>
         </div>
@@ -54,21 +54,21 @@ export function FaqSection() {
             return (
               <div
                 key={f.q}
-                className="rounded-2xl border border-zinc-800/80 bg-[#151128] overflow-hidden transition"
+                className="rounded-2xl border border-[#E4E8E2] bg-[#F7F7F2] overflow-hidden transition shadow-sm"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : i)}
-                  className="flex w-full items-center justify-between p-4 sm:p-5 text-left focus:outline-none min-h-[48px]"
+                  className="flex w-full items-center justify-between p-4 sm:p-5 text-left focus:outline-none min-h-[48px] hover:bg-[#EEF4F0] transition"
                 >
-                  <span className="text-sm sm:text-base font-semibold text-white pr-4">{f.q}</span>
+                  <span className="text-sm sm:text-base font-semibold text-[#263331] pr-4">{f.q}</span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-violet-400 transition-transform duration-200 ${
+                    className={`h-4 w-4 shrink-0 text-[#286B65] transition-transform duration-200 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 text-xs sm:text-sm leading-relaxed text-zinc-300 border-t border-zinc-800/60 bg-[#120e22]">
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 text-xs sm:text-sm leading-relaxed text-[#697773] border-t border-[#E4E8E2] bg-[#FFFFFF]">
                     {f.a}
                   </div>
                 )}
