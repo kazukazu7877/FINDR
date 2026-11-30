@@ -39,8 +39,8 @@ export function WhyFindrSection() {
     },
     {
       icon: Send,
-      title: "Automated Multi-Channel Alerts",
-      desc: "Receive instant updates when a possible match is reviewed or confirmed. Notifications arrive directly through in-app alerts, email, and SMS.",
+      title: "Structured Verification Alerts",
+      desc: "Updates are logged to your FINDR notification drawer whenever a candidate match is reviewed or confirmed, with optional email and SMS support.",
     },
   ];
 

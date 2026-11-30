@@ -6,12 +6,12 @@ import {
   ArrowRight,
   ShieldCheck,
   Cpu,
-  Key,
-  Briefcase,
-  Headphones,
-  CreditCard,
   CheckCircle2,
   MapPin,
+  ScanSearch,
+  Tags,
+  GitCompareArrows,
+  UserCheck,
 } from "lucide-react";
 
 interface LandingHeroProps {
@@ -19,63 +19,70 @@ interface LandingHeroProps {
   onExplore: () => void;
 }
 
-interface TelemetryItem {
+interface ConvergenceSignal {
   id: string;
-  name: string;
+  label: string;
+  sublabel: string;
+  badge: string;
+  badgeColor: string;
   icon: React.ElementType;
-  location: string;
-  status: string;
-  statusColor: string;
-  x: string;
-  y?: string;
-  delay: string;
+  detail: string;
+  positionClass: string;
+  lineCoords: { x1: string; y1: string };
 }
 
-const CAMPUS_ITEMS: TelemetryItem[] = [
+const CONVERGENCE_SIGNALS: ConvergenceSignal[] = [
   {
-    id: "backpack",
-    name: "Laptop Backpack",
-    icon: Briefcase,
-    location: "CS Block 3rd Floor",
-    status: "AI Candidate Match",
-    statusColor: "text-[#645598] bg-[#F3F0FA] border-[#DCD4EE]",
-    x: "left-2 top-3 sm:left-6 sm:top-8",
-    delay: "animate-float-slow",
+    id: "embedding",
+    label: "Photos & Text",
+    sublabel: "Multimodal vector",
+    badge: "65% Weight",
+    badgeColor: "text-[#645598] bg-[#F3F0FA] border-[#DCD4EE]",
+    icon: ScanSearch,
+    detail: "Gemini Embedding 2 encodes uploaded photos and text descriptions into 768-dimension vectors.",
+    positionClass: "sm:left-0 sm:top-0",
+    lineCoords: { x1: "22%", y1: "16%" },
   },
   {
-    id: "buds",
-    name: "Sony ANC Buds",
-    icon: Headphones,
-    location: "Central Library",
-    status: "Staff Verified",
-    statusColor: "text-[#B57E24] bg-[#FEF7EB] border-[#FAD9B5]",
-    x: "right-2 top-5 sm:right-6 sm:top-12",
-    delay: "animate-float-delayed",
+    id: "attributes",
+    label: "Item Attributes",
+    sublabel: "Color, brand & features",
+    badge: "25% Weight",
+    badgeColor: "text-[#B57E24] bg-[#FEF7EB] border-[#FAD9B5]",
+    icon: Tags,
+    detail: "Compares extracted colors, material, brand, and visible features — weights renormalize if absent.",
+    positionClass: "sm:right-0 sm:top-0",
+    lineCoords: { x1: "78%", y1: "16%" },
   },
   {
-    id: "keys",
-    name: "Hostel Room Keys",
-    icon: Key,
-    location: "Hostel Block B",
-    status: "Reunited Safely",
-    statusColor: "text-[#2B7855] bg-[#EAF5EE] border-[#BFE3D0]",
-    x: "left-2 bottom-5 sm:left-10 sm:bottom-12",
-    delay: "animate-float-delayed",
+    id: "location",
+    label: "Campus Location",
+    sublabel: "Zone & keyword context",
+    badge: "10% Weight",
+    badgeColor: "text-[#2B7855] bg-[#EAF5EE] border-[#BFE3D0]",
+    icon: MapPin,
+    detail: "Evaluates reported campus area keywords and proximity descriptions alongside visual cues.",
+    positionClass: "sm:left-0 sm:bottom-0",
+    lineCoords: { x1: "22%", y1: "84%" },
   },
   {
-    id: "idcard",
-    name: "Student ID Card",
-    icon: CreditCard,
-    location: "Cafeteria Quad",
-    status: "Verified Handover",
-    statusColor: "text-[#286B65] bg-[#EAF3F2] border-[#C8E2DE]",
-    x: "right-2 bottom-3 sm:right-8 sm:bottom-10",
-    delay: "animate-float-slow",
+    id: "scope",
+    label: "Opposite-Type Scope",
+    sublabel: "Lost vs. Found filter",
+    badge: "Category Match",
+    badgeColor: "text-[#286B65] bg-[#EAF3F2] border-[#C8E2DE]",
+    icon: GitCompareArrows,
+    detail: "Compares only active opposite-type reports (Lost vs. Found) within the matching category.",
+    positionClass: "sm:right-0 sm:bottom-0",
+    lineCoords: { x1: "78%", y1: "84%" },
   },
 ];
 
+const MOBILE_ORDER_CLASSES = ["order-1", "order-2", "order-4", "order-5"] as const;
+
 export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
-  const [activeItem, setActiveItem] = useState<string | null>(null);
+  const [activeSignalId, setActiveSignalId] = useState<string | null>(null);
+  const activeSignal = CONVERGENCE_SIGNALS.find((s) => s.id === activeSignalId) || null;
 
   return (
     <section id="home" className="relative min-h-[90svh] w-full overflow-hidden bg-[#F7F7F2] px-4 py-12 sm:px-6 md:py-20 lg:px-8 scroll-mt-20">
@@ -105,12 +112,9 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
           <div className="lg:col-span-7 z-10 w-full min-w-0">
             {/* Campus Trust Beacon */}
             <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#E4E8E2] bg-[#FFFFFF] px-3 sm:px-4 py-1.5 text-xs text-[#263331] shadow-sm backdrop-blur-md">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2B7855] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2B7855]" />
-              </span>
+              <Sparkles className="h-3.5 w-3.5 text-[#286B65] shrink-0" />
               <span className="font-semibold tracking-wider uppercase text-[10px] sm:text-[11px] text-[#286B65]">
-                Campus AI Intelligence Active
+                AI-Assisted Candidate Matching
               </span>
               <span className="text-[#D2D9D0] hidden xs:inline">•</span>
               <span className="text-[#697773] text-[10px] sm:text-xs">Human Staff Supervised</span>
@@ -187,73 +191,100 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
             </div>
           </div>
 
-          {/* ── Right Column: Interactive Campus Belonging Convergence Visual ── */}
+          {/* ── Right Column: Explanatory AI Signal Convergence Visual ── */}
           <div className="lg:col-span-5 w-full min-w-0 mt-8 lg:mt-0">
-            <div className="relative mx-auto flex h-[350px] sm:h-[420px] lg:h-[460px] w-full max-w-[480px] items-center justify-center rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-6 shadow-xl shadow-black/4 overflow-hidden">
-              {/* Radar Discovery Scanning Grid & Concentric Waves */}
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div className="h-[270px] w-[270px] sm:h-[380px] sm:w-[380px] rounded-full border border-[#E4E8E2] animate-radar-sweep" />
-                <div className="absolute h-56 w-56 sm:h-72 sm:w-72 rounded-full border border-dashed border-[#91ADA0]/30 animate-spin [animation-duration:50s]" />
-                <div className="absolute h-40 w-40 sm:h-52 sm:w-52 rounded-full border border-[#E4E8E2]" />
-                <div className="absolute h-24 w-24 sm:h-32 sm:w-32 rounded-full border border-[#286B65]/30 bg-[#286B65]/5 animate-radar-ping" />
+            <div className="relative mx-auto flex flex-col justify-between w-full max-w-[490px] sm:h-[480px] rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 shadow-xl shadow-black/4 overflow-hidden">
+              {/* Architectural Concentric Geometry */}
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center sm:-translate-y-6">
+                <div className="h-[260px] w-[260px] sm:h-[360px] sm:w-[360px] rounded-full border border-[#E4E8E2]/80" />
+                <div className="absolute h-48 w-48 sm:h-68 sm:w-68 rounded-full border border-dashed border-[#91ADA0]/35 animate-[spin_60s_linear_infinite]" />
+                <div className="absolute h-32 w-32 sm:h-44 sm:w-44 rounded-full border border-[#E4E8E2]" />
+                <div className="absolute h-20 w-20 sm:h-28 sm:w-28 rounded-full bg-[#286B65]/5 animate-pulse-slow" />
               </div>
 
-              {/* Connecting Signal Vectors */}
-              <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-                <line x1="20%" y1="20%" x2="50%" y2="50%" stroke="rgba(40, 107, 101, 0.2)" strokeWidth="1.5" strokeDasharray="4 4" />
-                <line x1="80%" y1="22%" x2="50%" y2="50%" stroke="rgba(40, 107, 101, 0.2)" strokeWidth="1.5" strokeDasharray="4 4" />
-                <line x1="22%" y1="80%" x2="50%" y2="50%" stroke="rgba(40, 107, 101, 0.2)" strokeWidth="1.5" strokeDasharray="4 4" />
-                <line x1="78%" y1="78%" x2="50%" y2="50%" stroke="rgba(40, 107, 101, 0.2)" strokeWidth="1.5" strokeDasharray="4 4" />
-              </svg>
+              {/* Convergence Canvas: 2-1-2 Flow on Mobile, Radial Constellation on sm+ */}
+              <div className="relative z-10 grid grid-cols-2 gap-2.5 sm:block sm:flex-1">
+                {/* Connecting Signal Vectors (sm+ radial lines) */}
+                <svg className="pointer-events-none hidden sm:block absolute inset-0 h-full w-full" aria-hidden="true">
+                  {CONVERGENCE_SIGNALS.map((sig) => {
+                    const isActive = activeSignalId === sig.id;
+                    return (
+                      <line
+                        key={sig.id}
+                        x1={sig.lineCoords.x1}
+                        y1={sig.lineCoords.y1}
+                        x2="50%"
+                        y2="50%"
+                        stroke={isActive ? "rgba(40, 107, 101, 0.7)" : "rgba(40, 107, 101, 0.22)"}
+                        strokeWidth={isActive ? "2" : "1.5"}
+                        strokeDasharray="4 4"
+                        className="transition-all duration-300"
+                      />
+                    );
+                  })}
+                </svg>
 
-              {/* Central Hub Node: FINDR Multimodal Core */}
-              <div className="relative z-10 flex flex-col items-center justify-center rounded-2xl bg-[#286B65] p-3 sm:p-5 text-center shadow-lg shadow-[#286B65]/25 transition-transform duration-300 hover:scale-105 cursor-pointer">
-                <div className="relative flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur shadow-inner">
-                  <Sparkles className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
-                  <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5 sm:h-3 sm:w-3">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-400" />
+                {/* Central Hub Node: FINDR Multimodal Core */}
+                <div className="order-3 col-span-2 mx-auto my-1 sm:order-none sm:my-0 sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-20 flex flex-col items-center justify-center rounded-2xl bg-[#286B65] px-4 py-3 sm:p-4 text-center shadow-lg shadow-[#286B65]/25 w-fit min-w-[152px]">
+                  <div className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur shadow-inner">
+                    <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
+                  </div>
+                  <span className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-white">
+                    FINDR AI CORE
+                  </span>
+                  <span className="text-[9px] sm:text-[10px] text-[#E6F0EE] mt-0.5">
+                    Potential Match Scoring
                   </span>
                 </div>
-                <span className="mt-1.5 sm:mt-2.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-white">
-                  FINDR AI CORE
-                </span>
-                <span className="text-[9px] sm:text-[10px] text-[#E6F0EE] mt-0.5">
-                  65-25-10 Convergence
-                </span>
+
+                {/* Genuine Matching Signal Nodes */}
+                {CONVERGENCE_SIGNALS.map((signal, idx) => {
+                  const IconComponent = signal.icon;
+                  const isActive = activeSignalId === signal.id;
+                  const mobileOrderClass = MOBILE_ORDER_CLASSES[idx];
+                  return (
+                    <button
+                      type="button"
+                      key={signal.id}
+                      onMouseEnter={() => setActiveSignalId(signal.id)}
+                      onMouseLeave={() => setActiveSignalId(null)}
+                      onFocus={() => setActiveSignalId(signal.id)}
+                      onBlur={() => setActiveSignalId(null)}
+                      onClick={() => setActiveSignalId(isActive ? null : signal.id)}
+                      className={`${mobileOrderClass} sm:order-none sm:absolute ${signal.positionClass} sm:w-[190px] z-20 flex items-center gap-2 sm:gap-2.5 rounded-2xl border bg-[#FFFFFF] p-2.5 sm:p-3 text-left shadow-sm transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#286B65]/40 ${
+                        isActive
+                          ? "border-[#286B65]/60 shadow-md -translate-y-0.5"
+                          : "border-[#E4E8E2] hover:border-[#91ADA0] hover:shadow-md"
+                      }`}
+                    >
+                      <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
+                        <IconComponent className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] sm:text-xs font-bold text-[#263331] leading-tight truncate">
+                          {signal.label}
+                        </p>
+                        <p className="text-[9px] sm:text-[10px] text-[#697773] mt-0.5 truncate">
+                          {signal.sublabel}
+                        </p>
+                        <span className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[8px] sm:text-[9px] font-semibold border ${signal.badgeColor} whitespace-nowrap`}>
+                          {signal.badge}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Floating Campus Belonging Telemetry Cards */}
-              {CAMPUS_ITEMS.map((item) => {
-                const IconComponent = item.icon;
-                const isHovered = activeItem === item.id;
-                return (
-                  <div
-                    key={item.id}
-                    onMouseEnter={() => setActiveItem(item.id)}
-                    onMouseLeave={() => setActiveItem(null)}
-                    className={`absolute ${item.x} ${item.delay} z-20 flex items-center gap-1.5 sm:gap-2.5 rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-1.5 sm:p-3 max-w-[135px] sm:max-w-none shadow-md transition-all duration-300 cursor-pointer ${
-                      isHovered
-                        ? "scale-105 sm:scale-110 border-[#286B65]/60 shadow-lg"
-                        : "hover:scale-105 hover:border-[#91ADA0]"
-                    }`}
-                  >
-                    <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
-                      <IconComponent className="h-3 w-3 sm:h-4 sm:w-4" />
-                    </div>
-                    <div className="text-left min-w-0">
-                      <p className="text-[10px] sm:text-xs font-bold text-[#263331] leading-tight truncate">{item.name}</p>
-                      <p className="text-[8px] sm:text-[10px] text-[#697773] flex items-center gap-1 mt-0.5 truncate">
-                        <MapPin className="h-2 w-2 sm:h-2.5 sm:w-2.5 text-[#286B65] shrink-0" />
-                        <span className="truncate">{item.location}</span>
-                      </p>
-                      <span className={`mt-0.5 sm:mt-1 inline-block rounded px-1.5 py-0.2 text-[7px] sm:text-[9px] font-semibold border ${item.statusColor} whitespace-nowrap`}>
-                        {item.status}
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
+              {/* Human Verification Notice / Interactive Signal Caption */}
+              <div className="relative z-20 mt-3.5 sm:mt-4 flex items-center gap-2.5 rounded-2xl border border-[#E4E8E2] bg-[#F7F7F2] px-3 py-2.5 text-left">
+                <UserCheck className="h-4 w-4 shrink-0 text-[#286B65]" />
+                <p className="text-[10px] sm:text-[11px] leading-snug text-[#3D4D4A]">
+                  {activeSignal
+                    ? activeSignal.detail
+                    : "AI suggests potential candidates — staff verification is required before ownership confirmation."}
+                </p>
+              </div>
             </div>
           </div>
         </div>

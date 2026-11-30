@@ -28,8 +28,8 @@ export function FaqSection() {
       a: "All candidate matches and manual claims require human staff supervision. Staff members review the claimant's private identifying details against the item. If someone submits a false claim without verifiable evidence, staff rejects the claim and audits the incident.",
     },
     {
-      q: "Do I have to keep checking the website to know if my item was found?",
-      a: "No! FINDR has an automated multi-channel notification engine. When staff reviews and approves a possible match for your lost item, you receive automated alerts via in-app notification, email, and SMS so you can review and confirm immediately.",
+      q: "How will I know if staff finds a candidate match for my report?",
+      a: "Whenever staff approves a candidate match or updates a claim decision, FINDR records an in-app notification in your alert drawer (and supports optional email and SMS delivery when configured) so you can inspect the details and respond.",
     },
   ];
 
