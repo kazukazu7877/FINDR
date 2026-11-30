@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useCallback, useEffect } from "react";
 import {
   Sparkles,
   ArrowRight,
@@ -29,6 +29,7 @@ interface ConvergenceSignal {
   detail: string;
   positionClass: string;
   lineCoords: { x1: string; y1: string };
+  floatClass: string;
 }
 
 const CONVERGENCE_SIGNALS: ConvergenceSignal[] = [
@@ -42,6 +43,7 @@ const CONVERGENCE_SIGNALS: ConvergenceSignal[] = [
     detail: "Gemini Embedding 2 encodes uploaded photos and text descriptions into 768-dimension vectors.",
     positionClass: "sm:left-0 sm:top-0",
     lineCoords: { x1: "22%", y1: "16%" },
+    floatClass: "sm:animate-signal-float-1",
   },
   {
     id: "attributes",
@@ -53,6 +55,7 @@ const CONVERGENCE_SIGNALS: ConvergenceSignal[] = [
     detail: "Compares extracted colors, material, brand, and visible features — weights renormalize if absent.",
     positionClass: "sm:right-0 sm:top-0",
     lineCoords: { x1: "78%", y1: "16%" },
+    floatClass: "sm:animate-signal-float-2",
   },
   {
     id: "location",
@@ -64,6 +67,7 @@ const CONVERGENCE_SIGNALS: ConvergenceSignal[] = [
     detail: "Evaluates reported campus area keywords and proximity descriptions alongside visual cues.",
     positionClass: "sm:left-0 sm:bottom-0",
     lineCoords: { x1: "22%", y1: "84%" },
+    floatClass: "sm:animate-signal-float-3",
   },
   {
     id: "scope",
@@ -75,14 +79,46 @@ const CONVERGENCE_SIGNALS: ConvergenceSignal[] = [
     detail: "Compares only active opposite-type reports (Lost vs. Found) within the matching category.",
     positionClass: "sm:right-0 sm:bottom-0",
     lineCoords: { x1: "78%", y1: "84%" },
+    floatClass: "sm:animate-signal-float-4",
   },
 ];
 
 const MOBILE_ORDER_CLASSES = ["order-1", "order-2", "order-4", "order-5"] as const;
 
+const DEFAULT_CAPTION = "AI suggests potential candidates — staff verification is required before ownership confirmation.";
+
 export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
   const [activeSignalId, setActiveSignalId] = useState<string | null>(null);
+  const [captionKey, setCaptionKey] = useState(0);
+  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const activeSignal = CONVERGENCE_SIGNALS.find((s) => s.id === activeSignalId) || null;
+  const displayedCaption = activeSignal ? activeSignal.detail : DEFAULT_CAPTION;
+
+  /* Activate signal and bump caption animation key together — avoids effect + ref lint issues */
+  const activateSignal = useCallback((id: string | null) => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    if (id === null) {
+      hoverTimeoutRef.current = setTimeout(() => {
+        setActiveSignalId((prev) => {
+          if (prev !== null) setCaptionKey((k) => k + 1);
+          return null;
+        });
+      }, 80);
+    } else {
+      setActiveSignalId((prev) => {
+        if (prev !== id) setCaptionKey((k) => k + 1);
+        return id;
+      });
+    }
+  }, []);
+
+  /* Cleanup timeout on unmount */
+  useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    };
+  }, []);
 
   return (
     <section id="home" className="relative min-h-[90svh] w-full overflow-hidden bg-[#F7F7F2] px-4 py-12 sm:px-6 md:py-20 lg:px-8 scroll-mt-20">
@@ -107,7 +143,7 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
       />
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* ── Left Column: High-Impact Typography & Core Guarantees ── */}
           <div className="lg:col-span-7 z-10 w-full min-w-0">
             {/* Campus Trust Beacon */}
@@ -121,7 +157,7 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
             </div>
 
             {/* Main Headline */}
-            <h1 className="mt-4 sm:mt-6 text-[clamp(1.75rem,7vw,3.75rem)] lg:text-[4.2rem] font-extrabold tracking-tight text-[#263331] leading-[1.14] sm:leading-tight lg:leading-[1.08] break-words">
+            <h1 className="mt-5 sm:mt-7 text-[clamp(1.75rem,7vw,3.75rem)] lg:text-[4.2rem] font-extrabold tracking-tight text-[#263331] leading-[1.14] sm:leading-tight lg:leading-[1.08] break-words">
               Lost something on campus?{" "}
               <br className="hidden sm:inline" />
               <span className="text-[#286B65]">
@@ -130,16 +166,16 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
             </h1>
 
             {/* Supporting Prose */}
-            <p className="mt-3.5 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-[#697773] sm:text-lg break-words">
+            <p className="mt-4 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-[#697773] sm:text-lg break-words">
               FINDR connects lost and found belongings across campus using intelligent multimodal
               AI matching and human supervisory verification — bringing recovery into one seamless platform.
             </p>
 
             {/* CTAs */}
-            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full">
+            <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full">
               <button
                 onClick={onGetStarted}
-                className="group relative flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-[#286B65] px-6 sm:px-8 py-3.5 sm:py-4 text-sm font-bold text-white shadow-md shadow-[#286B65]/20 transition-all duration-200 hover:bg-[#1F544F] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#286B65] min-h-[48px]"
+                className="group relative flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-[#286B65] px-6 sm:px-8 py-3.5 sm:py-4 text-sm font-bold text-white shadow-md shadow-[#286B65]/20 transition-all duration-200 hover:bg-[#1F544F] hover:shadow-lg hover:shadow-[#286B65]/25 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#286B65] focus:ring-offset-2 min-h-[48px]"
               >
                 <span>Get Started</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -151,40 +187,40 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
                   e.preventDefault();
                   onExplore();
                 }}
-                className="flex w-full sm:w-auto items-center justify-center rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-semibold text-[#263331] transition-all duration-200 hover:bg-[#EEF4F0] hover:border-[#91ADA0] focus:outline-none min-h-[48px] shadow-sm"
+                className="flex w-full sm:w-auto items-center justify-center rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-semibold text-[#263331] transition-all duration-200 hover:bg-[#EEF4F0] hover:border-[#91ADA0] hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#286B65]/30 focus:ring-offset-2 min-h-[48px] shadow-sm"
               >
                 How It Works
               </a>
             </div>
 
             {/* 3 Core Trust Guarantees */}
-            <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-3 sm:gap-4 border-t border-[#E4E8E2] pt-6 sm:pt-8 sm:grid-cols-3 w-full">
-              <div className="flex items-center gap-3 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-3.5 transition hover:border-[#91ADA0] min-w-0 shadow-sm">
+            <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-3 sm:gap-4 border-t border-[#E4E8E2] pt-7 sm:pt-9 sm:grid-cols-3 w-full">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-3.5 transition-all duration-200 hover:border-[#91ADA0] hover:shadow-sm min-w-0 shadow-sm">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-xs font-semibold text-[#263331]">Private & Secure</h4>
+                  <h4 className="text-xs font-semibold text-[#263331]">Private & Secure</h4>
                   <p className="text-[11px] sm:text-xs text-[#697773]">Zero public contact leakage</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-3.5 transition hover:border-[#91ADA0] min-w-0 shadow-sm">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-3.5 transition-all duration-200 hover:border-[#91ADA0] hover:shadow-sm min-w-0 shadow-sm">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
                   <Cpu className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-xs font-semibold text-[#263331]">65–25–10 AI Engine</h4>
+                  <h4 className="text-xs font-semibold text-[#263331]">65–25–10 AI Engine</h4>
                   <p className="text-[11px] sm:text-xs text-[#697773]">Multimodal vision + context</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-3.5 transition hover:border-[#91ADA0] min-w-0 shadow-sm">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-3.5 transition-all duration-200 hover:border-[#91ADA0] hover:shadow-sm min-w-0 shadow-sm">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-xs font-semibold text-[#263331]">Staff Supervised</h4>
+                  <h4 className="text-xs font-semibold text-[#263331]">Staff Supervised</h4>
                   <p className="text-[11px] sm:text-xs text-[#697773]">Verified campus handovers</p>
                 </div>
               </div>
@@ -192,7 +228,7 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
           </div>
 
           {/* ── Right Column: Explanatory AI Signal Convergence Visual ── */}
-          <div className="lg:col-span-5 w-full min-w-0 mt-8 lg:mt-0">
+          <div className="lg:col-span-5 w-full min-w-0 mt-6 lg:mt-0">
             <div className="relative mx-auto flex flex-col justify-between w-full max-w-[490px] sm:h-[480px] rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 shadow-xl shadow-black/4 overflow-hidden">
               {/* Architectural Concentric Geometry */}
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center sm:-translate-y-6">
@@ -218,7 +254,7 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
                         stroke={isActive ? "rgba(40, 107, 101, 0.7)" : "rgba(40, 107, 101, 0.22)"}
                         strokeWidth={isActive ? "2" : "1.5"}
                         strokeDasharray="4 4"
-                        className="transition-all duration-300"
+                        className="transition-all duration-300 ease-out"
                       />
                     );
                   })}
@@ -237,52 +273,63 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
                   </span>
                 </div>
 
-                {/* Genuine Matching Signal Nodes */}
+                {/* Genuine Matching Signal Nodes — floating wrapper + interactive inner */}
                 {CONVERGENCE_SIGNALS.map((signal, idx) => {
                   const IconComponent = signal.icon;
                   const isActive = activeSignalId === signal.id;
                   const mobileOrderClass = MOBILE_ORDER_CLASSES[idx];
                   return (
-                    <button
-                      type="button"
+                    /* Outer wrapper: handles floating animation (sm+ only) */
+                    <div
                       key={signal.id}
-                      onMouseEnter={() => setActiveSignalId(signal.id)}
-                      onMouseLeave={() => setActiveSignalId(null)}
-                      onFocus={() => setActiveSignalId(signal.id)}
-                      onBlur={() => setActiveSignalId(null)}
-                      onClick={() => setActiveSignalId(isActive ? null : signal.id)}
-                      className={`${mobileOrderClass} sm:order-none sm:absolute ${signal.positionClass} sm:w-[190px] z-20 flex items-center gap-2 sm:gap-2.5 rounded-2xl border bg-[#FFFFFF] p-2.5 sm:p-3 text-left shadow-sm transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#286B65]/40 ${
-                        isActive
-                          ? "border-[#286B65]/60 shadow-md -translate-y-0.5"
-                          : "border-[#E4E8E2] hover:border-[#91ADA0] hover:shadow-md"
-                      }`}
+                      className={`${mobileOrderClass} sm:order-none sm:absolute ${signal.positionClass} sm:w-[190px] z-20 ${signal.floatClass}`}
                     >
-                      <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
-                        <IconComponent className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[11px] sm:text-xs font-bold text-[#263331] leading-tight truncate">
-                          {signal.label}
-                        </p>
-                        <p className="text-[9px] sm:text-[10px] text-[#697773] mt-0.5 truncate">
-                          {signal.sublabel}
-                        </p>
-                        <span className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[8px] sm:text-[9px] font-semibold border ${signal.badgeColor} whitespace-nowrap`}>
-                          {signal.badge}
-                        </span>
-                      </div>
-                    </button>
+                      {/* Inner button: handles hover/focus/active states without conflicting transforms */}
+                      <button
+                        type="button"
+                        onMouseEnter={() => activateSignal(signal.id)}
+                        onMouseLeave={() => activateSignal(null)}
+                        onFocus={() => activateSignal(signal.id)}
+                        onBlur={() => activateSignal(null)}
+                        onClick={() => setActiveSignalId(isActive ? null : signal.id)}
+                        className={`w-full flex items-center gap-2 sm:gap-2.5 rounded-2xl border bg-[#FFFFFF] p-2.5 sm:p-3 text-left shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#286B65]/40 transition-all duration-200 ease-out ${
+                          isActive
+                            ? "border-[#286B65]/60 shadow-md -translate-y-0.5 scale-[1.02]"
+                            : "border-[#E4E8E2] hover:border-[#91ADA0] hover:shadow-md hover:-translate-y-0.5"
+                        }`}
+                      >
+                        <div className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200 ${
+                          isActive
+                            ? "bg-[#286B65] text-white border-[#286B65]"
+                            : "bg-[#EEF4F0] text-[#286B65] border-[#C8E2DE]"
+                        }`}>
+                          <IconComponent className="h-4 w-4" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[11px] sm:text-xs font-bold text-[#263331] leading-tight truncate">
+                            {signal.label}
+                          </p>
+                          <p className="text-[9px] sm:text-[10px] text-[#697773] mt-0.5 truncate">
+                            {signal.sublabel}
+                          </p>
+                          <span className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[8px] sm:text-[9px] font-semibold border ${signal.badgeColor} whitespace-nowrap`}>
+                            {signal.badge}
+                          </span>
+                        </div>
+                      </button>
+                    </div>
                   );
                 })}
               </div>
 
-              {/* Human Verification Notice / Interactive Signal Caption */}
-              <div className="relative z-20 mt-3.5 sm:mt-4 flex items-center gap-2.5 rounded-2xl border border-[#E4E8E2] bg-[#F7F7F2] px-3 py-2.5 text-left">
-                <UserCheck className="h-4 w-4 shrink-0 text-[#286B65]" />
-                <p className="text-[10px] sm:text-[11px] leading-snug text-[#3D4D4A]">
-                  {activeSignal
-                    ? activeSignal.detail
-                    : "AI suggests potential candidates — staff verification is required before ownership confirmation."}
+              {/* Human Verification Notice / Interactive Signal Caption — smooth crossfade */}
+              <div className="relative z-20 mt-3.5 sm:mt-4 flex items-start gap-2.5 rounded-2xl border border-[#E4E8E2] bg-[#F7F7F2] px-3.5 py-2.5 sm:py-3 text-left min-h-[52px]">
+                <UserCheck className="h-4 w-4 shrink-0 text-[#286B65] mt-0.5" />
+                <p
+                  key={captionKey}
+                  className="text-xs sm:text-[12px] leading-snug text-[#3D4D4A] animate-caption-enter"
+                >
+                  {displayedCaption}
                 </p>
               </div>
             </div>

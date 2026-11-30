@@ -34,44 +34,52 @@ export function FaqSection() {
   ];
 
   return (
-    <section id="faqs" className="w-full border-t border-[#E4E8E2] bg-[#FFFFFF] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-20">
+    <section id="faqs" className="w-full border-t border-[#E4E8E2] bg-[#FFFFFF] py-16 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-20">
       <div className="mx-auto max-w-4xl">
         <div className="text-center">
           <span className="rounded-full border border-[#E4E8E2] bg-[#EEF4F0] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#286B65]">
             Common Questions
           </span>
-          <h2 className="mt-3 sm:mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#263331]">
+          <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#263331]">
             Frequently Asked Questions
           </h2>
-          <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#697773]">
+          <p className="mt-3 text-sm sm:text-base text-[#697773]">
             Everything you need to know about campus privacy, AI matching, and safe recovery.
           </p>
         </div>
 
-        <div className="mt-8 sm:mt-12 space-y-3">
+        <div className="mt-10 sm:mt-12 space-y-3">
           {faqs.map((f, i) => {
             const isOpen = openIndex === i;
             return (
               <div
                 key={f.q}
-                className="rounded-2xl border border-[#E4E8E2] bg-[#F7F7F2] overflow-hidden transition shadow-sm"
+                className={`rounded-2xl border bg-[#F7F7F2] overflow-hidden shadow-sm transition-colors duration-200 ${
+                  isOpen ? "border-[#91ADA0]/60" : "border-[#E4E8E2]"
+                }`}
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : i)}
-                  className="flex w-full items-center justify-between p-4 sm:p-5 text-left focus:outline-none min-h-[48px] hover:bg-[#EEF4F0] transition"
+                  className="flex w-full items-center justify-between p-4 sm:p-5 text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#286B65]/30 min-h-[48px] hover:bg-[#EEF4F0] transition-colors duration-200"
                 >
                   <span className="text-sm sm:text-base font-semibold text-[#263331] pr-4">{f.q}</span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#286B65] transition-transform duration-200 ${
+                    className={`h-4 w-4 shrink-0 text-[#286B65] transition-transform duration-250 ease-out ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 text-xs sm:text-sm leading-relaxed text-[#697773] border-t border-[#E4E8E2] bg-[#FFFFFF]">
-                    {f.a}
+                <div
+                  className={`grid transition-all duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 text-sm leading-relaxed text-[#697773] border-t border-[#E4E8E2] bg-[#FFFFFF]">
+                      {f.a}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
