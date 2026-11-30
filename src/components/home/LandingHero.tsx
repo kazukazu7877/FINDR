@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Sparkles,
   ArrowRight,
@@ -12,7 +12,6 @@ import {
   CreditCard,
   CheckCircle2,
   MapPin,
-  Radio,
 } from "lucide-react";
 
 interface LandingHeroProps {
@@ -75,24 +74,8 @@ const CAMPUS_ITEMS: TelemetryItem[] = [
   },
 ];
 
-const TELEMETRY_FEED = [
-  "Signal verified: HP Laptop in Central Library Reading Room",
-  "Staff authorized: Dorm key handover at Security Desk A",
-  "High-confidence candidate match logged: CS Quad Entrance",
-  "Verified recovery: Blue Hydro Flask safely returned to student",
-];
-
 export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
   const [activeItem, setActiveItem] = useState<string | null>(null);
-  const [feedIndex, setFeedIndex] = useState(0);
-
-  // Rotate telemetry updates smoothly
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setFeedIndex((prev) => (prev + 1) % TELEMETRY_FEED.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
 
   return (
     <section id="home" className="relative min-h-[90svh] w-full overflow-hidden bg-[#F7F7F2] px-4 py-12 sm:px-6 md:py-20 lg:px-8 scroll-mt-20">
@@ -148,21 +131,8 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
               AI matching and human supervisory verification — bringing recovery into one seamless platform.
             </p>
 
-            {/* Interactive Live Telemetry Ticker */}
-            <div className="mt-4 sm:mt-6 flex items-center gap-2.5 sm:gap-3 rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] px-3 sm:px-4 py-2 sm:py-2.5 w-full max-w-xl min-w-0 shadow-sm">
-              <Radio className="h-4 w-4 text-[#286B65] animate-pulse shrink-0" />
-              <div className="overflow-hidden min-w-0 flex-1">
-                <p className="text-[11px] sm:text-xs text-[#263331] truncate transition-all duration-500">
-                  <span className="text-[#286B65] font-semibold uppercase tracking-wider text-[10px] sm:text-[11px] mr-1.5 shrink-0">
-                    Live Feed:
-                  </span>
-                  {TELEMETRY_FEED[feedIndex]}
-                </p>
-              </div>
-            </div>
-
             {/* CTAs */}
-            <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full">
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full">
               <button
                 onClick={onGetStarted}
                 className="group relative flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-[#286B65] px-6 sm:px-8 py-3.5 sm:py-4 text-sm font-bold text-white shadow-md shadow-[#286B65]/20 transition-all duration-200 hover:bg-[#1F544F] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#286B65] min-h-[48px]"

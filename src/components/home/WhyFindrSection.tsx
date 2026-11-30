@@ -35,7 +35,7 @@ export function WhyFindrSection() {
     {
       icon: Activity,
       title: "Intelligent Report Tracker",
-      desc: "You always know what's happening. Live database tracking shows progress milestones, current actions, and upcoming steps with real timestamps.",
+      desc: "You always know what's happening. Verified report tracking shows progress milestones, current review actions, and upcoming steps with official audit timestamps.",
     },
     {
       icon: Send,

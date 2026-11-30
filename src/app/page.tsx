@@ -604,7 +604,7 @@ export default function FindrApp() {
                   <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-3.5 sm:p-4 card-interactive cursor-default shadow-sm">
                     <span className="text-xs text-[#697773] font-medium">My Active Reports</span>
                     <p className="mt-1 text-xl sm:text-2xl font-bold text-[#263331]">{myReports.length}</p>
-                    <span className="text-[11px] text-[#286B65] mt-1 block font-medium">Live in system</span>
+                    <span className="text-[11px] text-[#286B65] mt-1 block font-medium">Active in database</span>
                   </div>
 
                   <div className="rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] p-3.5 sm:p-4 card-interactive cursor-default shadow-sm">
@@ -630,9 +630,9 @@ export default function FindrApp() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <h3 className="text-lg font-bold text-[#263331]">My Active Reports & Live Status</h3>
+                      <h3 className="text-lg font-bold text-[#263331]">My Active Reports & Status Tracking</h3>
                       <p className="text-xs text-[#697773]">
-                        Real-time status tracking powered by database state and AI analysis.
+                        Status tracking powered by verified database records and AI analysis.
                       </p>
                     </div>
                     <button
@@ -1225,7 +1225,7 @@ export default function FindrApp() {
                     <FileText className="mx-auto h-12 w-12 text-[#8C9995] mb-2" />
                     <h3 className="text-base font-semibold text-[#263331]">No reports recorded</h3>
                     <p className="mt-1 text-xs text-[#697773]">
-                      Submit a lost or found item report to track its progress in real-time.
+                      Submit a lost or found item report to track its progress across review stages.
                     </p>
                   </div>
                 ) : (
