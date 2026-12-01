@@ -43,7 +43,7 @@ const CONVERGENCE_SIGNALS: ConvergenceSignal[] = [
     detail: "Gemini Embedding 2 encodes uploaded photos and text descriptions into 768-dimension vectors.",
     positionClass: "sm:left-0 sm:top-0",
     lineCoords: { x1: "22%", y1: "16%" },
-    floatClass: "sm:animate-signal-float-1",
+    floatClass: "animate-signal-float-1",
   },
   {
     id: "attributes",
@@ -55,7 +55,7 @@ const CONVERGENCE_SIGNALS: ConvergenceSignal[] = [
     detail: "Compares extracted colors, material, brand, and visible features — weights renormalize if absent.",
     positionClass: "sm:right-0 sm:top-0",
     lineCoords: { x1: "78%", y1: "16%" },
-    floatClass: "sm:animate-signal-float-2",
+    floatClass: "animate-signal-float-2",
   },
   {
     id: "location",
@@ -67,7 +67,7 @@ const CONVERGENCE_SIGNALS: ConvergenceSignal[] = [
     detail: "Evaluates reported campus area keywords and proximity descriptions alongside visual cues.",
     positionClass: "sm:left-0 sm:bottom-0",
     lineCoords: { x1: "22%", y1: "84%" },
-    floatClass: "sm:animate-signal-float-3",
+    floatClass: "animate-signal-float-3",
   },
   {
     id: "scope",
@@ -79,7 +79,7 @@ const CONVERGENCE_SIGNALS: ConvergenceSignal[] = [
     detail: "Compares only active opposite-type reports (Lost vs. Found) within the matching category.",
     positionClass: "sm:right-0 sm:bottom-0",
     lineCoords: { x1: "78%", y1: "84%" },
-    floatClass: "sm:animate-signal-float-4",
+    floatClass: "animate-signal-float-4",
   },
 ];
 
@@ -95,7 +95,7 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
   const activeSignal = CONVERGENCE_SIGNALS.find((s) => s.id === activeSignalId) || null;
   const displayedCaption = activeSignal ? activeSignal.detail : DEFAULT_CAPTION;
 
-  /* Activate signal and bump caption animation key together — avoids effect + ref lint issues */
+  /* Activate signal and bump caption animation key together */
   const activateSignal = useCallback((id: string | null) => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     if (id === null) {
@@ -147,35 +147,34 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
           {/* ── Left Column: High-Impact Typography & Core Guarantees ── */}
           <div className="lg:col-span-7 z-10 w-full min-w-0">
             {/* Campus Trust Beacon */}
-            <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#E4E8E2] bg-[#FFFFFF] px-3 sm:px-4 py-1.5 text-xs text-[#263331] shadow-sm backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-[#286B65] shrink-0" />
-              <span className="font-semibold tracking-wider uppercase text-[10px] sm:text-[11px] text-[#286B65]">
+            <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#E4E8E2] bg-[#FFFFFF] px-3.5 sm:px-4 py-1.5 text-xs text-[#263331] shadow-sm backdrop-blur-md">
+              <Sparkles className="h-4 w-4 text-[#286B65] shrink-0" />
+              <span className="font-semibold tracking-wider uppercase text-[11px] sm:text-xs text-[#286B65]">
                 AI-Assisted Candidate Matching
               </span>
               <span className="text-[#D2D9D0] hidden xs:inline">•</span>
-              <span className="text-[#697773] text-[10px] sm:text-xs">Human Staff Supervised</span>
+              <span className="text-[#697773] text-[11px] sm:text-xs">Human Staff Supervised</span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="mt-5 sm:mt-7 text-[clamp(1.75rem,7vw,3.75rem)] lg:text-[4.2rem] font-extrabold tracking-tight text-[#263331] leading-[1.14] sm:leading-tight lg:leading-[1.08] break-words">
+            {/* Main Headline — Exact wording with exclamation point */}
+            <h1 className="mt-5 sm:mt-7 text-[clamp(2.1rem,7.5vw,3.85rem)] lg:text-[4.25rem] xl:text-[4.5rem] font-extrabold tracking-tight text-[#263331] leading-[1.12] sm:leading-tight lg:leading-[1.06] break-words">
               Lost something on campus?{" "}
               <br className="hidden sm:inline" />
               <span className="text-[#286B65]">
-                Let&apos;s help you find it.
+                Let&apos;s help you find it!
               </span>
             </h1>
 
-            {/* Supporting Prose */}
-            <p className="mt-4 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-[#697773] sm:text-lg break-words">
-              FINDR connects lost and found belongings across campus using intelligent multimodal
-              AI matching and human supervisory verification — bringing recovery into one seamless platform.
+            {/* Supporting Prose — Human-centric copy */}
+            <p className="mt-4 sm:mt-6 max-w-2xl text-base sm:text-lg lg:text-[1.2rem] leading-relaxed text-[#697773] break-words font-normal">
+              Report an item you&apos;ve lost or found. FINDR compares reports to suggest possible matches, and campus staff review them before contact details are shared.
             </p>
 
-            {/* CTAs */}
-            <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full">
+            {/* CTAs — Confident 48-52px height */}
+            <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full">
               <button
                 onClick={onGetStarted}
-                className="group relative flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-[#286B65] px-6 sm:px-8 py-3.5 sm:py-4 text-sm font-bold text-white shadow-md shadow-[#286B65]/20 transition-all duration-200 hover:bg-[#1F544F] hover:shadow-lg hover:shadow-[#286B65]/25 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#286B65] focus:ring-offset-2 min-h-[48px]"
+                className="group relative flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-[#286B65] px-7 sm:px-8 py-3.5 sm:py-4 text-base font-bold text-white shadow-md shadow-[#286B65]/20 transition-all duration-200 hover:bg-[#1F544F] hover:shadow-lg hover:shadow-[#286B65]/25 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#286B65] focus:ring-offset-2 min-h-[50px] sm:min-h-[52px]"
               >
                 <span>Get Started</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -187,41 +186,41 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
                   e.preventDefault();
                   onExplore();
                 }}
-                className="flex w-full sm:w-auto items-center justify-center rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-semibold text-[#263331] transition-all duration-200 hover:bg-[#EEF4F0] hover:border-[#91ADA0] hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#286B65]/30 focus:ring-offset-2 min-h-[48px] shadow-sm"
+                className="flex w-full sm:w-auto items-center justify-center rounded-2xl border border-[#E4E8E2] bg-[#FFFFFF] px-7 sm:px-8 py-3.5 sm:py-4 text-base font-semibold text-[#263331] transition-all duration-200 hover:bg-[#EEF4F0] hover:border-[#91ADA0] hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#286B65]/30 focus:ring-offset-2 min-h-[50px] sm:min-h-[52px] shadow-sm"
               >
                 How It Works
               </a>
             </div>
 
-            {/* 3 Core Trust Guarantees */}
-            <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-3 sm:gap-4 border-t border-[#E4E8E2] pt-7 sm:pt-9 sm:grid-cols-3 w-full">
-              <div className="flex items-center gap-3 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-3.5 transition-all duration-200 hover:border-[#91ADA0] hover:shadow-sm min-w-0 shadow-sm">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
+            {/* 3 Core Trust Guarantees — Enhanced visual presence */}
+            <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-3.5 sm:gap-4 border-t border-[#E4E8E2] pt-7 sm:pt-9 sm:grid-cols-3 w-full">
+              <div className="flex items-center gap-3.5 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3.5 sm:p-4 transition-all duration-200 hover:border-[#91ADA0] hover:shadow-sm min-w-0 shadow-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs font-semibold text-[#263331]">Private & Secure</h4>
-                  <p className="text-[11px] sm:text-xs text-[#697773]">Zero public contact leakage</p>
+                  <h4 className="text-sm font-bold text-[#263331] tracking-tight">Private & Secure</h4>
+                  <p className="text-xs text-[#697773] mt-0.5">Contact details stay hidden</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-3.5 transition-all duration-200 hover:border-[#91ADA0] hover:shadow-sm min-w-0 shadow-sm">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
+              <div className="flex items-center gap-3.5 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3.5 sm:p-4 transition-all duration-200 hover:border-[#91ADA0] hover:shadow-sm min-w-0 shadow-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
                   <Cpu className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs font-semibold text-[#263331]">65–25–10 AI Engine</h4>
-                  <p className="text-[11px] sm:text-xs text-[#697773]">Multimodal vision + context</p>
+                  <h4 className="text-sm font-bold text-[#263331] tracking-tight">65–25–10 AI Engine</h4>
+                  <p className="text-xs text-[#697773] mt-0.5">Photo, detail & location cues</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3 sm:p-3.5 transition-all duration-200 hover:border-[#91ADA0] hover:shadow-sm min-w-0 shadow-sm">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
+              <div className="flex items-center gap-3.5 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-3.5 sm:p-4 transition-all duration-200 hover:border-[#91ADA0] hover:shadow-sm min-w-0 shadow-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4F0] text-[#286B65] border border-[#C8E2DE]">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs font-semibold text-[#263331]">Staff Supervised</h4>
-                  <p className="text-[11px] sm:text-xs text-[#697773]">Verified campus handovers</p>
+                  <h4 className="text-sm font-bold text-[#263331] tracking-tight">Staff Supervised</h4>
+                  <p className="text-xs text-[#697773] mt-0.5">Reviewed before handover</p>
                 </div>
               </div>
             </div>
@@ -229,12 +228,12 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
 
           {/* ── Right Column: Explanatory AI Signal Convergence Visual ── */}
           <div className="lg:col-span-5 w-full min-w-0 mt-6 lg:mt-0">
-            <div className="relative mx-auto flex flex-col justify-between w-full max-w-[490px] sm:h-[480px] rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 shadow-xl shadow-black/4 overflow-hidden">
+            <div className="relative mx-auto flex flex-col justify-between w-full max-w-[530px] sm:h-[500px] rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 shadow-xl shadow-black/4 overflow-hidden">
               {/* Architectural Concentric Geometry */}
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center sm:-translate-y-6">
-                <div className="h-[260px] w-[260px] sm:h-[360px] sm:w-[360px] rounded-full border border-[#E4E8E2]/80" />
-                <div className="absolute h-48 w-48 sm:h-68 sm:w-68 rounded-full border border-dashed border-[#91ADA0]/35 animate-[spin_60s_linear_infinite]" />
-                <div className="absolute h-32 w-32 sm:h-44 sm:w-44 rounded-full border border-[#E4E8E2]" />
+                <div className="h-[270px] w-[270px] sm:h-[370px] sm:w-[370px] rounded-full border border-[#E4E8E2]/80" />
+                <div className="absolute h-52 w-52 sm:h-72 sm:w-72 rounded-full border border-dashed border-[#91ADA0]/35 animate-[spin_60s_linear_infinite]" />
+                <div className="absolute h-36 w-36 sm:h-48 sm:w-48 rounded-full border border-[#E4E8E2]" />
                 <div className="absolute h-20 w-20 sm:h-28 sm:w-28 rounded-full bg-[#286B65]/5 animate-pulse-slow" />
               </div>
 
@@ -261,14 +260,14 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
                 </svg>
 
                 {/* Central Hub Node: FINDR Multimodal Core */}
-                <div className="order-3 col-span-2 mx-auto my-1 sm:order-none sm:my-0 sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-20 flex flex-col items-center justify-center rounded-2xl bg-[#286B65] px-4 py-3 sm:p-4 text-center shadow-lg shadow-[#286B65]/25 w-fit min-w-[152px]">
+                <div className="order-3 col-span-2 mx-auto my-1 sm:order-none sm:my-0 sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-20 flex flex-col items-center justify-center rounded-2xl bg-[#286B65] px-4 py-3 sm:px-5 sm:py-3.5 text-center shadow-lg shadow-[#286B65]/25 w-fit min-w-[155px]">
                   <div className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur shadow-inner">
                     <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                   </div>
-                  <span className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-white">
+                  <span className="mt-1.5 sm:mt-2 text-xs sm:text-[13px] font-extrabold uppercase tracking-widest text-white">
                     FINDR AI CORE
                   </span>
-                  <span className="text-[9px] sm:text-[10px] text-[#E6F0EE] mt-0.5">
+                  <span className="text-[10px] sm:text-[11px] text-[#E6F0EE] mt-0.5">
                     Potential Match Scoring
                   </span>
                 </div>
@@ -279,10 +278,10 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
                   const isActive = activeSignalId === signal.id;
                   const mobileOrderClass = MOBILE_ORDER_CLASSES[idx];
                   return (
-                    /* Outer wrapper: handles floating animation (sm+ only) */
+                    /* Outer wrapper: handles floating animation */
                     <div
                       key={signal.id}
-                      className={`${mobileOrderClass} sm:order-none sm:absolute ${signal.positionClass} sm:w-[190px] z-20 ${signal.floatClass}`}
+                      className={`${mobileOrderClass} sm:order-none sm:absolute ${signal.positionClass} sm:w-[205px] z-20 ${signal.floatClass}`}
                     >
                       {/* Inner button: handles hover/focus/active states without conflicting transforms */}
                       <button
@@ -292,7 +291,7 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
                         onFocus={() => activateSignal(signal.id)}
                         onBlur={() => activateSignal(null)}
                         onClick={() => setActiveSignalId(isActive ? null : signal.id)}
-                        className={`w-full flex items-center gap-2 sm:gap-2.5 rounded-2xl border bg-[#FFFFFF] p-2.5 sm:p-3 text-left shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#286B65]/40 transition-all duration-200 ease-out ${
+                        className={`w-full flex items-center gap-2.5 rounded-2xl border bg-[#FFFFFF] p-2.5 sm:p-3 text-left shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#286B65]/40 transition-all duration-200 ease-out ${
                           isActive
                             ? "border-[#286B65]/60 shadow-md -translate-y-0.5 scale-[1.02]"
                             : "border-[#E4E8E2] hover:border-[#91ADA0] hover:shadow-md hover:-translate-y-0.5"
@@ -306,13 +305,13 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
                           <IconComponent className="h-4 w-4" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-[11px] sm:text-xs font-bold text-[#263331] leading-tight truncate">
+                          <p className="text-xs sm:text-[13px] font-bold text-[#263331] leading-tight whitespace-normal break-words">
                             {signal.label}
                           </p>
-                          <p className="text-[9px] sm:text-[10px] text-[#697773] mt-0.5 truncate">
+                          <p className="text-[10px] sm:text-[11px] text-[#697773] mt-0.5 whitespace-normal">
                             {signal.sublabel}
                           </p>
-                          <span className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[8px] sm:text-[9px] font-semibold border ${signal.badgeColor} whitespace-nowrap`}>
+                          <span className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[9px] sm:text-[10px] font-semibold border ${signal.badgeColor} whitespace-nowrap`}>
                             {signal.badge}
                           </span>
                         </div>

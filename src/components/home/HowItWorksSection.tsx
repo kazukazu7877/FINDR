@@ -100,20 +100,24 @@ export function HowItWorksSection() {
         </div>
 
         {/* ── Responsive Track (<1200px): Smooth Horizontal Touch Track with Native Scroll Snapping ── */}
-        <div className="mt-10 sm:mt-12 xl:hidden w-full">
+        <div className="mt-10 sm:mt-12 xl:hidden w-full overflow-hidden">
           <div
             tabIndex={0}
             role="region"
             aria-label="How FINDR Works Steps"
-            className="flex items-stretch gap-4 overflow-x-auto pb-4 pt-2 px-1 -mx-4 sm:-mx-6 px-4 sm:px-6 scroll-smooth snap-x snap-mandatory focus:outline-none focus:ring-2 focus:ring-[#286B65]/30 rounded-2xl"
-            style={{ WebkitOverflowScrolling: "touch" }}
+            className="flex items-stretch gap-4 overflow-x-auto pb-4 pt-2 -mx-4 sm:-mx-6 px-4 sm:px-6 scroll-smooth snap-x snap-mandatory focus:outline-none focus:ring-2 focus:ring-[#286B65]/30 rounded-2xl"
+            style={{
+              WebkitOverflowScrolling: "touch",
+              scrollPaddingLeft: "1rem",
+              scrollPaddingRight: "1rem",
+            }}
           >
             {steps.map((s, idx) => {
               const Icon = s.icon;
               return (
                 <div
                   key={s.num}
-                  className="relative flex-none w-[280px] sm:w-[320px] snap-start flex flex-col"
+                  className="relative flex-none w-[275px] xs:w-[290px] sm:w-[320px] snap-start flex flex-col"
                 >
                   <div className="group flex-1 flex flex-col justify-between rounded-2xl border border-[#E4E8E2] bg-[#F7F7F2] p-5 shadow-sm transition-all duration-300 hover:border-[#286B65]/40 hover:bg-[#FFFFFF] hover:shadow-md">
                     <div>
