@@ -804,10 +804,27 @@ footer::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *, ::before, ::after {
-    animation-duration: 0.01ms !important;
+    animation-name: none !important;
+    animation-duration: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .animate-signal-float-1,
+  .animate-signal-float-2,
+  .animate-signal-float-3,
+  .animate-signal-float-4,
+  .animate-pulse-slow,
+  .animate-radar-sweep,
+  .animate-radar-ping,
+  .animate-float-slow {
+    animation: none !important;
+    transform: none !important;
   }
 }

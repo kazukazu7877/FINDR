@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import { useModalA11y } from "@/lib/hooks/useModalA11y";
 import { X, User, Phone, GraduationCap, CheckCircle2, AlertCircle } from "lucide-react";
 import { UserProfile } from "@/types/database";
 
@@ -48,6 +49,9 @@ export function ProfileModal({
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModalA11y(isOpen, onClose, dialogRef);
+
   if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -90,8 +94,20 @@ export function ProfileModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/40 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-md rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 md:p-8 shadow-2xl shadow-black/10 max-h-[92vh] overflow-y-auto">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Academic Student Profile"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/40 backdrop-blur-sm animate-fadeIn"
+    >
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="relative w-full max-w-md rounded-3xl border border-[#E4E8E2] bg-[#FFFFFF] p-4 sm:p-6 md:p-8 shadow-2xl shadow-black/10 max-h-[92vh] overflow-y-auto focus:outline-none"
+      >
         <button
           onClick={onClose}
           className="absolute right-4 top-4 sm:right-5 sm:top-5 rounded-full p-2 text-[#697773] hover:bg-[#EEF4F0] hover:text-[#263331] transition min-h-[36px] min-w-[36px] flex items-center justify-center"

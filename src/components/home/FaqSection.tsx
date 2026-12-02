@@ -59,8 +59,11 @@ export function FaqSection() {
                 }`}
               >
                 <button
+                  type="button"
                   onClick={() => setOpenIndex(isOpen ? null : i)}
-                  className="flex w-full items-center justify-between p-4 sm:p-5 text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#286B65]/30 min-h-[52px] hover:bg-[#EEF4F0] transition-colors duration-200"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${i}`}
+                  className="flex w-full items-center justify-between p-4 sm:p-5 text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#286B65]/30 min-h-[52px] hover:bg-[#EEF4F0] transition-colors duration-200 cursor-pointer"
                 >
                   <span className="text-sm sm:text-base font-semibold text-[#263331] pr-4">{f.q}</span>
                   <ChevronDown
@@ -70,6 +73,7 @@ export function FaqSection() {
                   />
                 </button>
                 <div
+                  id={`faq-panel-${i}`}
                   className={`grid transition-all duration-300 ease-out ${
                     isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}

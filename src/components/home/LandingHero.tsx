@@ -88,28 +88,24 @@ const MOBILE_ORDER_CLASSES = ["order-1", "order-2", "order-4", "order-5"] as con
 const DEFAULT_CAPTION = "AI suggests potential candidates — staff verification is required before ownership confirmation.";
 
 export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
-  const [activeSignalId, setActiveSignalId] = useState<string | null>(null);
-  const [captionKey, setCaptionKey] = useState(0);
+  const [hoveredSignalId, setHoveredSignalId] = useState<string | null>(null);
+  const [focusedSignalId, setFocusedSignalId] = useState<string | null>(null);
+  const [pinnedSignalId, setPinnedSignalId] = useState<string | null>(null);
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const activeSignalId = hoveredSignalId ?? focusedSignalId ?? pinnedSignalId;
   const activeSignal = CONVERGENCE_SIGNALS.find((s) => s.id === activeSignalId) || null;
   const displayedCaption = activeSignal ? activeSignal.detail : DEFAULT_CAPTION;
 
-  /* Activate signal and bump caption animation key together */
-  const activateSignal = useCallback((id: string | null) => {
+  /* Mouse-only hover handler with 80ms leave debounce so rapid transitions never flicker or fight touch clicks */
+  const handlePointerHover = useCallback((id: string | null) => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     if (id === null) {
       hoverTimeoutRef.current = setTimeout(() => {
-        setActiveSignalId((prev) => {
-          if (prev !== null) setCaptionKey((k) => k + 1);
-          return null;
-        });
+        setHoveredSignalId(null);
       }, 80);
     } else {
-      setActiveSignalId((prev) => {
-        if (prev !== id) setCaptionKey((k) => k + 1);
-        return id;
-      });
+      setHoveredSignalId(id);
     }
   }, []);
 
@@ -276,6 +272,7 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
                 {CONVERGENCE_SIGNALS.map((signal, idx) => {
                   const IconComponent = signal.icon;
                   const isActive = activeSignalId === signal.id;
+                  const isPinned = pinnedSignalId === signal.id;
                   const mobileOrderClass = MOBILE_ORDER_CLASSES[idx];
                   return (
                     /* Outer wrapper: handles floating animation */
@@ -286,11 +283,16 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
                       {/* Inner button: handles hover/focus/active states without conflicting transforms */}
                       <button
                         type="button"
-                        onMouseEnter={() => activateSignal(signal.id)}
-                        onMouseLeave={() => activateSignal(null)}
-                        onFocus={() => activateSignal(signal.id)}
-                        onBlur={() => activateSignal(null)}
-                        onClick={() => setActiveSignalId(isActive ? null : signal.id)}
+                        aria-pressed={isPinned}
+                        onPointerEnter={(e) => {
+                          if (e.pointerType === "mouse") handlePointerHover(signal.id);
+                        }}
+                        onPointerLeave={(e) => {
+                          if (e.pointerType === "mouse") handlePointerHover(null);
+                        }}
+                        onFocus={() => setFocusedSignalId(signal.id)}
+                        onBlur={() => setFocusedSignalId(null)}
+                        onClick={() => setPinnedSignalId((prev) => (prev === signal.id ? null : signal.id))}
                         className={`w-full flex items-center gap-2.5 rounded-2xl border bg-[#FFFFFF] p-2.5 sm:p-3 text-left shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#286B65]/40 transition-all duration-200 ease-out ${
                           isActive
                             ? "border-[#286B65]/60 shadow-md -translate-y-0.5 scale-[1.02]"
@@ -325,7 +327,7 @@ export function LandingHero({ onGetStarted, onExplore }: LandingHeroProps) {
               <div className="relative z-20 mt-3.5 sm:mt-4 flex items-start gap-2.5 rounded-2xl border border-[#E4E8E2] bg-[#F7F7F2] px-3.5 py-2.5 sm:py-3 text-left min-h-[52px]">
                 <UserCheck className="h-4 w-4 shrink-0 text-[#286B65] mt-0.5" />
                 <p
-                  key={captionKey}
+                  key={activeSignalId ?? "default"}
                   className="text-xs sm:text-[12px] leading-snug text-[#3D4D4A] animate-caption-enter"
                 >
                   {displayedCaption}

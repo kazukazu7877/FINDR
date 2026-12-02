@@ -100,6 +100,19 @@ export function Navbar({
     };
   }, [activeTab]);
 
+  useEffect(() => {
+    if (!notifOpen && !profileOpen && !mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setNotifOpen(false);
+        setProfileOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [notifOpen, profileOpen, mobileMenuOpen]);
+
   const handleSmoothNav = (sectionId: string, e?: React.MouseEvent) => {
     if (e) {
       e.preventDefault();
@@ -320,6 +333,8 @@ export function Navbar({
                     setNotifOpen(!notifOpen);
                     setProfileOpen(false);
                   }}
+                  aria-expanded={notifOpen}
+                  aria-haspopup="true"
                   className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] text-[#697773] transition hover:border-[#286B65]/50 hover:text-[#263331] focus:outline-none shadow-sm"
                   aria-label="Notifications"
                 >
@@ -335,7 +350,7 @@ export function Navbar({
                 {notifOpen && (
                   <>
                     <div
-                      className="fixed inset-0 z-40 bg-black/20 md:hidden"
+                      className="fixed inset-0 z-40 bg-black/20 md:bg-transparent"
                       onClick={() => setNotifOpen(false)}
                       aria-hidden="true"
                     />
@@ -387,6 +402,8 @@ export function Navbar({
                     setProfileOpen(!profileOpen);
                     setNotifOpen(false);
                   }}
+                  aria-expanded={profileOpen}
+                  aria-haspopup="menu"
                   className="flex items-center gap-2.5 rounded-xl border border-[#E4E8E2] bg-[#FFFFFF] p-1.5 pl-3 transition hover:border-[#286B65]/50 focus:outline-none shadow-sm"
                 >
                   <div className="text-right hidden sm:block">
@@ -405,7 +422,7 @@ export function Navbar({
                 {profileOpen && (
                   <>
                     <div
-                      className="fixed inset-0 z-40 bg-black/20 md:hidden"
+                      className="fixed inset-0 z-40 bg-black/20 md:bg-transparent"
                       onClick={() => setProfileOpen(false)}
                       aria-hidden="true"
                     />
