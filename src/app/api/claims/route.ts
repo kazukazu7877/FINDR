@@ -2,14 +2,25 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { createClaim, getClaims, updateClaimStatus, logAuditEvent } from "@/lib/db/queries";
 import { dispatchNotification } from "@/lib/notifications/service";
+import { requireAuth, requireStaff } from "@/lib/auth/server";
 
 export async function GET(req: NextRequest) {
   try {
+    const authRes = await requireAuth(req);
+    if (!authRes.ok) return authRes.response;
+
+    const { auth } = authRes;
     const { searchParams } = new URL(req.url);
-    const claimantId = searchParams.get("claimantId") ? parseInt(searchParams.get("claimantId")!, 10) : undefined;
-    const reportId = searchParams.get("reportId") ? parseInt(searchParams.get("reportId")!, 10) : undefined;
+    const requestedClaimantId = searchParams.get("claimantId")
+      ? parseInt(searchParams.get("claimantId")!, 10)
+      : undefined;
+    const reportId = searchParams.get("reportId")
+      ? parseInt(searchParams.get("reportId")!, 10)
+      : undefined;
     const status = searchParams.get("status") || undefined;
 
+    // Students may only view their own claims; staff may inspect all claims
+    const claimantId = auth.isStaff ? requestedClaimantId : auth.profile.id;
     const claims = await getClaims({ claimantId, reportId, status });
     return NextResponse.json({ claims });
   } catch (err: unknown) {
@@ -20,12 +31,17 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { report_id, claimant_id, claim_reason, identifying_details, additional_evidence } = body;
+    const authRes = await requireAuth(req);
+    if (!authRes.ok) return authRes.response;
 
-    if (!report_id || !claimant_id || !claim_reason || !identifying_details) {
+    const body = await req.json();
+    const { report_id, claim_reason, identifying_details, additional_evidence } = body;
+    // Derive claimant_id strictly from verified server session
+    const claimant_id = authRes.auth.profile.id;
+
+    if (!report_id || !claim_reason?.trim() || !identifying_details?.trim()) {
       return NextResponse.json(
-        { error: "Report ID, claimant, claim reason, and distinguishing details are required." },
+        { error: "Report ID, claim reason, and distinguishing details are required." },
         { status: 400 }
       );
     }
@@ -127,12 +143,17 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { claimId, action, reviewerName, staffNotes } = body;
+    const staffRes = await requireStaff(req);
+    if (!staffRes.ok) return staffRes.response;
 
-    if (!claimId || !action || !reviewerName) {
+    const body = await req.json();
+    const { claimId, action, staffNotes } = body;
+    // Derive authoritative reviewerName from verified staff profile
+    const reviewerName = `${staffRes.auth.profile.full_name} (${staffRes.auth.profile.role})`;
+
+    if (!claimId || !action || !["approved", "rejected", "more_info_needed"].includes(action)) {
       return NextResponse.json(
-        { error: "Claim ID, action ('approved' | 'rejected' | 'more_info_needed'), and reviewer name are required." },
+        { error: "Valid Claim ID and action ('approved' | 'rejected' | 'more_info_needed') are required." },
         { status: 400 }
       );
     }

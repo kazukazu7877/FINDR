@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { NOTIFICATION_CATALOGUE } from "@/lib/notifications/catalogue";
 import { getOutbox, clearOutbox, logToOutbox } from "@/lib/notifications/outbox";
 import { compareAttributes, compareLocation, computeCompositeScore, buildMatchExplanation } from "@/lib/matching/engine";
+import { requireStaff } from "@/lib/auth/server";
 
 export async function GET(req: NextRequest) {
   try {
@@ -52,6 +53,9 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const staffRes = await requireStaff(req);
+    if (!staffRes.ok) return staffRes.response;
+
     const body = await req.json();
     const { action, templateId, customVariables } = body;
 

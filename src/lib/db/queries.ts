@@ -53,23 +53,20 @@ export async function getReports(filter?: {
 
   const reports = (data || []) as Report[];
 
-  // If publicView, strip private distinct secrets and unconfirmed contact info
+  // If publicView, always strip private secrets and all personal contact details
   if (filter?.publicView) {
-    return reports.map((r) => {
-      const isConfirmed = r.status === "matched" || r.status === "resolved";
-      return {
-        ...r,
-        distinctive_secret: undefined,
-        contact_info: isConfirmed ? r.contact_info : undefined,
-        user: r.user
-          ? {
-              ...r.user,
-              phone: isConfirmed ? r.user.phone : null,
-              email: isConfirmed ? r.user.email : "hidden@protected.campus",
-            }
-          : undefined,
-      };
-    });
+    return reports.map((r) => ({
+      ...r,
+      distinctive_secret: undefined,
+      contact_info: undefined,
+      user: r.user
+        ? {
+            ...r.user,
+            phone: null,
+            email: "hidden@protected.campus",
+          }
+        : undefined,
+    }));
   }
 
   return reports;

@@ -12,6 +12,7 @@ import {
 } from "@/lib/matching/engine";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { dispatchNotification } from "@/lib/notifications/service";
+import { requireAuth } from "@/lib/auth/server";
 
 export async function GET(req: NextRequest) {
   try {
@@ -19,14 +20,32 @@ export async function GET(req: NextRequest) {
     const type = searchParams.get("type") || undefined;
     const category = searchParams.get("category") || undefined;
     const status = searchParams.get("status") || undefined;
-    const userId = searchParams.get("userId") ? parseInt(searchParams.get("userId")!, 10) : undefined;
+    const requestedUserId = searchParams.get("userId")
+      ? parseInt(searchParams.get("userId")!, 10)
+      : undefined;
     const publicView = searchParams.get("public") === "true";
 
-    const reports = await getReports({ type, category, status, userId, publicView });
+    if (publicView) {
+      const reports = await getReports({ type, category, status, publicView: true });
+      return NextResponse.json({ reports });
+    }
 
-    // Always strip distinctive_secret from non-staff API responses unless explicitly private
-    // This prevents accidental exposure of ownership verification secrets
-    if (!publicView) {
+    // Non-public report queries require verified authentication
+    const authRes = await requireAuth(req);
+    if (!authRes.ok) return authRes.response;
+
+    const { auth } = authRes;
+    // Students can only query their own private reports
+    const scopedUserId = auth.isStaff ? requestedUserId : auth.profile.id;
+    const reports = await getReports({
+      type,
+      category,
+      status,
+      userId: scopedUserId,
+      publicView: false,
+    });
+
+    if (!auth.isStaff) {
       const sanitised = (reports || []).map((report) => {
         const copy = { ...report };
         delete copy.distinctive_secret;
@@ -43,6 +62,9 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const authRes = await requireAuth(req);
+    if (!authRes.ok) return authRes.response;
+
     const formData = await req.formData();
     const type = formData.get("type") as string;
     const title = formData.get("title") as string;
@@ -55,12 +77,21 @@ export async function POST(req: NextRequest) {
     const distinctive_secret = (formData.get("distinctive_secret") as string) || null;
     const date_lost_found = (formData.get("date_lost_found") as string) || null;
     const contact_info = (formData.get("contact_info") as string) || null;
-    const userIdStr = formData.get("user_id") as string | null;
-    const userId = userIdStr ? parseInt(userIdStr, 10) : null;
+    // Derive userId strictly from verified session; ignore client-supplied user_id
+    const userId = authRes.auth.profile.id;
     const image = formData.get("image") as File | null;
 
     if (!type || !title || !description || !category || !location) {
       return NextResponse.json({ error: "Missing required fields (type, title, description, category, location)" }, { status: 400 });
+    }
+
+    if (image && image.size > 0) {
+      if (!image.type.startsWith("image/")) {
+        return NextResponse.json({ error: "Only image files are allowed." }, { status: 400 });
+      }
+      if (image.size > 10 * 1024 * 1024) {
+        return NextResponse.json({ error: "Image size must be 10MB or smaller." }, { status: 400 });
+      }
     }
 
     let imagePath: string | null = null;

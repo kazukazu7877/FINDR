@@ -8,27 +8,75 @@ import {
 } from "@/lib/db/queries";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { dispatchNotification } from "@/lib/notifications/service";
+import { requireAuth, requireStaff } from "@/lib/auth/server";
 
 export async function GET(req: NextRequest) {
+  const authRes = await requireAuth(req);
+  if (!authRes.ok) return authRes.response;
+
+  const { auth } = authRes;
   const { searchParams } = new URL(req.url);
   const status = searchParams.get("status") || undefined;
-  const reportId = searchParams.get("reportId") ? parseInt(searchParams.get("reportId")!, 10) : undefined;
+  const reportId = searchParams.get("reportId")
+    ? parseInt(searchParams.get("reportId")!, 10)
+    : undefined;
   const matches = await getMatches({ status, reportId });
-  return NextResponse.json({ matches });
+
+  if (auth.isStaff) {
+    return NextResponse.json({ matches });
+  }
+
+  // Students only see matches involving their own reports, and contact details stay hidden until 'confirmed'
+  const studentMatches = (matches || [])
+    .filter(
+      (m) =>
+        m.lost_report?.user_id === auth.profile.id ||
+        m.found_report?.user_id === auth.profile.id
+    )
+    .map((m) => {
+      const isConfirmed = m.status === "confirmed";
+      const redactReport = (rep: typeof m.lost_report) =>
+        rep
+          ? {
+              ...rep,
+              distinctive_secret: undefined,
+              contact_info: isConfirmed ? rep.contact_info : undefined,
+              user: rep.user
+                ? {
+                    ...rep.user,
+                    phone: isConfirmed ? rep.user.phone : null,
+                    email: isConfirmed ? rep.user.email : "hidden@protected.campus",
+                  }
+                : undefined,
+            }
+          : undefined;
+      return {
+        ...m,
+        lost_report: redactReport(m.lost_report),
+        found_report: redactReport(m.found_report),
+      };
+    });
+
+  return NextResponse.json({ matches: studentMatches });
 }
 
 export async function POST(req: NextRequest) {
   try {
+    const staffRes = await requireStaff(req);
+    if (!staffRes.ok) return staffRes.response;
+
     const body = await req.json();
-    const { matchId, action, reviewerName, notes, lostReportId, foundReportId } = body;
+    const { matchId, action, notes, lostReportId, foundReportId } = body;
+    // Derive authoritative reviewerName from verified staff profile
+    const reviewerName = `${staffRes.auth.profile.full_name} (${staffRes.auth.profile.role})`;
 
     const supabase = getAdminClient();
 
     // 1. Manual Match creation
     if (action === "manual") {
-      if (!lostReportId || !foundReportId || !reviewerName) {
+      if (!lostReportId || !foundReportId) {
         return NextResponse.json(
-          { error: "Lost report ID, found report ID, and reviewer name are required for manual matching." },
+          { error: "Lost report ID and found report ID are required for manual matching." },
           { status: 400 }
         );
       }
@@ -49,9 +97,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, match });
     }
 
-    if (!matchId || !action || !reviewerName) {
+    if (!matchId || !action) {
       return NextResponse.json(
-        { error: "Missing required parameters (matchId, action, reviewerName)" },
+        { error: "Missing required parameters (matchId, action)" },
         { status: 400 }
       );
     }
