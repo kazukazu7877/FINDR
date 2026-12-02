@@ -1,15 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getUserProfile, updateUserProfile, logAuditEvent } from "@/lib/db/queries";
+import { requireAuth } from "@/lib/auth/server";
 
 export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-  const userId = searchParams.get("userId");
+  const authRes = await requireAuth(req);
+  if (!authRes.ok) return authRes.response;
 
-  if (!userId) {
-    return NextResponse.json({ error: "Missing userId parameter" }, { status: 400 });
+  const { auth } = authRes;
+  const { searchParams } = new URL(req.url);
+  const requestedId = searchParams.get("userId")
+    ? parseInt(searchParams.get("userId")!, 10)
+    : auth.profile.id;
+
+  // Students can only view their own profile; staff may inspect requested profile
+  if (!auth.isStaff && requestedId !== auth.profile.id) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  const profile = await getUserProfile(parseInt(userId, 10));
+  const profile = await getUserProfile(requestedId);
   if (!profile) {
     return NextResponse.json({ error: "Profile not found" }, { status: 404 });
   }
@@ -19,19 +27,20 @@ export async function GET(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
   try {
+    const authRes = await requireAuth(req);
+    if (!authRes.ok) return authRes.response;
+
+    const { auth } = authRes;
     const body = await req.json();
-    const { userId, full_name, phone, academic_year, branch, section } = body;
+    const { full_name, phone, academic_year, branch, section } = body;
 
-    if (!userId) {
-      return NextResponse.json({ error: "Missing userId" }, { status: 400 });
-    }
-
-    const updated = await updateUserProfile(parseInt(userId, 10), {
-      full_name,
-      phone,
-      academic_year,
-      branch,
-      section,
+    // Always update the authenticated user's own profile; never trust body.userId or body.role
+    const updated = await updateUserProfile(auth.profile.id, {
+      full_name: full_name?.trim(),
+      phone: phone?.trim(),
+      academic_year: academic_year?.trim(),
+      branch: branch?.trim(),
+      section: section?.trim(),
     });
 
     if (!updated) {

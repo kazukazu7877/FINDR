@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { logAuditEvent } from "@/lib/db/queries";
+import { setAuthCookies } from "@/lib/auth/server";
 
 export async function POST(req: NextRequest) {
   try {
@@ -63,7 +64,16 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    if (authErr && !authErr.message.includes("already registered")) {
+    if (authErr) {
+      if (
+        /already.*registered/i.test(authErr.message) ||
+        authErr.code === "email_exists"
+      ) {
+        return NextResponse.json(
+          { error: "An account with this email already exists. Please sign in instead." },
+          { status: 409 }
+        );
+      }
       return NextResponse.json({ error: authErr.message }, { status: 400 });
     }
 
@@ -119,7 +129,13 @@ export async function POST(req: NextRequest) {
 
     await logAuditEvent(trimmedName, "User Registered", "user", userRecordId, `Profile: ${trimmedBranch} ${trimmedYear}`);
 
-    return NextResponse.json({
+    // Issue verified HTTP-only session cookies for the newly registered user
+    const { data: sessionData } = await supabase.auth.signInWithPassword({
+      email: trimmedEmail,
+      password,
+    });
+
+    const res = NextResponse.json({
       success: true,
       user: {
         id: userRecordId,
@@ -133,6 +149,10 @@ export async function POST(req: NextRequest) {
         role: existingUser?.role || "student",
       },
     });
+    if (sessionData?.session) {
+      setAuthCookies(res, sessionData.session.access_token, sessionData.session.refresh_token);
+    }
+    return res;
   } catch (err: unknown) {
     console.error("Register error:", err);
     return NextResponse.json({ error: "Internal registration error" }, { status: 500 });

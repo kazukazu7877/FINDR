@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { logAuditEvent } from "@/lib/db/queries";
+import { setAuthCookies } from "@/lib/auth/server";
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
     const supabase = getAdminClient();
 
     // 1. Authenticate with Supabase Auth
-    const { error: authErr } = await supabase.auth.signInWithPassword({
+    const { data: authData, error: authErr } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
@@ -44,8 +45,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Fetch User Profile
-    const { data: profile, error: profileErr } = await supabase
+    // 2. Fetch User Profile using a fresh admin client
+    // (signInWithPassword mutates the client instance's in-memory session to the user's JWT)
+    const adminDb = getAdminClient();
+    const { data: profile, error: profileErr } = await adminDb
       .from("users")
       .select("*")
       .eq("email", email)
@@ -60,7 +63,7 @@ export async function POST(req: NextRequest) {
 
     await logAuditEvent(profile.full_name, "User Signed In", "user", profile.id);
 
-    return NextResponse.json({
+    const res = NextResponse.json({
       success: true,
       user: {
         id: profile.id,
@@ -74,6 +77,10 @@ export async function POST(req: NextRequest) {
         phone: profile.phone || "",
       },
     });
+    if (authData.session) {
+      setAuthCookies(res, authData.session.access_token, authData.session.refresh_token);
+    }
+    return res;
   } catch (err: unknown) {
     console.error("Login error:", err);
     return NextResponse.json({ error: "Internal login error" }, { status: 500 });

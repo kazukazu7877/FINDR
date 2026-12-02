@@ -104,11 +104,10 @@ export default function FindrApp() {
   const [manualSubmitting, setManualSubmitting] = useState(false);
   const [manualSuccess, setManualSuccess] = useState<string | null>(null);
 
-  // Load user session on mount (deferred out of synchronous effect execution)
+  // Load verified user session from HTTP-only cookie on mount
   useEffect(() => {
     let cancelled = false;
-    void Promise.resolve().then(() => {
-      if (cancelled) return;
+    const initSession = async () => {
       try {
         if (typeof window !== "undefined") {
           const params = new URLSearchParams(window.location.search);
@@ -116,97 +115,108 @@ export default function FindrApp() {
           const modeParam = params.get("mode") as "user" | "staff" | null;
           const previewUser = params.get("previewUser");
 
-          if (previewUser === "staff") {
-            const mockStaff: UserProfile = {
-              id: 1,
-              email: "krishivchhabra27@gmail.com",
-              full_name: "Krishiv Chhabra",
-              role: "staff",
-              phone: "9876543210",
-              academic_year: "Faculty / Campus Staff",
-              branch: "Computer Science & Engineering",
-              section: "N/A",
-              created_at: new Date().toISOString(),
-            };
-            setCurrentUser(mockStaff);
-            setMode("staff");
-            setActiveTab(tabParam || "staff-dashboard");
-            return;
-          } else if (previewUser === "student") {
-            const mockStudent: UserProfile = {
-              id: 2,
-              email: "student@university.edu",
-              full_name: "Aarav Sharma",
-              role: "student",
-              phone: "9876543211",
-              academic_year: "3rd Year (Junior)",
-              branch: "Computer Science & Engineering",
-              section: "Section A",
-              created_at: new Date().toISOString(),
-            };
-            setCurrentUser(mockStudent);
-            setMode("user");
-            setActiveTab(tabParam || "dashboard");
-            return;
+          // Preview mode strictly restricted to local development only; never grants backend permissions
+          if (process.env.NODE_ENV === "development") {
+            if (previewUser === "staff") {
+              const mockStaff: UserProfile = {
+                id: 1,
+                email: "krishivchhabra27@gmail.com",
+                full_name: "Krishiv Chhabra",
+                role: "staff",
+                phone: "9876543210",
+                academic_year: "Faculty / Campus Staff",
+                branch: "Computer Science & Engineering",
+                section: "N/A",
+                created_at: new Date().toISOString(),
+              };
+              if (!cancelled) {
+                setCurrentUser(mockStaff);
+                setMode("staff");
+                setActiveTab(tabParam || "staff-dashboard");
+              }
+              return;
+            } else if (previewUser === "student") {
+              const mockStudent: UserProfile = {
+                id: 2,
+                email: "student@university.edu",
+                full_name: "Aarav Sharma",
+                role: "student",
+                phone: "9876543211",
+                academic_year: "3rd Year (Junior)",
+                branch: "Computer Science & Engineering",
+                section: "Section A",
+                created_at: new Date().toISOString(),
+              };
+              if (!cancelled) {
+                setCurrentUser(mockStudent);
+                setMode("user");
+                setActiveTab(tabParam || "dashboard");
+              }
+              return;
+            }
           }
 
           if (modeParam) setMode(modeParam);
           if (tabParam) setActiveTab(tabParam);
         }
 
-        const savedUser = localStorage.getItem("findr_user");
-        if (savedUser) {
-          const parsed = JSON.parse(savedUser) as UserProfile;
-          if (parsed && typeof parsed === "object") {
-            if (!parsed.full_name && parsed.name) parsed.full_name = parsed.name;
-            if (!parsed.name && parsed.full_name) parsed.name = parsed.full_name;
-            setCurrentUser(parsed);
-            localStorage.setItem("findr_user", JSON.stringify(parsed));
-            if (parsed.role === "staff" || parsed.role === "supervisor") {
-              setMode("staff");
-              setActiveTab("staff-dashboard");
-            } else {
-              setActiveTab("dashboard");
-            }
+        // Remove any legacy unverified localStorage user object
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("findr_user");
+        }
+
+        const res = await fetch("/api/auth/session");
+        if (!res.ok || cancelled) return;
+        const data = await res.json();
+        const verifiedUser = data.user as UserProfile | null;
+        if (verifiedUser && !cancelled) {
+          setCurrentUser(verifiedUser);
+          if (verifiedUser.role === "staff" || verifiedUser.role === "supervisor") {
+            setMode("staff");
+            setActiveTab("staff-dashboard");
+          } else {
+            setMode("user");
+            setActiveTab("dashboard");
           }
         }
       } catch {
-        localStorage.removeItem("findr_user");
+        // Ignore session check failure; remain unauthenticated
       }
-    });
+    };
+    void initSession();
     return () => {
       cancelled = true;
     };
   }, []);
 
-  // Fetch Reports, Matches, Claims, and Notifications
+  // Fetch Reports, Matches, Claims, and Notifications (only fetch protected endpoints when authenticated)
   const fetchData = useCallback(async () => {
     try {
-      const [repRes, matchRes] = await Promise.all([
-        fetch("/api/reports?public=true"),
-        fetch("/api/matches"),
-      ]);
-
-      const repData = await repRes.json();
-      const matchData = await matchRes.json();
-
-      if (repData.reports) setReports(repData.reports);
-      if (matchData.matches) setMatches(matchData.matches);
+      const repRes = await fetch("/api/reports?public=true");
+      if (repRes.ok) {
+        const repData = await repRes.json();
+        if (repData.reports) setReports(repData.reports);
+      }
 
       if (currentUser) {
-        // Fetch User Notifications
-        const notifRes = await fetch(`/api/notifications?userId=${currentUser.id}`);
-        const notifData = await notifRes.json();
-        if (notifData.notifications) setNotifications(notifData.notifications);
+        const [matchRes, notifRes, claimRes] = await Promise.all([
+          fetch("/api/matches"),
+          fetch("/api/notifications"),
+          fetch("/api/claims"),
+        ]);
 
-        // Fetch Claims
-        const claimsUrl =
-          currentUser.role === "staff" || currentUser.role === "supervisor"
-            ? "/api/claims"
-            : `/api/claims?claimantId=${currentUser.id}`;
-        const claimRes = await fetch(claimsUrl);
-        const claimData = await claimRes.json();
-        if (claimData.claims) setClaims(claimData.claims);
+        if (matchRes.ok) {
+          const matchData = await matchRes.json();
+          if (matchData.matches) setMatches(matchData.matches);
+        }
+        if (notifRes.ok) {
+          const notifData = await notifRes.json();
+          if (notifData.notifications) setNotifications(notifData.notifications);
+        }
+        if (claimRes.ok) {
+          const claimData = await claimRes.json();
+          if (claimData.claims) setClaims(claimData.claims);
+        }
       }
     } catch (err) {
       console.error("Fetch data error:", err);
@@ -217,32 +227,32 @@ export default function FindrApp() {
     let active = true;
     const syncInitialData = async () => {
       try {
-        const [repRes, matchRes] = await Promise.all([
-          fetch("/api/reports?public=true"),
-          fetch("/api/matches"),
-        ]);
+        const repRes = await fetch("/api/reports?public=true");
+        if (repRes.ok && active) {
+          const repData = await repRes.json();
+          if (repData.reports) setReports(repData.reports);
+        }
 
-        const repData = await repRes.json();
-        const matchData = await matchRes.json();
-        if (!active) return;
-
-        if (repData.reports) setReports(repData.reports);
-        if (matchData.matches) setMatches(matchData.matches);
-
-        if (currentUser) {
-          const notifRes = await fetch(`/api/notifications?userId=${currentUser.id}`);
-          const notifData = await notifRes.json();
+        if (currentUser && active) {
+          const [matchRes, notifRes, claimRes] = await Promise.all([
+            fetch("/api/matches"),
+            fetch("/api/notifications"),
+            fetch("/api/claims"),
+          ]);
           if (!active) return;
-          if (notifData.notifications) setNotifications(notifData.notifications);
 
-          const claimsUrl =
-            currentUser.role === "staff" || currentUser.role === "supervisor"
-              ? "/api/claims"
-              : `/api/claims?claimantId=${currentUser.id}`;
-          const claimRes = await fetch(claimsUrl);
-          const claimData = await claimRes.json();
-          if (!active) return;
-          if (claimData.claims) setClaims(claimData.claims);
+          if (matchRes.ok) {
+            const matchData = await matchRes.json();
+            if (matchData.matches) setMatches(matchData.matches);
+          }
+          if (notifRes.ok) {
+            const notifData = await notifRes.json();
+            if (notifData.notifications) setNotifications(notifData.notifications);
+          }
+          if (claimRes.ok) {
+            const claimData = await claimRes.json();
+            if (claimData.claims) setClaims(claimData.claims);
+          }
         }
       } catch (err) {
         console.error("Fetch data error:", err);
@@ -257,7 +267,6 @@ export default function FindrApp() {
   // Auth Handlers
   const handleAuthSuccess = (user: UserProfile) => {
     setCurrentUser(user);
-    localStorage.setItem("findr_user", JSON.stringify(user));
     if (user.role === "staff" || user.role === "supervisor") {
       setMode("staff");
       setActiveTab("staff-dashboard");
@@ -268,9 +277,17 @@ export default function FindrApp() {
     fetchData();
   };
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch {}
     setCurrentUser(null);
-    localStorage.removeItem("findr_user");
+    setMatches([]);
+    setClaims([]);
+    setNotifications([]);
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("findr_user");
+    }
     setMode("user");
     setActiveTab("home");
   };
@@ -1773,32 +1790,38 @@ export default function FindrApp() {
       </main>
 
       {/* Global Modals */}
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        onAuthSuccess={handleAuthSuccess}
-        initialTab={authInitialTab}
-      />
+      {authModalOpen && (
+        <AuthModal
+          isOpen={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          onAuthSuccess={handleAuthSuccess}
+          initialTab={authInitialTab}
+        />
+      )}
 
       {currentUser && (
         <>
-          <ProfileModal
-            isOpen={profileModalOpen}
-            onClose={() => setProfileModalOpen(false)}
-            currentUser={currentUser}
-            onProfileUpdated={(updated) => {
-              setCurrentUser(updated);
-              localStorage.setItem("findr_user", JSON.stringify(updated));
-            }}
-          />
+          {profileModalOpen && (
+            <ProfileModal
+              isOpen={profileModalOpen}
+              onClose={() => setProfileModalOpen(false)}
+              currentUser={currentUser}
+              onProfileUpdated={(updated) => {
+                setCurrentUser(updated);
+                localStorage.setItem("findr_user", JSON.stringify(updated));
+              }}
+            />
+          )}
 
-          <ClaimModal
-            isOpen={claimModalOpen}
-            onClose={() => setClaimModalOpen(false)}
-            report={selectedReportForClaim}
-            currentUser={currentUser}
-            onClaimSuccess={fetchData}
-          />
+          {claimModalOpen && (
+            <ClaimModal
+              isOpen={claimModalOpen}
+              onClose={() => setClaimModalOpen(false)}
+              report={selectedReportForClaim}
+              currentUser={currentUser}
+              onClaimSuccess={fetchData}
+            />
+          )}
         </>
       )}
 
